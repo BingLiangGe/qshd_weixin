@@ -1,0 +1,6 @@
+{
+	"navigationBarTitleText": "押金充值",
+	"usingComponents": {
+    "modal": "../../components/modal/modal"
+	}
+}

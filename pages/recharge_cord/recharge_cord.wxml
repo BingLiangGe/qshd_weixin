@@ -1,0 +1,7 @@
+<view class='noorder'>
+
+ 
+<image src="{{imgs.jilu}}" class="logo" mode="aspectFit"/>
+<view  style='margin-left:20rpx;margin-top:18rpx;'>暂无充值记录</view>
+</view>
+<view  class='history'>查看更多历史订单</view>

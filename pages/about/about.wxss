@@ -1,0 +1,21 @@
+/* pages/about/about.wxss */
+.logo{
+	width: 33vw;
+	height: 33vw;
+	display: block;
+	margin: auto;
+	padding-top: 16vw;
+}
+.name{
+	margin-top: 0.5em;
+	text-align: center;
+	font-size: 1.8em;
+}
+.version{
+	text-align: center;
+	font-size: 0.8em;
+}
+.text{
+	padding: 2em 3em;
+	font-size: 0.9em;
+}

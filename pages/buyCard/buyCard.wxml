@@ -1,0 +1,37 @@
+<view class="content" wx:if="{{!packageOrder||!packageOrder.validTime}}">
+	<view class="header" style="background-image: url({{imgs.myWalletImgTopUpBalance}})">
+		<view class="title">换电·月卡</view>
+		<view class="des">有效期{{selectItem.num}}天</view>
+	</view>
+	<view>
+		<view class="h1">
+			{{selectItem.name}}
+			<span wx:if="{{selectItem.remark}}">（{{selectItem.remark}}）</span>
+		</view>
+		<view 
+			wx:for="{{data}}" 
+			class="item {{selectId===item.id?'active':''}}" 
+			style="{{index%2?'margin-left: 4%':''}}"
+			data-id="{{item.id}}"
+			bindtap="select"
+			wx:key="{{item.id}}"
+		>{{item.fee}}<small>元</small></view>
+	</view>
+	<view class="li">
+		当前若无月卡，购买后月卡立即生效，当前若有月卡，续费后有效期顺延。
+	</view>
+	<view class="li">
+		购买月卡后，相应费用不予退还。
+	</view>
+</view>
+<view class="content" wx:else>
+	<view>请选择购买金额</view>
+	<view wx:for="{{data}}" wx:key="{{item.id}}" class="cardItem {{selectId===item.id?'active':''}}" data-id="{{item.id}}" bindtap="select">
+		<view class="des">
+			{{item.name}}
+			<view wx:if="{{item.remark}}">{{item.remark}}</view>
+		</view>
+		<view class="price">{{item.fee}}<small>元</small></view>
+	</view>
+</view>
+<button bindtap="pay" class="bottomButton">购买</button>

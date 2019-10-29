@@ -1,0 +1,42 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/chargeDeposit/chargeDeposit",
+    "pages/phoneNumber/phoneNumber",
+    "pages/login/login",
+    "pages/charge_schedule/charge_schedule",
+    "pages/recharge_cord/recharge_cord",
+    "pages/chargingTank/chargingTank",
+    "pages/mycoupon/mycoupon",
+    "pages/change_password/change_password",
+    "pages/regsiter/regsiter",
+    "pages/account/account",
+    "pages/privacy/privacy",
+    "pages/deposit/deposit",
+    "pages/order/detail",
+    "pages/paymentRecord/detail",
+    "pages/paymentRecord/order",
+    "pages/recharge/recharge",
+    "pages/wallet/wallet",
+    "pages/wallet/record",
+    "pages/verifyMobile/verifyMobile",
+    "pages/feedback/feedback",
+    "pages/buyCard/buyCard",
+    "pages/about/about",
+    "pages/pay/pay",
+    "pages/order/order"
+  ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于地图导航使用"
+    }
+  },
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "骑士充电",
+    "navigationBarTextStyle": "black",
+    "enablePullDownRefresh": false
+  },
+  "sitemapLocation": "sitemap.json"
+}

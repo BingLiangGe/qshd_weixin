@@ -1,0 +1,24 @@
+<wxs module="toFixed">
+module.exports = function(num) {
+	return num.toFixed(2);
+};
+</wxs>
+<import src="../../template/nodata.wxml"/>
+<view wx:if="{{list.length}}" class="list">
+	<view class="item" wx:for="{{list}}">
+		<view class="type status{{item.operatorType}}"/>
+		<view class="content">
+			<view>{{item.operatorType==1||item.operatorType==4?'微信':'余额'}}</view>
+			<view class="colorText">{{item.time}}</view>
+		</view>
+		<view>
+			<view>{{item.operatorType==2?'-':'+'}}{{toFixed(item.fee)}}</view>
+			<view class="colorText">{{item.operatorType==4?'押金':'余额'}} {{toFixed(item.balance)}}</view>
+		</view>
+	</view>
+</view>
+<view wx:else>
+	<template is="nodata"/>
+
+  
+</view>

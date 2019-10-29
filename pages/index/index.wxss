@@ -1,0 +1,269 @@
+#map{
+	width: 100vw;
+	height: 100vh;
+}
+
+.content-view{
+	position: absolute;
+	width:100%;
+  bottom: -10em;
+	text-align: center;
+	box-sizing: border-box;
+	animation: hideDetail 0.5s;
+}
+.clickcontrol{
+  
+}
+.togrant{
+ background-color: rebeccapurple;
+ width: 100vw;
+ color: white;
+ line-height: 3em;
+}
+.content-view.active{
+	bottom: 0;
+	animation: showDetail 0.5s;
+}
+.button{
+  
+  height: 50rpx;
+  color:#fff;
+  display: flex;
+  justify-content:center;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+.main-view{
+	height: calc(26vw + 1.2em);
+	position: relative;
+	padding: 0 2em;
+}
+.iconBut,.scan-view{
+	position: relative;
+	display: inline-block;
+	width: 30%;
+	color: #888;
+}
+.scan-view{
+	width: 40%;
+	color: #fff;
+}
+.scanBut{
+	width: 26vw;
+	height: 27.65vw;
+	display: inline-block;
+}
+.iconImage{
+	width: 1.5em;
+	height: 1.5em;
+	display: block;
+	margin: 0 auto;
+	margin-bottom: 5px;
+}
+
+.background{
+	position: absolute;
+  background-color:white;
+	left: 0;
+	right: 0;
+	height: auto;
+	bottom: 0;
+	width: 100vw;
+	height: 15.07vw;
+}
+
+
+.detail-view{
+	text-align: left;
+	
+		height: 10em; /*1.5em + 1.65em + 1.2em + 0.5em + 1.2em 额外0.8em*/
+	background: #fff;
+}
+.detail{
+	display: flex;
+	line-height: 1em;
+  justify-content:center;
+	align-items: center;
+	padding: 0.6em 0;
+}
+.name-view{
+  margin-top: 20rpx;
+	flex-grow: 1;
+  margin-left: 30rpx;
+
+}
+.but-view{
+  width: 200rpx;
+  display: flex;
+  justify-content:center;
+  align-items: center;
+}
+
+.name{
+	font-size: 1.3em;
+	color: #000;
+	line-height: 2em;
+}
+.des{
+	/* line-height: 1.5em; */
+	color:  #000;
+  display: flex;
+  
+}
+.des_view{
+  height: 30rpx;
+  width: 1px;
+  background-color: 	#ADADAD;
+  margin-left: 20rpx;
+  margin-right: 20rpx;
+ 
+  
+}
+.text-view{
+	display: flex;
+	/* margin-top: 0.5em; */
+  margin-left: 3em;
+}
+.leftText,.rightText{
+	flex-grow: 0;
+}
+.rightText{
+  margin-right: 3em;
+	text-align: right;
+	flex-grow: 1;
+}
+.color.text{
+	margin-right: 0.5em;
+}
+.text{
+	display: inline-block;
+	/* padding-right: 0.5em; */
+}
+.button .text{
+	vertical-align: top;
+}
+
+.hr{
+	height: 1rpx;
+	width: 100%;
+	background: #ccc;
+}
+
+.battery{
+	line-height: 3;
+}
+.battery.active{
+	font-size: 1.5em;
+	line-height: 2;	
+	background: rgba(39, 112, 225, 0.1);
+	color: #2770e1;
+	position: relative;
+}
+.unit{
+	font-size: 0.8em;
+	display: inline;
+	position: absolute;
+	bottom: 0.6em;
+	margin-left: 0.3em;
+}
+
+.p{
+	padding: 0.5em 1em;
+	text-align: left;
+}
+.p .text{
+	white-space: pre-line;
+	line-height: 1.5;
+	display: inline;
+}
+
+.tilte{
+	text-align: center;
+	display: block;
+	padding-top: 0.5em;
+}
+
+.order-view{
+	position: fixed;
+	width: 72vw;
+	top: 5vw;
+	left: 14vw;
+}
+.order{
+	height: 18vw;
+	background: #fff;
+	border-radius: 4px;
+	display: flex;
+	align-items: center;
+	padding: 0 4vw;
+	margin-bottom: 1em;
+}
+.order-image{
+	flex-grow: 0;
+	width: 2.5vw;
+	height: 4vw;
+}
+.order-image.icon{
+	width: 10vw;
+	height: 10vw;
+}
+.order-text{
+	flex-grow: 1;
+	padding-left: 1em;
+}
+.colorText.text,.small.text{
+	font-size: 0.8em;
+}
+
+@keyframes showDetail{
+	from {
+		bottom: -7em;
+	}
+	to {
+		bottom: 0;
+	}
+}
+
+@keyframes hideDetail{
+	from {bottom: 0;}
+	to {bottom: -7em;}
+}
+
+.hide-image{
+	position: fixed;
+	width: 1px;
+	height: 1px;
+}
+
+.lowPowerContent{
+	padding: 2em 0;
+	text-align: center;
+}
+.lowPowerContent>.text{
+	display: block;
+}
+.lowPowerText{
+	color: #d0031c;
+	margin: 0.3em 0;
+}
+.lowPowerIcon{
+	width: 8.8vw;
+	height: 16.4vw;
+	display: block;
+	margin: auto;
+	margin-bottom: 1em
+}
+
+.powerText{
+	color: #d0031c;
+	display: inline;
+}
+
+.cancelNav{
+	font-size:1.4em;
+	text-align:center;
+	width:80%;
+	margin:auto;
+	margin-top:1em;
+	line-height:1.5;
+}

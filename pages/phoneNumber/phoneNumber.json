@@ -1,0 +1,6 @@
+{
+	"navigationBarTitleText": "手机验证",
+	"usingComponents": {
+    "modal": "../../components/modal/modal"
+	}
+}

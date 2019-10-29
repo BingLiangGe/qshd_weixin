@@ -1,0 +1,9 @@
+.yh{
+
+ font-size: 30px;
+
+ color: gray;
+ margin-left: 250rpx;
+ margin-top: 200rpx;
+
+}

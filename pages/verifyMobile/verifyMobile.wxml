@@ -1,0 +1,54 @@
+<view wx:if="{{depositWallet&&depositWallet.deposit}}">
+	<view class="content title">验证手机号</view>
+	<view class="card">
+		<image src="{{props.user.avatar||imgs.infoIconHeadSculpture}}"/>
+		<view>
+			<view class="name color">{{props.user.nickname||'用户名'}}</view>
+		</view>
+	</view>
+	<view class="colorText info">为确保您的账户安全，请验证手机号</view>
+	<view class="colorText info" style="color: red;padding-right:1.5em">退回押金将导致您无法租借电池，请谨慎操作</view>
+	<view class="content">
+		<icon-input icon="{{imgs.verifyIconTel}}" value="{{mobile}}" bindinput="mobileInput"/>
+		<view class="input-view">
+			<icon-input icon="{{imgs.verifyIconCaptcha}}" style="flex-grow:1;" value="{{verifyCode}}" bindinput="verifyInput"/>
+			<button class="button {{time?'disabled':''}}" bindtap="getCode">{{time?time+'s':'获取验证码'}}</button>
+		</view>
+	</view>
+	<button bindtap="submit" class="bottomButton{{codeDisabled || mobileDisabled?'disabled':''}} ">完成</button>
+</view>
+<view wx:else class="box">
+	<view class="card-view" style="background-image: url({{imgs.myWalletImgTopUpBalance}})" bindtap="navigate" data-url="../recharge/recharge">
+		<view class="money"><small>￥</small>{{refundMoney}}</view>
+		<view class="des">预计1-5个工作日到账</view>
+	</view>
+	<view class="order">
+		<span>提现单</span>
+		<!-- <span class="right">{{depositOrder.time}}</span> -->
+	</view>
+	<view>
+		<view class="step color active">
+			提交成功
+			<view class="colorText">申请提交成功</view>
+		</view>
+		<view class="step color active">
+			处理中
+			<view class="colorText">请耐心等待</view>
+			<image src="{{imgs.verifyIconCurrentStatus}}" class="activeIcon"/>
+			<view class="activeBorder"/>
+		</view>
+		<view class="lastStep color">
+			提现成功
+			<view class="colorText">已成功提现，预计1-5个工作日到账</view>
+		</view>
+	</view>
+</view>
+<modal visible="{{order}}" bindcancel="hideAlert" bindsubmit="goToOrder" submit="查看订单">
+	<view class="modal-box">
+		<image src="{{imgs.popIconSorry}}" class="modal-image" />
+		<view class="text-view">
+			<view class="text warn">抱歉，当前有进行中的订单</view>
+			<view class="text">请归还电池后申请退还押金。</view>
+		</view>
+	</view>
+</modal>

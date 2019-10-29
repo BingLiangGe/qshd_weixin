@@ -1,0 +1,58 @@
+<!--pages/pay/pay.wxml-->
+<!-- <view wx:if="{{props.paySuccess}}" class="paySuccess">
+	<image src="{{imgs.paySuccessImg}}" class="backgroundImage" mode="widthFix" />
+	<view class="deepColor big">提取电池</view>
+	<p class="colorText">柜门已开，请根据<span class="color">柜机屏幕指示位置</span>取出电池，并关好柜门。</p>
+</view> -->
+<view>
+	<navigator url="/pages/buyCard/buyCard" wx:if="{{singlePay&&!packageTime}}">
+		<view class="item buyCard">
+			<image src="{{imgs.batteryLeaseIconBalance}}" class="icon"/>
+			<span>购买月卡</span>
+			<view class="right">
+				用电更优惠！
+				<button>购买</button>
+			</view>
+		</view>
+	</navigator>
+	<view wx:if="{{singlePay&&!packageTime}}" class="value content">
+		<span class="unit">￥</span>
+		<span>{{price}}</span>
+	</view>
+	<view class="content br">
+		<view class="title">选择电池类型</view>
+		<picker-box options="{{models}}" value="{{batteryMode}}" bindchange="valueChange" unit="V"/>
+	</view>
+	<view wx:if="{{singlePay&&!packageTime}}" class="content pay-box">
+		<view class="item">
+			<image src="{{imgs.batteryLeaseIconBalance}}" class="icon"/>
+			<span>钱包余额({{balance}})</span>
+			<image src="{{payType==2?imgs.batteryLeaseRbSel:imgs.batteryLeaseRbNor}}" class="icon right" bindtap="selectPay" data-value="2"/>
+		</view>
+		<view class="item br">
+			<image src="{{imgs.batteryLeaseIconWechatPay}}" class="icon"/>
+			<span>微信支付</span>
+			<image src="{{payType==1?imgs.batteryLeaseRbSel:imgs.batteryLeaseRbNor}}" class="icon right" bindtap="selectPay" data-value="1"/>
+		</view>
+	</view>
+	<button bindtap="pay" class="bottomButton">确定</button>
+</view>
+<modal title="租借前需缴纳押金" visible="{{showModal}}" bindcancel="back" bindsubmit="goToDeposit" submit="去充值">
+	<view class="deposit-box">
+		<view class="deposit color">{{refundMoney}}<small>元</small></view>
+		<p class="colorText depositText">电池归还后，可随时在“个人中心-我的钱包”提现。</p>
+	</view>
+</modal>
+
+<modal title="租借前需包月" visible="{{!singlePay&&!showModal&&!packageTime}}" bindcancel="back" bindsubmit="goToBuyCard" submit="去购买">
+	<view class="deposit-box">
+		<p class="colorText depositText">请先购买月卡包月再继续租借流程。</p>
+	</view>
+</modal>
+<modal title="当前进度" visible="{{props.message}}" cancel="" submit="">
+	<view style="padding:1.5em 1em;">
+		<image src="{{imgs[icon]}}" style="width:4em;height:4em;display:block;margin:auto;margin-bottom:1em;"/>
+		<p class="colorText depositText">{{props.message}}</p>
+	</view>
+</modal>
+

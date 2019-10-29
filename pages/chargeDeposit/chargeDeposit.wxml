@@ -1,0 +1,37 @@
+<view>
+  <view class="userInfo">
+    <image src="{{props.user?props.user.avatar:imgs.infoIconHeadSculpture}}"></image>
+    <view class="userId">
+      <view class="nickname">{{props.user.nickname}}</view>
+      <view class="mobile"> {{mobile}}</view>
+    </view>
+
+  </view>
+  <!-- 会员权益说明图-->
+  <view class="member">会员权益说明</view>
+  <view class="list">
+
+    <view class="detailed">
+      <view style="flex:3">
+        <view style="margin-left:40rpx;">一个月会员</view>
+      </view>
+      <view style="flex:1" class="">¥
+        <text class="price">179</text>
+      </view>
+    </view>
+
+  </view>
+
+  <view class="detailed">
+    <view style="flex:3">
+      <view style="margin-left:40rpx;">微信支付</view>
+    </view>
+    <view style="flex:1">
+      <radio checked="true"></radio>
+    </view>
+  </view>
+
+  <view class="pay"> </view>
+  <button class="check_btn">确认开通</button>
+
+</view>

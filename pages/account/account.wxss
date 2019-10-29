@@ -1,0 +1,53 @@
+/* pages/account/account.wxss */
+
+.list,.card{
+	background: #fff;
+}
+.card{
+	margin-bottom: 1em;
+	display: flex;
+	padding: 1.5em;
+	align-items: center;
+}
+.card>image{
+	width: 20vw;
+	height: 20vw;
+	margin-right: 1.5em;
+}
+.name{
+	font-size: 1.6em;
+}
+
+.list{
+	padding: 0em 1.5em;
+}
+.item{
+	padding: 0.8em 0.5em;
+	line-height: 1.5;
+	font-size: 1.2em;
+}
+.item>image,.item>span{
+	vertical-align: top;
+	margin-right: 0.5em;
+}
+.item>image{
+	width: 1.3em;
+	height: 1.3em;
+}
+.item>.icon-arrow,.icon-arrow{
+	float: right;
+	width: 0.625em;
+	height: 1em;
+	margin-top: 0.2em;
+}
+
+.modalIcon{
+	width: 4em;
+	display: block;
+	margin: auto;
+}
+
+
+.avatar{
+	border-radius: 50%;
+}

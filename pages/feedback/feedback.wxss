@@ -1,0 +1,43 @@
+/* pages/feedback/feedback.wxss */
+.content{
+	padding: 1em;
+}
+
+textarea{
+	background: #fff;
+	padding: 1em 0.6em;
+	width: 100%;
+	box-sizing: border-box;
+	margin-bottom: 1em;
+}
+
+.bg{
+	background: #fff;
+	padding: 0.5em;
+}
+.mobile-title{
+	border-bottom: 1rpx solid #ccc;
+	line-height: 3;
+}
+image{
+	width: 1.3em;
+	height: 1.3em;
+	vertical-align: middle;
+}
+input{
+	margin: 0.5em 0;
+	line-height: 3;
+	z-index: 0;
+	position: relative;
+}
+
+.text{
+	margin-top: 1em;
+	padding: 0.8em;
+}
+
+.modalIcon{
+	width: 4em;
+	display: block;
+	margin: auto;
+}

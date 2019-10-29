@@ -1,0 +1,11 @@
+<view>
+	<view class="content">
+		<view class="title">请选择充值金额</view>
+		<picker-box options="{{amounts}}" value="{{value}}" bindchange="valueChange" unit="元"/>
+	</view>
+  <text style='disply:inline-block;margin-left:20px; margin-top:0rpx;'>暂不支持余额提现，请合理设置充值额度</text>
+	<button bindtap="pay" style='width:600rpx; margin-top:200rpx;' >
+		<image src="{{imgs.verifyIconMicroLetterLogin}}" class="icon"/>
+		微信支付
+	</button>
+</view>

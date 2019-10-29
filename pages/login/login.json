@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "用户登录",
+    "usingComponents": {
+      "icon-input": "../../components/input/input",
+      "modal": "../../components/modal/modal"
+    }
+}

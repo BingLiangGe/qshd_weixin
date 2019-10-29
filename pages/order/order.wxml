@@ -1,0 +1,84 @@
+<wxs module="m">
+  function getDes(order, imgs) {
+    if (order.statusCode === 4) {
+      return {
+        icon: imgs.myOrderIconInTheLease,
+        icon1: imgs.myOrderIconLeaseOfTheOrder,
+        des: '使用中'
+      }
+    } else if (order.statusCode === 5) {
+      return {
+        icon: imgs.myOrderIconEndOfTheLease,
+        icon1: imgs.myOrderIconEndOfTheOrder,
+        des: '已完成'
+      }
+    } else if (order.statusCode === 2){
+      return {
+        icon: imgs.myOrderIconEndOfTheLease,
+        icon1: imgs.myOrderIconEndOfTheOrder,
+        des: '支付完成'
+      }
+    }
+     else if (order.statusCode === 7){
+      return {
+        icon: imgs.myOrderIconEndOfTheLease,
+        icon1: imgs.myOrderIconEndOfTheOrder,
+        des: '已退款'
+      }
+    }else{
+      return {
+        icon: imgs.myOrderIconHasTheFailure,
+        icon1: imgs.myOrderIconFailureOfTheOrder,
+        des: '已失效'
+      }
+    }
+  }
+
+  module.exports.getIcon = function(order, imgs) {
+    return getDes(order, imgs).icon;
+  }
+  module.exports.getIcon1 = function(order, imgs) {
+    return getDes(order, imgs).icon1;
+  }
+  module.exports.getDes = function(order) {
+    return getDes(order, {}).des;
+  }
+</wxs>
+<import src="../../template/nodata.wxml" />
+<view wx:if="{{props.list.length}}" class="list">
+  <view wx:for="{{props.list}}" class="order" bindtap="{{item.statusCode===4?'toPayment':'toOrder'}}" data-id="{{item.orderNo}}">
+    <view class="title item_left">
+      <view>
+        <!-- <image src="{{m.getIcon1(item,imgs)}}" class="icon" mode="aspectFit"/> -->
+        <span>订单号：{{item.orderNo}}</span>
+      </view>
+      <view style='margin-right:30rpx;'>
+        <!-- <image src="{{m.getIcon(item,imgs)}}" class="statusIcon" mode="aspectFit"/> -->
+        <span class="status status{{item.statusCode}}">{{m.getDes(item)}}</span>
+      </view>
+    </view>
+    <view class="bbrs colorText">
+      <view class="item item_left">开始时间：
+        <span class="rights">{{item.payTime}}</span>
+      </view>
+      <view class="item item_left">下单地点：
+        <span class="rights">{{item.deviceName}}</span>
+      </view>
+      <view wx:if="{{item.statusCode===4 || item.statusCode===5}}" class="item item_left">使用时长：
+        <span class="rights">{{item.duration}}分钟</span>
+      </view>
+      <view class="item item_left">费用：
+        <span class="rights">{{item.payMoney}}元</span>
+      </view>
+      <view wx:if="{{item.statusCode===5}}" class="item item_left">支付时间：
+        <span class="rights">{{item.reTurnTime}}</span>
+      </view>
+      
+     
+      <button class='item_btn' wx:if="{{item.statusCode===4 }}"  >开柜</button>
+    </view>
+  </view>
+</view>
+<view wx:else>
+  <template is="nodata" />
+</view>

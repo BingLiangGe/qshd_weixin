@@ -1,0 +1,7 @@
+{
+	"navigationBarTitleText": "验证手机号",
+	"usingComponents": {
+		"icon-input": "../../components/input/input",
+		"modal": "../../components/modal/modal"
+	}
+}

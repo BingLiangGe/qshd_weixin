@@ -1,0 +1,101 @@
+// 购买月卡
+const { getStoreToPage} = require('../../utils/pageUtil');
+const api = require('../../services/app');
+const { sdk} = require('../../libs/platform-sdk/index');
+const {getPackage} = require('../../utils/util');
+const app = getApp();
+getStoreToPage({
+    data: {
+      orderNo: '',
+      sno: '',
+      amountTotal: '',
+      tmStorage: '',
+      tmCharge: '',
+      time:60,
+      longtimes:''
+    },
+    payTest() {
+      this.props.dispatch({
+        type: 'lease/payTest'
+      });
+     
+    },
+  countTime() {
+    const { time } = this.data;
+    this.setData({
+      longtimes: setTimeout(() => {
+        this.setData({ time: time - 1 });
+        this.countTime();
+      }, 1000)
+    })
+  
+    if (time <= 0) {
+      wx.navigateBack({    delta: 2 })
+      return;
+    }
+  },
+    didUpdate({ order, user}) {
+     
+      let {  orderNo, sno} = order
+      console.log(orderNo)
+      this.setData({
+        orderNo,
+        sno
+      })
+    },
+
+    onShow() {
+
+
+
+
+    },
+    onReady() {
+
+      this.countTime();
+      const { orderNo, sno} = this.data
+      wx.showLoading({
+        title: '加载中',
+      }) 
+ 
+
+      api.calFee(sno)
+        .then(res => {
+          wx.hideLoading();
+      console.log(res)
+          const tmCharge =Math.ceil(res.tmCharge);
+          const tmStorage = Math.ceil(res.tmStorage);
+          const amountTotal=res.amountTotal.toFixed(2);
+           const orderNo = res.orderNo
+       
+          wx.setStorageSync('orderNo', orderNo)
+          this.setData({
+            tmCharge: tmCharge,
+            amountTotal: amountTotal,
+            tmStorage: tmStorage, //Math.ceil(res.tmStorage),
+            amountStorage: res.amountStorage.toFixed(2), //储物时长
+            amountCharge: res.amountCharge.toFixed(2),
+          });
+        })
+
+
+
+    },
+    onLoad(option) {
+     
+      console.log('option')
+      
+      console.log(option.flag)
+
+    },
+     onUnload() {
+       console.log(1);
+       clearTimeout(this.data.longtimes);
+  }
+  },
+  'app.user',
+  'lease.order',
+  'package.refundMoneyObj',
+  'package.list',
+ 
+);

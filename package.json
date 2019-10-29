@@ -1,0 +1,18 @@
+{
+	"private": true,
+	"scripts": {
+		"test": "cp -rf ./app.js ./pages ./services ./components ./models ./template ./utils ../blw-mini-1"
+	},
+	"engines": {
+		"install-node": "6.9.2"
+	},
+	"dependencies": {},
+	"devDependencies": {
+		"babel-eslint": "^7.1.1",
+		"eslint": "^3.12.2",
+		"eslint-config-airbnb": "^9.0.1",
+		"eslint-plugin-import": "^1.16.0",
+		"eslint-plugin-jsx-a11y": "^1.4.2",
+		"eslint-plugin-react": "^5.1.1"
+	}
+}

@@ -1,0 +1,47 @@
+<!--pages/order/detail.wxml-->
+<wxs module="m">
+	module.exports.getIcon=function(statusCode,imgs){
+		if (statusCode === 4) {
+			return imgs.lineitemIconInTheLease;
+		} else if (statusCode === 5) {
+			return imgs.lineitemIconEndOfTheLease;
+		} else {
+			return imgs.lineitemIconHasTheFailure;
+		}
+	}
+	module.exports.getDes=function(statusCode){
+		if (statusCode === 4) {
+			return '充电中'
+		} else if (statusCode === 5) {
+			return '已完成'
+		} else {
+			return '已失效'
+		}
+	}
+</wxs>
+<view class="detail-image">
+	<image src="{{m.getIcon(props.currentOrder.statusCode,imgs)}}" class="status-image" mode="widthFix"/>
+	<view class="statuss status{{props.currentOrder.statusCode}}">{{m.getDes(props.currentOrder.statusCode)}}</view>
+ <!-- <view wx:if="{{props.currentOrder.statusCode===4}}" class="status-des colorText">剩余电量 <spna class="color">{{props.power}}%</spna>（{{props.currentOrder.batteryOnlineStatus!==1?'离线':'在线'}}）</view> 
+	<view wx:elif="{{props.currentOrder.statusCode===5}}" class="status-des colorText">觉得不错，可以推荐给其他骑手！</view>
+	<view wx:else class="status-des colorText">订单已失效</view> -->
+	<!-- <view class="status-des colorText">电池sn：{{props.currentOrder.barCode}}</view>
+	<view class="status-des colorText">电池IMEI：{{props.currentOrder.batteryMac}}</view> -->
+</view>
+<view class="detail colorText">
+	<view class="btr">
+  <view class="items">订单详情</view>
+		<view class="items">订单号:<span class="right">{{props.currentOrder.orderNo}}</span></view>
+		<view class="items">租借时间:<span class="right">{{props.currentOrder.payTime}}</span></view>
+		<view class="items">租借地点:<span class="right">{{props.currentOrder.deviceArea}}</span></view>
+		<view class="items">电池类型:<span class="right color">{{models[0].name}}v</span></view>
+		<view class="items">支付费用:<span class="right color">{{props.currentOrder.payMoney}}</span></view>
+		<view wx:if="{{props.currentOrder.statusCode===4}}" class="item">支付方式<span class="right">{{props.currentOrder.payType}}</span></view>
+		<view wx:if="{{props.currentOrder.statusCode===5}}" class="items">归还时间:<span class="right">{{props.currentOrder.reTurnTime}}</span></view>
+		<view wx:if="{{props.currentOrder.statusCode===5}}" class="items">归还地点:<span class="right">{{props.currentOrder.returnPlace}}</span></view>
+	</view>
+</view>
+<view class="navigator color" wx:if="{{props.currentOrder.statusCode===4}}">
+	<navigator url="../feedback/feedback">遇到问题？</navigator>
+</view>
+

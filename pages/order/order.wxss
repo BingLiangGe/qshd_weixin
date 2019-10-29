@@ -1,0 +1,66 @@
+/* pages/order/order.wxss */
+@import './detail.wxss';
+page{
+  background-color: white;
+}
+.rights{
+	margin-left: 20rpx;
+
+}
+.order{
+	margin-top: 1em;
+background-color: 	#F2F2F2;
+position: relative;
+  width: 90%;
+  margin-left: 5%;
+	line-height: 2;
+
+}
+.bbrs{
+	/* padding: 1em 0;	 */
+	/* border-top: 1rpx solid #ccc; */
+}
+
+.title{
+	display: flex;
+	justify-content: space-between;
+  /* color: #888; */
+	/* align-items: center;
+	padding-bottom: 0.3em; */
+}
+.icon{
+	width: 1em;
+	height: 1em;
+	vertical-align: middle;
+	margin-right: 0.5em;
+}
+.statusIcon{
+	width: 1.8em;
+	height: 1.8em;
+	vertical-align: text-bottom;
+}
+.status{
+	line-height: 2em;
+	color: #888;
+}
+.status.status4{
+	color: #f5a623;
+}
+.status.status5{
+	color: #2770e1;
+}
+.status.status6{
+	color: #00cc00;
+}
+.item_left{
+  margin-left: 20rpx;
+}
+.item_btn{
+  width: 200rpx;
+  line-height: 2.8em;
+  background-color: #169BD5;
+position: absolute;
+  bottom: 50rpx;
+  right: 20rpx;
+  border-radius: 10px;
+}

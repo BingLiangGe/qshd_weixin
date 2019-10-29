@@ -1,0 +1,27 @@
+<view class="content des">
+	<view class="price">交纳押金<span class="color">{{props.refundMoneyObj.deposit}}元</span></view>
+	<p>
+		<image src="{{imgs.payIconTime}}" class="icon"/>
+		电池归还后，可随时在“个人中心-我的钱包”提现。
+	</p>
+</view>
+<view class="content pay-box">
+	<view class="item">
+		<span >{{city}}</span>
+	</view>
+</view>
+<view class="content pay-box">
+	<view class="item">
+		<image src="{{imgs.batteryLeaseIconWechatPay}}" class="icon"/>
+		<span>微信支付</span>
+		<image src="{{imgs.batteryLeaseRbSel}}" class="icon right"/>
+	</view>
+</view>
+<button bindtap="pay" class="bottomButton">确认支付</button>
+
+<modal title="请选择城市" visible="{{showModal}}" bindcancel="hideModal" bindsubmit="hideModal" submit="确定">
+	<view style="padding: 1em">
+		<view>当前即将支付的是{{city}}的押金</view>
+		<view><small style="color:red">不同城市间套餐不通用，需分别支付押金和包月</small></view>
+	</view>
+</modal>

@@ -1,0 +1,19 @@
+<view class="input-view">
+<view style="margin-bottom:25rpx; margin-left:30rpx;">手机号</view>
+  <icon-input  style="flex-grow:2;" value="{{mobile}}" bindinput="mobileInput" />
+</view>
+
+<view class="input-view">
+<view style="margin-bottom:25rpx;margin-left:30rpx;">密码</view>
+  <icon-input   style="flex-grow:2;" value="{{password}}"  bindinput="PasswordInput" />
+</view>
+  <view class="input-view">
+  <view style="margin-bottom:25rpx; margin-left:10rpx;">重复新密码：</view>
+    <icon-input  style="flex-grow:1;"  placeholder='请输入密码'  />
+  </view>
+<button bindtap="submit" style='width:600rpx;'>登录</button>
+
+<view class='operation'>
+  <view style='flex: 1; margin-left:20rpx;' bindtap="navigate" data-url="../change_password/change_password">忘记密码</view>
+  <view style='margin-right:20rpx;' bindtap="navigate" data-url="../regsiter/regsiter">注册账号</view>
+</view>

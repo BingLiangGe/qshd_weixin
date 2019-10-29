@@ -1,0 +1,52 @@
+/* pages/wallet/record.wxss */
+
+.list{
+	padding: 1em;
+}
+
+.item{
+	display: flex;
+	margin-bottom: 1em;
+	background: #fff;
+	padding: 1em;
+	box-shadow: 0 0 4px rgba(0,0,0,0.2);
+	border-radius: 2px;
+	align-items: center;
+	line-height: 1.5;
+	text-align: right;
+}
+.item>.content{
+	flex-grow: 1;
+	text-align: left;
+}
+.type{
+	width: 3em;
+	height: 3em;
+	line-height: 3em;
+	color: #fff;
+	text-align: center;
+	border-radius: 50%;
+	margin-right: 1em;
+}
+.type.status4,.type.status1{
+	background: #0bc24c;
+}
+.type.status4::after,.type.status1::after{
+	content: '充值'
+}
+.type.status2{
+	background: #2770e1;
+}
+.type.status2::after{
+	content: '消费'
+}
+.type.status3{
+	background: #f5a623;
+}
+.type.status3::after{
+	content: '退款'
+}
+
+.colorText{
+	font-size: 0.8em;
+}

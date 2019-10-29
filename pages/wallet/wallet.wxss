@@ -1,0 +1,71 @@
+@import '../account/account.wxss';
+
+.box{
+	padding: 0.5em 1em;
+}
+
+.card-view{
+	height: 26vw;
+	background-size:100% 100%;
+	background-repeat:no-repeat;
+	color: #fff;
+	padding-top: 2em;
+}
+.des{
+	padding-left: 4em;
+	font-size: 0.8em;
+}
+.card{
+	background: transparent;
+	padding: 0 2em;
+}
+.iconArrowRight{
+	flex-grow: 1;
+	text-align: right;
+}
+.icon-arrow{
+	margin-left: 0.5em;
+}
+.money{
+	font-size: 2.4em;
+}
+small{
+	font-size: 0.5em;
+}
+
+.item{
+	background: #fff;
+	padding: 0.8em 1.5em;
+}
+
+.modal-box{
+	padding: 1em;
+}
+.modal-image{
+	display: block;
+	width: 3em;
+	height: 3em;
+	margin: auto;
+	margin-bottom: 1em;
+}
+.text-view{
+	display: inline-block;
+}
+.text{
+	font-size: 0.8em;
+	text-align: left;
+} 
+.warn{
+	color: #f5a623;
+}
+
+.package{
+	padding-top:0.5em;
+	border-radius:1%;
+	box-shadow:0 0 5px rgba(0,0,0,0.2);
+	margin:1em 1.9% 1.5em;
+}
+.city{
+	padding-left: 2%;
+	font-size: 1.2em;
+}

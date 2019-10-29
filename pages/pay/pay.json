@@ -1,0 +1,7 @@
+{
+	"navigationBarTitleText": "电池租赁",
+	"usingComponents": {
+		"picker-box": "../../components/picker/picker",
+    "modal": "../../components/modal/modal"
+	}
+}

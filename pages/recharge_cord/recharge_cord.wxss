@@ -1,0 +1,19 @@
+.logo{
+
+  width: 200rpx;
+  height: 200rpx;
+}
+.noorder{
+
+  margin-left: 270rpx;
+  margin-top: 300rpx;
+
+}
+.history{
+
+  position: absolute;
+  color:#2770e1;
+  bottom: 80rpx;
+  left: 260rpx;
+
+}

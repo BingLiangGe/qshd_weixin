@@ -1,0 +1,25 @@
+
+
+<view class="content">
+
+  <view class="input-view">
+  <view style="margin-bottom:25rpx; margin-left:10rpx;">手机号：</view>
+    <icon-input  style="flex-grow:1;" value="{{password}}" placeholder='请输入密码' bindinput="PasswordInput" />
+  </view>
+  <view class="input-view">
+   <view style="margin-bottom:25rpx; margin-left:10rpx;">验证码：</view>
+    <icon-input style="flex-grow:1;" value="{{verifyCode}}" bindinput="verifyInput" />
+    <button class="button {{time?'disabled':''}}" bindtap="getCode">{{time?time+'s':'获取验证码'}}</button>
+  </view>
+  <view class="input-view">
+  <view style="margin-bottom:25rpx; margin-left:30rpx;">密码：</view>
+    <icon-input  style="flex-grow:1;"  placeholder='请输入密码'  />
+  </view>
+
+  <view class="input-view">
+  <view style="margin-bottom:25rpx;">重复密码：</view>
+    <icon-input  style="flex-grow:1;"  placeholder='请输入密码'  />
+  </view>
+</view>
+<button bindtap="submit" style='width:600rpx;'>注册</button>
+<view style="margin-top:50rpx; margin-left:390rpx; color:#2770e1" bindtap="navigate" data-url="../login/login">已有宝保账号,前往登录</view>

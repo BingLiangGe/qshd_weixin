@@ -1,0 +1,13 @@
+<cover-view class="backgroundMask" hidden="{{!visible}}">
+	<cover-view class="modal-box" style="{{!cancel&&!submit?'padding-bottom:0':''}}; margin-top: -1px;">
+		<cover-view class="modal-nav">{{title}}</cover-view>
+		<cover-view class="modal-content" style="{{style}}">
+			<slot></slot>
+		</cover-view>
+		<cover-view class="modal-footer">
+			<cover-view wx:if="{{cancel}}" class="modal-button" bindtap="onCancel">{{cancel}}</cover-view>
+			<cover-view wx:if="{{cancel&&submit}}" class="modal-br"/>
+			<cover-view wx:if="{{submit}}" class="modal-button active" bindtap="onSubmit">{{submit}}</cover-view>
+		</cover-view>
+	</cover-view>
+</cover-view>

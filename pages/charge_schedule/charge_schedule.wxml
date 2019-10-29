@@ -1,0 +1,36 @@
+<view class='box'>
+<view class='count_down'>
+<image src="{{imgs.homeClock}}"  style='width:32rpx;height:32rpx;'></image>
+
+支付倒计时{{time}}s
+
+</view>
+  <view class='box_title '>当前需要支付金额(元)</view>
+
+  <view class='box_price'>{{amountTotal==0?'0.01':amountTotal}}</view>
+
+
+</view>
+
+
+
+
+<view class='detail'>
+  <view class='detail_title'>
+    <text>支付明细</text>
+  </view>
+
+
+  <view>
+    <view class='duration'><text decode="{{true}}" space="{{true}}">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</text>充电时长：<text class='abbr' decode="{{true}}" space="{{true}}">{{tmCharge}}&nbsp;&nbsp;分钟</text></view>
+       <view class='duration'> <text decode="{{true}}" space="{{true}}">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</text>充电费用：<text class='abbr'decode="{{true}}" space="{{true}}">{{amountCharge}}&nbsp;&nbsp;元</text></view>
+    <view class='duration'><text decode="{{true}}" space="{{true}}">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</text>储物时长：<text class='abbr' decode="{{true}}" space="{{true}}">{{tmStorage}}&nbsp;&nbsp;分钟</text></view>
+
+ 
+      <view class='duration'> <text decode="{{true}}" space="{{true}}">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</text>储物费用：<text  decode="{{true}}" space="{{true}}"class='abbr'>{{amountStorage}}&nbsp;&nbsp;元</text></view>
+  </view>
+</view>
+
+
+<button style='width:600rpx; margin-top:60rpx;'  bindtap='payTest'>支付并打开柜子</button>
+<view style='margin-left:215rpx; margin-top:60rpx;color:#888;font-size:30rpx;color:red;' >请本人在柜子旁,再支付</view>

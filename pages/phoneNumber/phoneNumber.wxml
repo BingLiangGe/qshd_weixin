@@ -1,0 +1,15 @@
+<image src="{{imgs.iconLogo}}" class="logo" mode="aspectFit"/>
+<view class="name color">{{name}}</view>
+<!-- <view class="colorText" style="text-align: center;font-size: 20px;margin: 0.5em;" bindtap="showModal">{{city}}</view> -->
+<button open-type="getUserInfo" lang="zh_CN" bindgetuserinfo="getUserInfo" disabled="{{props.user.nickname}}">
+	<image src="{{imgs.verifyIconMicroLetterLogin}}"/>
+	微信用户快速登录
+</button>
+<button open-type="getPhoneNumber" bindgetphonenumber="getPhoneNumber" disabled="{{!props.user.nickname||props.user.mobile}}">
+	<image src="{{imgs.verifyIconMicroLetterLogin}}"/>
+	授权获取手机号码
+</button>
+
+
+
+<view class="text colorText"><span>点击登录，授权手机号码，使用骑士充电</span></view>

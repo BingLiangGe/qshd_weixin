@@ -1,0 +1,103 @@
+<!--pages/order/detail.wxml-->
+<wxs module="m">
+  module.exports.getIcon = function(statusCode, imgs) {
+    if (statusCode === 4) {
+      return imgs.lineitemIconInTheLease;
+    } else if (statusCode === 5) {
+      return imgs.lineitemIconEndOfTheLease;
+    } else {
+      return imgs.lineitemIconHasTheFailure;
+    }
+  }
+  module.exports.getDes = function(statusCode) {
+    if (statusCode === 4) {
+      return '使用中'
+    } else if (statusCode === 5) {
+      return '已完成'
+    }if (statusCode === 2) {
+      return '支付完成'
+    }if (statusCode === 7) {
+      return '已退款'
+    }if (statusCode === 10) {
+      return '订单完成'
+    }if (statusCode === 11) {
+      return '订单完成'
+    } else {
+      return '已失效'
+    }
+  }
+  module.exports.tmStorage = function(tmStorage) {
+    return tmStorage.toFixed(1)
+  }
+</wxs>
+<view class="detail-image">
+  <image src="{{m.getIcon(props.currentOrder.statusCode,imgs)}}" class="status-image" mode="widthFix" />
+  <view class="statuss status{{props.currentOrder.statusCode}}">{{m.getDes(props.currentOrder.statusCode)}}</view>
+  <!-- <view wx:if="{{props.currentOrder.statusCode===4}}" class="status-des colorText">剩余电量 <spna class="color">{{props.power}}%</spna>（{{props.currentOrder.batteryOnlineStatus!==1?'离线':'在线'}}）</view> 
+	<view wx:elif="{{props.currentOrder.statusCode===5}}" class="status-des colorText">觉得不错，可以推荐给其他骑手！</view>
+	<view wx:else class="status-des colorText">订单已失效</view> -->
+  <!-- <view class="status-des colorText">电池sn：{{props.currentOrder.barCode}}</view>
+	<view class="status-des colorText">电池IMEI：{{props.currentOrder.batteryMac}}</view> -->
+</view>
+<view class="detail colorText">
+  <view class="btr">
+    <view class="items" style='font-size:32rpx;'>订单详情</view>
+    <view class="{{props.currentOrder.statusCode===5?'itemss':'items'}}">
+      <text decode="{{true}}" space="{{true}}">&nbsp;&nbsp;&nbsp;</text>订单号:
+      <span class="rights">{{props.currentOrder.orderNo}}</span>
+    </view>
+    <view class="{{props.currentOrder.statusCode===5?'itemss':'items'}}">
+      <text decode="{{true}}" space="{{true}}">&nbsp;&nbsp;&nbsp;</text>用户名:
+      <span class="rights">{{props.user.nickname}}</span>
+    </view>
+    <view class="{{props.currentOrder.statusCode===5?'itemss':'items'}}">开始时间:
+      <span class="rights">{{props.currentOrder.ctime}}</span>
+    </view>
+    <view wx:if="{{props.currentOrder.statusCode===5}}" class="{{props.currentOrder.statusCode===5?'itemss':'items'}}">结束时间:
+      <span class="rights">{{props.currentOrder.reTurnTime}}</span>
+    </view>
+    <view class="{{props.currentOrder.statusCode===5?'itemss':'items'}}">站点名称:
+      <span class="rights">{{props.currentOrder.deviceName}}</span>
+    </view>
+    <view class="{{props.currentOrder.statusCode===5?'itemss':'items'}}">柜子编号:
+
+      <span class="rights" wx:if="{{props.currentOrder.statusCode===4}}">{{props.currentOrder.appOrderChargeVo.idx}}号柜</span>
+      <span class="rights" wx:else>{{props.currentOrder.idx}}号柜</span>
+    </view>
+    <view class="{{props.currentOrder.statusCode===5?'itemss':'items'}}">充电时长:
+
+      <span class="rights" wx:if="{{props.currentOrder.statusCode===4}}">{{props.currentOrder.appOrderChargeVo.tmCharge}}分钟</span>
+      <span class="rights" wx:else>{{props.currentOrder.tmCharge}}分钟</span>
+    </view>
+    <view class="{{props.currentOrder.statusCode===5?'itemss':'items'}}">充电费用:
+
+      <span class="rights" wx:if="{{props.currentOrder.statusCode===4}}">{{props.currentOrder.appOrderChargeVo.amountCharge}}元</span>
+      <span class="rights" wx:else>{{props.currentOrder.amountCharge}}元</span>
+    </view>
+     <view class="{{props.currentOrder.statusCode===5?'itemss':'items'}}">储物时长:
+      <span class="rights" wx:if="{{props.currentOrder.statusCode===4}}">{{m.tmStorage(props.currentOrder.appOrderChargeVo.tmStorage)}}分钟</span>
+      <span class="rights" wx:else>{{props.currentOrder.tmStorage}}分钟</span>
+    </view> 
+    <view class="{{props.currentOrder.statusCode===5?'itemss':'items'}}">储物费用:
+      <span class="rights" wx:if="{{props.currentOrder.statusCode===4}}">{{props.currentOrder.appOrderChargeVo.amountStorage}}元</span>
+      <span class="rights" wx:else>{{props.currentOrder.amountStorage==0?'0.01':props.currentOrder.amountStorage}}元</span>
+    </view>
+    <view class="{{props.currentOrder.statusCode===5?'itemss':'items'}}">
+      <text decode="{{true}}" space="{{true}}">&nbsp;&nbsp;&nbsp;</text>总费用:
+      <span class="rights">{{props.currentOrder.payMoney}}元</span>
+    </view>
+    <view wx:if="{{props.currentOrder.statusCode===5}}" class="item">支付方式
+      <span class="rights">{{props.currentOrder.payType}}</span>
+    </view>
+
+    <!-- <view wx:if="{{props.currentOrder.statusCode===5}}" class="items">归还地点:<span class="rights">{{props.currentOrder.returnPlace}}</span></view> -->
+
+  </view>
+
+</view>
+<button wx:if="{{props.currentOrder.statusCode===4}}" style='width:300rpx; border-radius:0;' bindtap="navigate" data-url="../charge_schedule/charge_schedule">打开柜子</button>
+<button wx:if="{{props.currentOrder.statusCode==2}}"  disabled="{{time?true:''}}"
+style='width:300rpx; border-radius:0;' bindtap="openDoor"  data-orderno="{{props.currentOrder.orderNo}}"  >{{time?time+'s':'打开柜子'}}</button>
+<!-- <view class="navigator color" wx:if="{{props.currentOrder.statusCode===4}}">
+	<navigator url="../feedback/feedback">遇到问题？</navigator>
+</view> -->

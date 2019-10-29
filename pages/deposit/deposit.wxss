@@ -1,0 +1,13 @@
+@import '../pay/pay.wxss';
+
+.des{
+	padding: 2em 1.5em;
+}
+.price{
+	font-size: 2em;
+	line-height: 2;
+}
+.des .icon{
+	width: 1em;
+	height: 1em;
+}

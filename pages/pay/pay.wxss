@@ -1,0 +1,99 @@
+/* pages/pay/pay.wxss */
+
+.value{
+	text-align: center;
+	font-size: 2em;
+	line-height: 2;
+}
+.unit{
+	font-size: 0.5em;
+}
+
+.content{
+	background: #fff;
+	padding: 0.5em;
+}
+
+.title{
+	font-size: 0.8em;
+	padding-left: 0.5em;
+}
+
+.pay-box{
+	padding: 0 1em;
+	margin-top: 1em;
+}
+
+.icon{
+	width: 1.3em;
+	height: 1.3em;
+}
+
+.item{
+	padding: 0.8em 0.5em;
+	line-height: 1.5;
+	font-size: 1.2em;
+}
+.item>image,.item>span{
+	vertical-align: top;
+	margin-right: 0.5em;
+}
+.item>.right{
+	float: right;
+}
+
+.br{
+	border-bottom: 1rpx solid #ccc;
+}
+
+.backgroundImage{
+	width: 100vw;
+	display: block;
+}
+
+.paySuccess{
+	text-align: center;
+	line-height: 2;
+}
+.paySuccess p{
+	width: 70vw;
+	display: block;
+	margin: auto;
+	line-height: 1.5;
+}
+
+.deposit{
+	font-size: 2em;
+	line-height: 2.2;
+}
+.deposit>small{
+	font-size: 0.5em;
+}
+.depositText{
+	box-sizing: content-box;
+	font-size: 0.8em;
+}
+.deposit-box{
+	padding: 1em;
+}
+
+.buyCard{
+	margin-bottom: 1em;
+	background: #fff;
+	padding: 1em 1.5em;
+	line-height: 2;
+}
+.buyCard .right{
+	color: #2770e1;
+}
+.buyCard .icon{
+	margin-top: 0.15em;
+}
+.buyCard button{
+	display: inline-block;
+	border-radius: 4px;
+	margin-top:0;
+	font-size: 0.8em;
+	padding:0 1.5em;
+	vertical-align: middle;
+}

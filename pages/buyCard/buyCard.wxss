@@ -1,0 +1,85 @@
+/* pages/buyCard/buyCard.wxss */
+.content{
+	padding: 1.2em 0.8em;
+	box-sizing: border-box;
+	background: #fff;
+	min-height: 60vh;
+}
+.header{
+	position: relative;
+	padding: 1em 2em;
+	height: 40vw;
+	box-sizing: border-box;
+	color: #fff;
+	background-size: 100% 100%;
+	background-repeat: no-repeat;
+}
+.title{
+	font-size: 2em;
+}
+
+.h1{
+	font-size: 1.2em;
+	margin-top: 1em;
+}
+.h1>span{
+	color: #2770e1;
+}
+
+.item{
+	box-shadow: 0 0 3px rgba(0,0,0,0.2);
+	border-radius: 4px;
+	width: 48%;
+	padding: 0.8em 0;
+	margin: 0.5em 0;
+	text-align: center;
+	display: inline-block;
+}
+.item.active,.cardItem.active{
+	background: #2770e1;
+	color: #fff;
+}
+.li{
+	margin: 1em 0;
+	padding-left: 1em;
+	position: relative;
+	color: #888;
+}
+.li::before{
+	font-size: 2em;
+	line-height: 0.75em;
+	content: '·';
+	position: absolute;
+	left: 0;
+}
+
+.cardItem{
+	box-shadow: 0 0 3px rgba(0,0,0,0.2);
+	margin: 0.8em 0;
+	padding: 0 2em;
+	font-size: 0.8em;
+	border-radius: 4px;
+	height: 48px;
+	position: relative;
+	display:table;
+	width: 100%;
+	box-sizing: border-box;
+}
+.cardItem>.price{
+	display: inline-block;
+	font-size: 1.4em;
+	line-height: 48px;
+	position: absolute;
+	right: 2em;
+	top: 0;
+}
+.cardItem>.des{
+	display:table-cell;
+  vertical-align:middle;
+}
+.cardItem>.des>view{
+	color: #2770e1;
+}
+.cardItem.active>.des>view{
+	color: rgba(255,255,255,0.8)
+}

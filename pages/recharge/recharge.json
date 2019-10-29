@@ -1,0 +1,6 @@
+{
+	"navigationBarTitleText": "充值余额",
+	"usingComponents": {
+		"picker-box": "../../components/picker/picker"
+	}
+}

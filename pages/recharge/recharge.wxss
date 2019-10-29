@@ -1,0 +1,16 @@
+/* pages/recharge/recharge.wxss */
+
+.content{
+	background: #fff;
+	padding: 0.5em;
+  padding-bottom: 100rpx;
+}
+.title{
+	padding-left: 0.5em;
+}
+.icon{
+	width: 1.3em;
+	height: 1.3em;
+	display: inline-block;
+	vertical-align: middle;
+}

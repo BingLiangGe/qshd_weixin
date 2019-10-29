@@ -1,0 +1,59 @@
+/* pages/chargeDeposit/chargeDeposit.wxss */
+
+.check_btn {
+  position: fixed;
+  bottom: 5vh;
+  left: 25vw;
+  
+  width: 50vw;
+  
+}
+
+.userInfo {
+  display: flex;
+  width: 100vw;
+  height: 20vh;
+  align-items: center;
+}
+
+.member {
+  width: 80vw;
+
+  margin-left: 10vw;
+  height: 25vh;
+  border: 1px solid gray;
+}
+
+.list {
+}
+.price{
+  font-weight: bold;
+}
+.detailed {
+  width: 90vw;
+  height: 7vh;
+  margin-top: 7vh;
+  display: flex;
+ 
+  align-items: center;
+  background-color:rgb(220,220,220);
+color: black;
+  margin-left: 5vw;
+}
+
+.userId {
+}
+
+.nickname {
+  font-size: 1.6em;
+  margin-bottom: 16rpx;
+}
+
+.userInfo>image {
+  width: 15vw;
+  height: 15vw;
+  margin-left: 1.5em;
+  margin-right: 1.5em;
+  border-radius: 50%;
+  border: 1px solid gainsboro;
+}

@@ -1,0 +1,21 @@
+<view class="content">
+	<textarea placeholder="请填写需要反馈的问题和意见" bindinput="input"/>
+	<view class="bg">
+		<view class="mobile-title">
+			<image src="{{imgs.verifyIconTel}}"/>
+			手机号（非必填）
+		</view>
+		<input placeholder="请输入手机号" placeholder-style="z-index:0;" bindinput="mobileInput" value="{{mobile}}"/>
+	</view>
+	<view class="colorText text">如反馈设备故障，请务必填写手机号，方便售后人员直接联系您。</view>
+</view>
+
+<button bindtap="submit" class="bottomButton">提交</button>
+
+<modal visible="{{success}}" bindcancel="hide" bindsubmit="hide" submit="好的">
+	<view style="padding: 1.5em;">
+		<image src="{{imgs.popIconSent}}" class="modalIcon" mode="widthFix"/>
+		<view class="colorText">信息已发送</view>
+		<view class="colorText">请等候售后人员联系。</view>
+	</view>
+</modal>

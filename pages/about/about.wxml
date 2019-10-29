@@ -1,0 +1,7 @@
+<image src="{{imgs.iconLogo}}" class="logo" mode="aspectFit"/>
+<view class="name color">{{name}}</view>
+<view class="version colorText">{{version}}</view>
+<view class="text colorText">
+	<span class="color">骑士充电</span>
+<span style="color:gray">是东莞骑士换电电子科技有限公司旗下的共享充电柜运营品牌，致力于改变人们的出行模式，打造无限续航的能源共享平台。充电采用智能硬件+APP+云平台+GPS构建的移动互联模式，改变了传统的消费习惯，以租代购；平台运用分布式新能源标准化运营管理模式，改变了电动车分散充电的方式。我们采用共享模式，使得个人充电方便快捷。完美解决电池充电安全、充电不方便和电池续航的问题，开启了高效的充电模式和续航时代。</span>
+</view>
