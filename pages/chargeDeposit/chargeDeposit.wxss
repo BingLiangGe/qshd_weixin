@@ -31,7 +31,7 @@
 }
 .detailed {
   width: 90vw;
-  height: 7vh;
+  height: 6vh;
   margin-top: 7vh;
   display: flex;
  

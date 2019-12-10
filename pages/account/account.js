@@ -4,6 +4,7 @@ const { getStoreToPage } = require('../../utils/pageUtil');
 getStoreToPage({
 	data: {
 		showTel: false,
+    isCard:true,
 		city: ''
 	},
 	callTel() {

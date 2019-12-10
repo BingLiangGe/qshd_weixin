@@ -8,14 +8,14 @@ page{
 	border-top: 1rpx solid #eee;
 }
 
-button{
+/* button{
 	background: #2770e1;
 	color: #fff;
 	font-size: 28rpx;
 
 	box-shadow: 0 1px 5px rgba(0,0,0,0.2);
 	margin-top: 1em;
-}
+} */
 button.disabled{
 	background: #737373;
 }
@@ -23,10 +23,10 @@ button.disabled{
 .small,small{
 	font-size: 0.7em;
 }
-.button-hover,.button.button-hover{
+/* .button-hover,.button.button-hover{
 	background: #1f5cb8;
 	color: #fff;
-}
+} */
 
 .color{
 	color: #2770e1;
@@ -42,7 +42,7 @@ button.disabled{
 	font-size: 1.5em;
 }
 
-.button{
+/* .button{
 	background: #2770e1;
 	color: #fff;
 	border-radius: 4px;
@@ -50,14 +50,14 @@ button.disabled{
 	font-size: 0.8em;
 	line-height: 1;
 	vertical-align: middle;
-}
-.button .icon{
+} */
+/* .button .icon{
 	width: 1em;
 	height: 1em;
 	display: inline-block;
 	vertical-align: middle;
 	margin-right: 3px;
-}
+} */
 
 .bottomButton{
 	position: fixed;

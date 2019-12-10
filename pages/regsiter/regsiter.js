@@ -30,10 +30,6 @@ connectPage({
   },
   submit() {
     const { codeDisabled, mobileDisabled, passwordDisabled, mobile, password, verifyCode} = this.data;
-    console.log(verifyCode)
-    console.log(passwordDisabled)
-    console.log(mobileDisabled)
-    console.log(codeDisabled)
     if (mobileDisabled && passwordDisabled && codeDisabled){
       app.alert('通过');
       return;

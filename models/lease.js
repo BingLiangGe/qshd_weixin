@@ -39,22 +39,27 @@ module.exports = extend({
     fetchOrder: false, // 是否已经请求了订单
     changeBatteryOrderNo: null, // 换电池时新加的订单
     message: '',
+    
     code: 0
   },
   effects: {
+    *payCard({paytype}, { put }){
+    console.log(paytype)
+
+    },
 
 
     //充电柜扫码逻辑
     * scanCharge({  url  }, { put}) {
       const {app,lease: {order, fetchOrder } } = yield select(s => s);
       const { wallets  } = app;
-      if (!fetchOrder) {
-        wx.showLoading({
-          title: '同步订单...',
-          mask: true
-        });
-        yield take('lease/setFetchOrder');
-      }
+      // if (!fetchOrder) {
+      //   wx.showLoading({
+      //     title: '同步订单...',
+      //     mask: true
+      //   });
+      //   yield take('lease/setFetchOrder');
+      // }
       let user = app.user;
       if (!user) {
         wx.showLoading({
@@ -114,14 +119,12 @@ module.exports = extend({
             content: '如要继续充电请再次扫码',
             cancelText: '否',
             confirmText: '是',
-            success: function(res) {
+            success: (res) =>{
               if (res.confirm) {
-                console.log('用户点击确定')
                 wx.navigateTo({
                   url: '../charge_schedule/charge_schedule'
                 });
               } else if (res.cancel) {
-                console.log('用户点击取消')
               }
             }
           
@@ -292,70 +295,6 @@ module.exports = extend({
       });
     },
 
-    * refreshOrder({
-      init
-    }, {
-      put
-    }) {
-      console.log('刷新');
-
-      refreshOrderKey = Math.random();
-      const thisKey = refreshOrderKey;
-      const {
-        user
-      } = yield select(s => s.app);
-      if (user) {
-        let newData = null;
-        try {
-          newData = yield call(appApi.getUsingOrder);
-          yield put({ type: 'setFetchOrder',  order: newData });  } catch (error) {
-          return console.error('刷新订单错误', error);
-        }
-        console.log('刷到订单', newData);
-        const {changeBatteryOrder} = yield select(s => s.lease);
-        if (!newData) {
-          if (!init) wx.hideLoading();
-          if (changeBatteryOrder) { // 换电池
-            yield put({
-              type: 'set',
-              changeBatteryOrder: null
-            });
-            yield put({
-              type: 'pay',
-              order: changeBatteryOrder,
-              sno: changeBatteryOrder.sno
-            });
-          }
-          return;
-        } else {
-          if (changeBatteryOrder && changeBatteryOrder.orderNo === newData.orderNo) { // 已经切换了换电池的订单
-            wx.hideLoading();
-            yield put({
-              type: 'set',
-              changeBatteryOrder: null
-            });
-            // wx.showModal({ title: '更换电池', content: '新电池柜门已打开，请取走电池。' });
-            // refreshOrderTime = 10000;
-          }
-          yield put({
-            type: 'set',
-            order: newData
-          });
-          if (!newData.batterySno) return; // 没有电池不刷订单
-          const data = yield call(appApi.getDeviceData, newData.batterySno); // 刷新设备电量信息
-          yield put({
-            type: 'set',
-            power: data.battery_soc
-          });
-        }
-      }
-      console.log(`等${refreshOrderTime / 1000}秒`);
-      yield call(wait, );
-      if (thisKey !== refreshOrderKey) return;
-      yield put({
-        type: 'refreshOrder'
-      });
-    },
   
     * showOrderLoading({order}, { put }) { // 刷新状态框
       wx.hideLoading();

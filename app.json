@@ -1,6 +1,7 @@
 {
   "pages": [
     "pages/index/index",
+    "pages/payCard/payCard",
     "pages/chargeDeposit/chargeDeposit",
     "pages/phoneNumber/phoneNumber",
     "pages/login/login",
@@ -21,7 +22,7 @@
     "pages/wallet/record",
     "pages/verifyMobile/verifyMobile",
     "pages/feedback/feedback",
-    "pages/buyCard/buyCard",
+
     "pages/about/about",
     "pages/pay/pay",
     "pages/order/order"

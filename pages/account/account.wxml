@@ -1,55 +1,73 @@
 <view class="card">
-	<image src="{{props.user?props.user.avatar||imgs.infoIconHeadSculpture:imgs.infoIconHeadSculpture}}" class="avatar"/>
-	<view>
-		<view class="name color">{{props.user?props.user.nickname:''}}</view>
-		<view>{{mobile}}</view>
-    
-		<!--<view class="color">已缴纳押金：{{city}}</view>-->
-	</view>
-  	<view class="name color" style='margin-left:100rpx;'>ID:{{props.user?props.user.id:''}}</view>
+  <image src="{{props.user?props.user.avatar||imgs.infoIconHeadSculpture:imgs.infoIconHeadSculpture}}" class="avatar" />
+  <view>
+    <view class="name color">{{props.user?props.user.nickname:''}}</view>
+    <view>{{mobile}}</view>
+
+    <!--<view class="color">已缴纳押金：{{city}}</view>-->
+  </view>
+  <view class="name color" style='margin-left:100rpx;'>ID:{{props.user?props.user.id:''}}</view>
+</view>
+<view class="memeber_card flex justify_content  align_items flex_direction">
+
+  <view class="memeber_list" wx:if="{{!isCard}}">
+    <view class="font_size_14 font_weight">账号余额</view>
+
+  </view>
+
+  <view class="memeber_list"  bindtap="navigate" data-url="../payCard/payCard" wx:else>
+    <view class="flex margin_bottom_25">
+      <text class="card_title" decode="true">会员</text>
+      <text class="card_detail  flex justify_content  align_items">了解详情</text>
+    </view>
+
+    <view class="margin_left_50">开通后免费使用充电，点击了解详情</view>
+  </view>
+
+
 </view>
 <view class="list">
-	<!-- <view class="item bbr" bindtap="navigate" data-url="../wallet/wallet">
+  <!-- <view class="item bbr" bindtap="navigate" data-url="../wallet/wallet">
 		<image src="{{imgs.infoIconWallet}}" class="icon"/>
 		<span>我的钱包</span>
 		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
 	</view> -->
-	<view class="item bbr" bindtap="navigate" data-url="../order/order">
-		<image src="{{imgs.infoIconOrder}}" class="icon"/>
-		<span>我的订单</span>
-		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
-	</view>
-  	<!-- <view class="item bbr" bindtap="navigate" data-url="../paymentRecord/order">
+  <view class="item bbr" bindtap="navigate" data-url="../order/order">
+    <image src="{{imgs.infoIconOrder}}" class="icon" />
+    <span>我的订单</span>
+    <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
+  </view>
+  <!-- <view class="item bbr" bindtap="navigate" data-url="../paymentRecord/order">
 		<image src="{{imgs.infoIconOrder}}" class="icon"/>
 		<span>账单明细</span>
 		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
 	</view> -->
-	<view class="item bbr" bindtap="navigate" data-url="../feedback/feedback">
-		<image src="{{imgs.infoIconFeedback}}" class="icon"/>
-		<span>问题反馈</span>
-		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
-	</view>
-  	<view class="item bbr" bindtap="navigate" data-url="../chargeDeposit/chargeDeposit">
-		<image src="{{imgs.infoIconFeedback}}" class="icon"/>
-		<span>押金充值</span>
-		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
-	</view>
-  	<view class="item bbr " bindtap="callTel">
-		<image src="{{imgs.infoIconTel}}" class="icon"/>
-		<span>联系客服</span>
-		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
-	</view>
-  
-	<view class="item " bindtap="navigate" data-url="../about/about">
-		<image src="{{imgs.infoIconAbout}}" class="icon"/>
-		<span>关于骑士充电</span>
-		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
-	</view>
+  <view class="item bbr" bindtap="navigate" data-url="../feedback/feedback">
+    <image src="{{imgs.infoIconFeedback}}" class="icon" />
+    <span>问题反馈</span>
+    <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
+  </view>
+  <view class="item bbr" bindtap="navigate" data-url="../chargeDeposit/chargeDeposit">
+    <image src="{{imgs.infoIconFeedback}}" class="icon" />
+    <span>押金充值</span>
+    <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
+  </view>
+  <view class="item bbr " bindtap="callTel">
+    <image src="{{imgs.infoIconTel}}" class="icon" />
+    <span>联系客服</span>
+    <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
+  </view>
+
+  <view class="item " bindtap="navigate" data-url="../about/about">
+    <image src="{{imgs.infoIconAbout}}" class="icon" />
+    <span>关于骑士充电</span>
+    <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
+  </view>
 
 </view>
 <modal visible="{{showTel}}" bindcancel="callTel" bindsubmit="call" submit="拨打">
-	<view style="padding: 1.5em;">
-		<image src="{{imgs.popIconTel}}" class="modalIcon" mode="widthFix"/>
-		<span>400-8321832</span>
-	</view>
+  <view style="padding: 1.5em;">
+    <image src="{{imgs.popIconTel}}" class="modalIcon" mode="widthFix" />
+    <span>400-8321832</span>
+  </view>
 </modal>

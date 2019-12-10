@@ -1,0 +1,131 @@
+.flex{
+  display: flex;
+}
+.flex_direction{
+   flex-direction: column;
+}
+.justify_content{
+  justify-content: center;
+}
+.align_items{
+    align-items: center;
+}
+.font_size_12{
+
+font-size: 24rpx;
+}
+.font_size_14{
+
+font-size: 28rpx;
+}
+.font_size_16{
+
+font-size: 32rpx;
+}
+.font_weight{
+  font-weight: bold;
+}
+.content{
+  display: flex;
+  flex-direction: column;
+
+  
+}
+.title{
+line-height: 60rpx;
+text-indent: 0.25cm;
+color: gray;
+
+}
+radio-group{
+margin-left: 50rpx;
+ width: 90%;
+   height: 100%;
+   columns: 1;
+   column-gap: 30rpx;
+
+   line-height: 28px;
+}
+.title_explain{
+  width: 100vw;
+  color: white;
+  height: 300rpx;
+  background-image: linear-gradient(to right, #B096F2 , #00DAB2);
+}
+radio{
+  width: 200rpx;
+}
+.set_meal{
+  position: relative;
+    width: 65vw;
+    padding-left: 20vw;
+    padding-right: 10vw;
+    padding-top: 5vh;
+    margin-left: 2.5vw;
+  height: 10vh;
+  color: white;
+ background-image: linear-gradient(to right, #B096F2 , #00DAB2);
+  border-radius: 8px;
+}
+.set_meal_titile{
+  position: absolute;
+  font-weight: bold;
+  font-size: 36rpx;
+  top:4vh;
+  left:10vw;
+
+}
+.set_meal_subheading{
+  
+  font-size: 24rpx;
+}
+.set_meal_price{
+  position: absolute;
+  right:10vw;
+  top: 60rpx;
+
+}
+
+.payment{
+  position: fixed;
+  border-radius: 0;
+  bottom: 0px;
+  width: 100vw;
+  height: 80rpx;
+  color: white;
+   background-image: linear-gradient(to right, #7DC500, #00DAB0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.select_city_list{
+  width: 150rpx;
+  height: 60rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: gray;
+  margin-left: 30rpx;
+  border: 1px solid yellowgreen;
+}
+.select_city_list_check{
+  width: 150rpx;
+  height: 60rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+background-color: #00DAB0;
+  color:white;
+  margin-left: 30rpx;
+ border: 1px solid #00DAB0;
+}
+.select_city_check{
+  font-size: 24rpx;
+  color: red;
+}
+.select_city{
+  display: flex;
+
+  width: 100vw;
+}

@@ -1,0 +1,32 @@
+<view class="content">
+
+
+  <view class="title_explain">说明</view>
+  <view>
+    <view class="title">城市选择:<text class="select_city_check">当前选择:{{selctCity}}</text></view>
+    <view class="select_city">
+    <block wx:for="{{list}}" wx:for-item="campus" wx:key="campusId">
+      <view class='{{campus.campusId==selsectId?"select_city_list_check":"select_city_list"}}' data-id="{{campus.campusId}}" bindtap='{{campus.campusId==selsectId?"":"checkCurrent"}}'>{{campus.name}}</view>
+   
+       </block>
+    </view>
+
+
+    <view class="title"> 月卡选择</view>
+
+  </view>
+  <view class="flex  set_meal">
+    <view class="set_meal_titile">月卡服务
+      <text class="set_meal_subheading">服务31天，日均9.9</text>
+    </view>
+    <!-- <view class="set_meal_subheading">服务31天，日均9.9</view> -->
+    <view class="set_meal_price">¥299</view>
+  </view>
+  <view class="title">选择支付方式</view>
+  <radio-group>
+    <radio value='footerball' checked="true">微信</radio>
+
+  </radio-group>
+
+  <button class="payment" bindtap="pay">确认开通</button>
+</view>
