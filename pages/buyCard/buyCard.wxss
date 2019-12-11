@@ -1,85 +1,310 @@
 /* pages/buyCard/buyCard.wxss */
-.content{
-	padding: 1.2em 0.8em;
-	box-sizing: border-box;
-	background: #fff;
-	min-height: 60vh;
-}
-.header{
-	position: relative;
-	padding: 1em 2em;
-	height: 40vw;
-	box-sizing: border-box;
-	color: #fff;
-	background-size: 100% 100%;
-	background-repeat: no-repeat;
-}
-.title{
-	font-size: 2em;
+
+page {
+  /* background-color:#F5F5F5; */
 }
 
-.h1{
-	font-size: 1.2em;
-	margin-top: 1em;
-}
-.h1>span{
-	color: #2770e1;
-}
-
-.item{
-	box-shadow: 0 0 3px rgba(0,0,0,0.2);
-	border-radius: 4px;
-	width: 48%;
-	padding: 0.8em 0;
-	margin: 0.5em 0;
-	text-align: center;
-	display: inline-block;
-}
-.item.active,.cardItem.active{
-	background: #2770e1;
-	color: #fff;
-}
-.li{
-	margin: 1em 0;
-	padding-left: 1em;
-	position: relative;
-	color: #888;
-}
-.li::before{
-	font-size: 2em;
-	line-height: 0.75em;
-	content: '·';
-	position: absolute;
-	left: 0;
+.content {
+  box-sizing: border-box;
+  min-height: 100vh;
+  margin-bottom: 100rpx;
+  position: relative;
+  background-color: #fff;
 }
 
-.cardItem{
-	box-shadow: 0 0 3px rgba(0,0,0,0.2);
-	margin: 0.8em 0;
-	padding: 0 2em;
-	font-size: 0.8em;
-	border-radius: 4px;
-	height: 48px;
-	position: relative;
-	display:table;
-	width: 100%;
-	box-sizing: border-box;
+.header {
+  position: relative;
+  padding: 1em 2em;
+  height: 40vw;
+  box-sizing: border-box;
+  color: #fff;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
 }
-.cardItem>.price{
-	display: inline-block;
-	font-size: 1.4em;
-	line-height: 48px;
-	position: absolute;
-	right: 2em;
-	top: 0;
+
+.title {
+  font-size: 2em;
 }
-.cardItem>.des{
-	display:table-cell;
-  vertical-align:middle;
+
+.h1 {
+  font-size: 1.2em;
+  margin-top: 1em;
 }
-.cardItem>.des>view{
-	color: #2770e1;
+
+.mycouponP {
+  color: gray;
 }
-.cardItem.active>.des>view{
-	color: rgba(255,255,255,0.8)
+
+.h1>span {
+  color: #2770e1;
+}
+
+.freeze {
+  background-color: #2770e1;
+  line-height: 70rpx;
+  position: fixed;
+  bottom: 170rpx;
+  margin-left: 10%;
+  width: 80%;
+  color: white;
+  font-size: 32rpx;
+  text-align: center;
+}
+
+.freeze-gary {
+  background-color: #2770e1;
+  line-height: 70rpx;
+  position: fixed;
+  bottom: 170rpx;
+  margin-left: 10%;
+  width: 80%;
+  color: white;
+  font-size: 32rpx;
+  text-align: center;
+}
+
+.item {
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  width: 40vw;
+  padding: 0.8em 0;
+  margin: 0.5em 0;
+  text-align: center;
+  display: inline-block;
+}
+
+.active {
+  border: 2px solid goldenrod!important;
+  color: goldenrod!important;
+}
+
+.li {
+  margin: 1em 0;
+  padding-left: 1em;
+  position: relative;
+  color: red;
+}
+
+.li::before {
+  font-size: 2em;
+  line-height: 0.75em;
+  content: '·';
+  position: absolute;
+  left: 0;
+}
+
+.cardItem {
+  border: 1px solid gainsboro;
+  width: 40vw;
+  margin-left: 6vw;
+  margin-bottom: 2vh;
+  font-size: 0.8em;
+  border-radius: 4px;
+  height: 200rpx;
+  position: relative;
+  display: table;
+  box-sizing: border-box;
+}
+
+.monthSub {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.cardItem>.price {
+  display: inline-block;
+  font-size: 1.4em;
+  line-height: 48px;
+  position: absolute;
+  right: 5em;
+  top: 30rpx;
+}
+
+.cardItem>.des {
+  position: absolute;
+  bottom: 40rpx;
+  left: 8vw;
+}
+
+.cardItem>.des>view {
+  color: #2770e1;
+}
+
+.cardItem.active>.des>view {
+  color: rgba(255, 255, 255, 0.8);
+  border: 1px solid bisque;
+}
+
+.getPrice {
+  margin-top: 30rpx;
+  margin-bottom: 50rpx;
+}
+
+.bomButton {
+  margin-top: 0;
+  border-radius: 5px;
+  width: 30%;
+  height: 70rpx;
+  font-weight: bold;
+  font-size: 1.2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  right: 40rpx;
+  bottom: 10rpx;
+  background-color: #2770e1;
+  color: white;
+}
+
+.payMent {
+  width: 100%;
+  line-height: 80rpx;
+  position: fixed;
+  display: flex;
+  background-color: white;
+  bottom: 0;
+}
+
+.payMentV {
+  width: 100%;
+  position: relative;
+  height: 100rpx;
+  background-color: white;
+  display: flex;
+  align-items: center;
+}
+
+.payMentV view {
+  margin-left: 40rpx;
+}
+
+.price {
+  font-weight: bold;
+  font-size: 28rpx;
+}
+
+.discount {
+  padding-left: 10rpx;
+  font-size: 24rpx;
+}
+
+.deduction {
+  position: fixed;
+  bottom: 130rpx;
+  width: 100%;
+  height: 70rpx;
+  display: flex;
+  align-items: center;
+  background-color: white;
+}
+
+.couponSty {
+  margin-left: 50rpx;
+  flex: 3.5;
+}
+
+.deduc {
+  width: 90%;
+  margin-left: 5%;
+  height: 50rpx;
+  display: flex;
+  align-items: center;
+  /* border-top: 1px solid  des#fff;
+  border-bottom: 1px solid #fff;  */
+}
+
+.deductions {
+  position: fixed;
+  bottom: 250rpx;
+  width: 90%;
+  margin-left: 5%;
+  height: 70rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid #fff;
+  border-bottom: 1px solid #fff;
+}
+
+.update {
+  color: #2770e1;
+  margin-left: 20rpx;
+}
+
+.showInput {
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+/*新样式*/
+
+.list_box {
+  padding: 0 30rpx;
+  box-sizing: border-box;
+}
+
+.context_describle {
+  font-size: 30rpx;
+  font-weight: 600;
+  border-bottom: 1px solid #eee;
+  line-height: 70rpx;
+  box-sizing: border-box;
+}
+
+.header_container {
+  box-shadow: 4rpx 4rpx 10rpx #eee;
+  width: 100%;
+  height: 100rpx;
+  font-size: 28rpx;
+  position: fixed;
+  top: 0;
+  z-index: 9;
+  background-color: #fff;
+}
+
+.city_selector_container {
+  transition: all ease-in-out 0.3s;
+  margin: 30rpx 0;
+}
+
+.province_container {
+  padding: 30rpx;
+  padding-bottom: 0;
+  border-bottom: 1px dashed #eee;
+}
+
+.province_box {
+  padding: 0 30rpx;
+  height: 70rpx;
+  line-height: 70rpx;
+  text-align: center;
+  border: 1px solid #eee;
+  display: inline-block;
+  margin-right: 20rpx;
+  margin-bottom: 20rpx;
+  box-sizing: border-box;
+}
+
+.city_container, .card_container {
+  padding: 30rpx;
+}
+
+.card_container {
+}
+.second_describle_context{
+  padding: 20rpx 0 40rpx;
+}
+.card_items_container{
+  width: 100%;
+  height: 100rpx;
+  padding: 0 30rpx;
+  box-sizing: border-box;
+  border: 1px solid #eee;
+  margin-bottom: 20rpx;
+}
+.des {
+  font-size: 24rpx;
+}
+.rules_container{
+  padding: 30rpx;
 }

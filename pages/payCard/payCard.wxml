@@ -3,12 +3,14 @@
 
   <view class="title_explain">说明</view>
   <view>
-    <view class="title">城市选择:<text class="select_city_check">当前选择:{{selctCity}}</text></view>
+    <view class="title">城市选择:
+      <text class="select_city_check">当前选择:{{selctCity}}</text>
+    </view>
     <view class="select_city">
-    <block wx:for="{{list}}" wx:for-item="campus" wx:key="campusId">
-      <view class='{{campus.campusId==selsectId?"select_city_list_check":"select_city_list"}}' data-id="{{campus.campusId}}" bindtap='{{campus.campusId==selsectId?"":"checkCurrent"}}'>{{campus.name}}</view>
-   
-       </block>
+      <block wx:for="{{list}}" wx:for-item="campus" wx:key="campusId">
+        <view class='{{campus.campusId==selsectId?"select_city_list_check":"select_city_list"}}' data-id="{{campus.campusId}}" bindtap='{{campus.campusId==selsectId?"":"checkCurrent"}}'>{{campus.name}}</view>
+
+      </block>
     </view>
 
 

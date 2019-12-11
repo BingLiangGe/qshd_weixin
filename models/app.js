@@ -40,6 +40,10 @@ module.exports = extend({
 				code: loginRes.code,
 				appId: config.appid
 			});
+      wx.setStorage({
+        key: 'token',
+        data: res.token.jwtAuthenticationDto.token,
+      })
 			setData('token', res.token.jwtAuthenticationDto.token);
 			setData('openid', res.openid);
 			const userRes = yield call(appApi.userInfo);
@@ -80,7 +84,7 @@ module.exports = extend({
 				avatar: info.avatarUrl,
 				city: info.city,
 				gender: info.gender,
-				nickname: info.nickName,
+				nickname: "马云",//info.nickName,
 				province: info.province,
 			};
 			Object.keys(userInfo).forEach(k => {

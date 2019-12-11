@@ -1,11 +1,13 @@
 /*通用样式*/
-.body,page{
-	min-height: 100vh;
-	font-size: 14px;
-	background: #f8fbfe
+
+.body, page {
+  min-height: 100vh;
+  font-size: 14px;
+  background: #f8fbfe;
 }
-page{
-	border-top: 1rpx solid #eee;
+
+page {
+  border-top: 1rpx solid #eee;
 }
 
 /* button{
@@ -16,30 +18,34 @@ page{
 	box-shadow: 0 1px 5px rgba(0,0,0,0.2);
 	margin-top: 1em;
 } */
-button.disabled{
-	background: #737373;
+
+button.disabled {
+  background: #737373;
 }
 
-.small,small{
-	font-size: 0.7em;
+.small, small {
+  font-size: 0.7em;
 }
+
 /* .button-hover,.button.button-hover{
 	background: #1f5cb8;
 	color: #fff;
 } */
 
-.color{
-	color: #2770e1;
-}
-.deepColor{
-	color: #113770;
-}
-.colorText{
-	/* color: #888; */
+.color {
+  color: #2770e1;
 }
 
-.big{
-	font-size: 1.5em;
+.deepColor {
+  color: #113770;
+}
+
+.colorText {
+  /* color: #888; */
+}
+
+.big {
+  font-size: 1.5em;
 }
 
 /* .button{
@@ -51,6 +57,7 @@ button.disabled{
 	line-height: 1;
 	vertical-align: middle;
 } */
+
 /* .button .icon{
 	width: 1em;
 	height: 1em;
@@ -59,20 +66,77 @@ button.disabled{
 	margin-right: 3px;
 } */
 
-.bottomButton{
-	position: fixed;
-	bottom: 0;
-	width: 100%;
-	line-height: 3.2;
-	font-size: 1.2em;
-	border-radius: 0;
-	height: auto;
+.bottomButton {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  line-height: 3.2;
+  font-size: 1.2em;
+  border-radius: 0;
+  height: auto;
 }
 
-
-.bbr{
-	border-bottom: 1rpx solid #ccc;
+.bbr {
+  border-bottom: 1rpx solid #ccc;
 }
-.btr{
-	border-top: 1rpx solid #ccc;
+
+.btr {
+  border-top: 1rpx solid #ccc;
+}
+
+/*display*/
+
+.flex {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+}
+
+.flex_justify_center {
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+}
+
+.flex_align_items_center {
+  align-items: center;
+}
+
+.flex_direction_column {
+  -webkit-box-orient: vertical;
+  -ms-flex-direction: column;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+}
+
+.justify_space_around {
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  -webkit-justify-content: space-around;
+  justify-content: space-around;
+}
+
+.justify_space_between {
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+}
+
+.flex_grow_1 {
+  -webkit-box-flex: 1.0;
+  -moz-flex-grow: 1;
+  -webkit-flex-grow: 1;
+  flex-grow: 1;
+}
+
+.flex_1 {
+  -prefix-box-flex: 1;
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  -moz-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
 }

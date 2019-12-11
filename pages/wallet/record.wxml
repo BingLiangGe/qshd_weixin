@@ -1,3 +1,4 @@
+
 <wxs module="toFixed">
 module.exports = function(num) {
 	return num.toFixed(2);
@@ -12,13 +13,11 @@ module.exports = function(num) {
 			<view class="colorText">{{item.time}}</view>
 		</view>
 		<view>
-			<view>{{item.operatorType==2?'-':'+'}}{{toFixed(item.fee)}}</view>
+			<view>{{item.operatorType==4?'+':'+'}}{{toFixed(item.fee)}}</view>
 			<view class="colorText">{{item.operatorType==4?'押金':'余额'}} {{toFixed(item.balance)}}</view>
 		</view>
 	</view>
 </view>
 <view wx:else>
 	<template is="nodata"/>
-
-  
 </view>

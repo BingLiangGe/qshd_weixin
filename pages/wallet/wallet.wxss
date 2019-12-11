@@ -1,33 +1,88 @@
-@import '../account/account.wxss';
-
-.box{
-	padding: 0.5em 1em;
+.item>.icon-arrow, .icon-arrow {
+  float: right;
+  width: 0.625em;
+  height: 1em;
+  margin-top: 0.2em;
 }
 
+.cards{
+	margin-bottom: 1em;
+	display: flex;
+	padding: 1.5em;
+	align-items: center;
+}
 .card-view{
-	height: 26vw;
+  position: relative;
+  margin-top: 10rpx;
+	height: 35vw;
 	background-size:100% 100%;
 	background-repeat:no-repeat;
-	color: #fff;
-	padding-top: 2em;
+	color: white;
+ 
+
+
+
 }
 .des{
-	padding-left: 4em;
-	font-size: 0.8em;
+  display: block;
+ margin-left: 20vw;
+	font-size:32rpx;
+  color: white;
+  font-weight: bold;
+ 
+
+}
+.desss{
+  min-height: 1vh;
+  font-weight: bold;
+	padding-left:5em;
+	font-size:32rpx;
+}
+.month_use{
+  padding-top:4vh;
+}
+.dess{
+  position: absolute;
+  top: 70rpx;
+  left: 20vw;
+	font-size:40rpx;
+  color: white;
+  font-weight: bold;
+  font-style: italic;
+}
+.card_price{
+margin-top:30rpx;
 }
 .card{
-	background: transparent;
-	padding: 0 2em;
+height:163rpx;
+display: flex;
+
+align-items: center;
+
 }
 .iconArrowRight{
-	flex-grow: 1;
-	text-align: right;
+position: absolute;
+width: 150rpx;
+height: 100rpx;
+right: 30rpx;
+display: flex;
+justify-content: center;
+align-items: center;
+bottom: 10rpx;
+float: right;
 }
 .icon-arrow{
 	margin-left: 0.5em;
+  margin-bottom: 2rpx;
 }
 .money{
-	font-size: 2.4em;
+  
+
+  margin-left: 20vw;
+	font-size: 2.3em;
+  color: white;
+  font-weight: bold;
+  font-style: italic;
 }
 small{
 	font-size: 0.5em;
@@ -60,12 +115,19 @@ small{
 }
 
 .package{
-	padding-top:0.5em;
+	/* padding-top:0.5em;
 	border-radius:1%;
-	box-shadow:0 0 5px rgba(0,0,0,0.2);
-	margin:1em 1.9% 1.5em;
+	box-shadow:0 0 5px rgba(0,0,0,0.2); */
+	/* margin:1em 1.9% 1.5em; */
+
+  /* margin-bottom: 20rpx; */
 }
 .city{
-	padding-left: 2%;
+
 	font-size: 1.2em;
+  font-weight: bold;
+  position: absolute;
+  right:30rpx;
+  top:40rpx;
+ 
 }

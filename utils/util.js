@@ -23,7 +23,7 @@ const formatTime = date => {
 	const minute = date.getMinutes();
 	const second = date.getSeconds();
 
-	return `${[year, month, day].map(formatNumber).join('/')} ${[hour, minute, second].map(formatNumber).join(':')}`;
+	return `${[year, month, day].map(formatNumber).join('/')} ${[hour, minute, second].map(formatNumber).join(':')}`; 
 };
 
 const formatNumber = n => {
@@ -32,20 +32,22 @@ const formatNumber = n => {
 };
 
 function request(url, opt) {
-	console.log('请求：', url, opt.data);
 	const timeout = opt.timeout || 30 * 1000;// 默认30秒超时
 	const p = new Promise((resolve, ret) => {
+    let token = getData('token')
+    if(!token) {
+      token = wx.getStorageSync("token")
+    }
 		wx.request({
 			...opt,
 			url,
-			header: { ...opt.header, Authorization: getData('token'), Version: config.apiVersion },
+			header: { ...opt.header, Authorization: token, Version: config.apiVersion },
 			data: opt.body ? opt.body : {
 				appKey: config.appKey,
 				data: opt.data,
 				version: config.apiVersion
 			},
 			success: res => {
-				console.log('返回', res, new Date());
 				if (checkStatus(res)) {
 					resolve(res.data);
 				} else {
@@ -327,10 +329,21 @@ function getDeviceStateIconName(code) {
 	}
 }
 
+function buttonClicked(self) {
+  self.setData({
+    buttonClicked: true
+  })
+  setTimeout(function () {
+    self.setData({
+      buttonClicked: false
+    })
+  }, 3000)
+}
+
 module.exports = {
 	formatTime, request, checkStatus, parseJSON, urlToSno,
 	timeToDes, timeToValue, timeToDateString, isEqual, get,
 	cloneDeep, wait, paramsControl, setData, getData, getOrderListParams,
 	balanceType, getDistance, getBalance, promiseTimeout,
-	getDeviceStateIconName, getPackage, equalCity
+  getDeviceStateIconName, getPackage, equalCity, buttonClicked
 };

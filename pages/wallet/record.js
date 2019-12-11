@@ -20,9 +20,17 @@ getStoreToPage({
 			size: 20
 		}).then(res => {
 			if (!res || !res.records.length) return;
+ 
+      console.log(res)
 			res.records.forEach(r => {
 				const d = new Date(r.time);
-				r.time = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()} ${d.getHours()}:${d.getMinutes()}:${d.getSeconds()}`;
+        let getSecon=d.getSeconds();
+         getSecon=p(getSecon);  
+        let getMin=d.getMinutes();
+        getMin = p(getMin);
+        let getHour = d.getHours();
+         getHour = p(getHour);
+        r.time = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()} ${d.getHours()}:${getMin}:${getSecon}`;
 			});
 			this.setData({ list: list.concat(res.records) });
 			this.nextPage = nextPage + 1;
@@ -38,3 +46,5 @@ getStoreToPage({
 },
 'app.user'
 );
+function p(s) {
+  return s < 10 ? '0' + s : s;}

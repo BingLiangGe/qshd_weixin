@@ -1,3 +1,34 @@
+<wxs module="m1">
+  module.exports.getStatus = function(formType) {
+    if (formType == 1) {
+      return '优惠券'
+    } else if (formType == 0) {
+      return '自费'
+    } else if (formType == 2) {
+      return '企业代缴'
+    } else if (formType == 5) {
+      return '冻结月卡返'
+    }
+  }
+  module.exports.getActiveStatus = function(activeStatus) {
+    if (activeStatus == -1) {
+      return '已失效'
+    } else if (activeStatus == 3) {
+      return '已使用'
+    } else if (activeStatus == 7) {
+      return '已退款'
+    } else if (activeStatus == 9) {
+      return '已清零'
+    } else if (activeStatus == 0) {
+      return '未激活'
+    } else if (activeStatus == 1) {
+      return '激活'
+    } else if (activeStatus == 2) {
+      return '冻结'
+    }
+  }
+</wxs>
+
 <view class="card">
   <image src="{{props.user?props.user.avatar||imgs.infoIconHeadSculpture:imgs.infoIconHeadSculpture}}" class="avatar" />
   <view>
@@ -8,21 +39,45 @@
   </view>
   <view class="name color" style='margin-left:100rpx;'>ID:{{props.user?props.user.id:''}}</view>
 </view>
-<view class="memeber_card flex justify_content  align_items flex_direction">
+<view class="memeber_card {{firstUsedCardMsg === null ? 'transitionEase' : ''}} flex justify_content  align_items flex_direction">
 
   <view class="memeber_list" wx:if="{{!isCard}}">
     <view class="font_size_14 font_weight">账号余额</view>
 
   </view>
 
-  <view class="memeber_list"  bindtap="navigate" data-url="../payCard/payCard" wx:else>
+  <view class="memeber_list" wx:if="{{firstUsedCardMsg === false}}" bindtap="navigate" data-url="/pages/buyCard/buyCard">
     <view class="flex margin_bottom_25">
-      <text class="card_title" decode="true">会员</text>
+      <text class="card_title" decode="true">会员服务</text>
       <text class="card_detail  flex justify_content  align_items">了解详情</text>
     </view>
-
-    <view class="margin_left_50">开通后免费使用充电，点击了解详情</view>
+    <view class="">开通后免费使用充电，点击了解详情</view>
   </view>
+
+
+  <view wx:if="{{firstUsedCardMsg}}">
+    <view class="card_box_container {{firstUsedCardMsg.activeStatus==1?'list_activation':firstUsedCardMsg.activeStatus==0?'list_w':firstUsedCardMsg.activeStatus==7?'card_list':firstUsedCardMsg.activeStatus==3?'card_list':firstUsedCardMsg.activeStatus==9?'card_list':(firstUsedCardMsg.activeStatus==2?'listBlue':'card_list')}}">
+      <view class='list_date'>
+        <view class='list_date_time'>
+          <view hidden='{{firstUsedCardMsg.validTime?false:true}}'>到期时间：
+            <text>{{firstUsedCardMsg.validTime}}</text>
+          </view>
+        </view>
+        <view class='list_type'>{{m1.getStatus(firstUsedCardMsg.formType)}}</view>
+      </view>
+      <view class='list_title'>
+        <view style='margin-left:30rpx;color:white;'>{{firstUsedCardMsg.title}}</view>
+        <view class='usage'>{{firstUsedCardMsg.status ==7?'已退款':m1.getActiveStatus(firstUsedCardMsg.activeStatus)}}</view>
+      </view>
+      <view class='list_button'>
+
+        <view wx:if="{{firstUsedCardMsg.activeStatus>0&&firstUsedCardMsg.activeStatus!==3&&firstUsedCardMsg.activeStatus!==7&&firstUsedCardMsg.validTime&&firstUsedCardMsg.formType !==1&&firstUsedCardMsg.formType!==5||flag=='true'&&firstUsedCardMsg.activeStatus>0&&firstUsedCardMsg.activeStatus!==3&&firstUsedCardMsg.activeStatus!==7&&firstUsedCardMsg.validTime&&firstUsedCardMsg.formType !==1&&firstUsedCardMsg.formType!==5}}"
+          class='buttonRefund' bindtap='showModals'> {{firstUsedCardMsg.activeStatus ==2?'解冻':'冻结'}}</view>
+        <view wx:else> </view>
+      </view>
+    </view>
+  </view>
+
 
 
 </view>
@@ -32,26 +87,31 @@
 		<span>我的钱包</span>
 		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
 	</view> -->
+  <view class="item bbr" bindtap="navigate" data-url="/pages/wallet/record">
+    <image src="{{imgs.infoIconOrder}}" class="icon" />
+    <span>缴费记录</span>
+    <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
+  </view>
   <view class="item bbr" bindtap="navigate" data-url="../order/order">
     <image src="{{imgs.infoIconOrder}}" class="icon" />
     <span>我的订单</span>
     <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
   </view>
-  <!-- <view class="item bbr" bindtap="navigate" data-url="../paymentRecord/order">
-		<image src="{{imgs.infoIconOrder}}" class="icon"/>
-		<span>账单明细</span>
-		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
-	</view> -->
+  <view class="item bbr" bindtap="navigate" data-url="/pages/cardRecord/cardRecord">
+    <image src="{{imgs.infoIconOrder}}" class="icon" />
+    <span>我的月卡</span>
+    <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
+  </view>
   <view class="item bbr" bindtap="navigate" data-url="../feedback/feedback">
     <image src="{{imgs.infoIconFeedback}}" class="icon" />
     <span>问题反馈</span>
     <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
   </view>
-  <view class="item bbr" bindtap="navigate" data-url="../chargeDeposit/chargeDeposit">
+  <!-- <view class="item bbr" bindtap="navigate" data-url="../chargeDeposit/chargeDeposit">
     <image src="{{imgs.infoIconFeedback}}" class="icon" />
     <span>押金充值</span>
     <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
-  </view>
+  </view> -->
   <view class="item bbr " bindtap="callTel">
     <image src="{{imgs.infoIconTel}}" class="icon" />
     <span>联系客服</span>

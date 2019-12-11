@@ -1,0 +1,117 @@
+page{
+  background-color: white;
+}
+
+.content{
+  width: 100%;
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  
+  
+   align-items: center;
+
+}
+.details{
+
+ width:480rpx;
+ height:100%;
+ padding-right: 40prx;
+background-size:100% 100%;
+display: flex;
+flex-direction: column;
+justify-content: center;
+
+ 
+}
+.contentNull{
+    width: 100%;
+  min-height: 70vh;
+  display: flex;
+  font-size:60rpx;
+  flex-direction: column;
+   align-items: center;
+   justify-content: center;
+}
+.coupon{
+  margin-top: 20rpx;
+  width: 700rpx;
+  height: 200rpx;
+position: relative;
+  border-radius: 8px;
+  color: black;
+  font-size: 34rpx;
+  display: flex;
+  align-items: center;
+}
+.blue{
+   /* background-color: #1e90ff; */
+}
+.gray{
+ /* background-color: #B5B5B5; */
+}
+
+.coupon :first-child{
+  display: flex;
+  align-items: center;
+}
+.price{
+  margin-bottom: 20rpx;
+}
+  .title{
+    font-size: 24rpx;
+    color: gray;
+  }
+  .operation{
+    width:250rpx;
+     height: 200rpx;
+    position:  absolute;
+   right: 0;
+   flex-direction: column;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     background-size:100% 100%;
+  }
+  .operationNum{
+    margin-top: 20rpx;
+    color: white;
+   font-size: 54rpx;
+  }
+    .operations{
+   width:250rpx;
+     height: 200rpx;
+    position:  absolute;
+   right: 0;
+   flex-direction: column;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     background-size:100% 100%;
+ 
+  }
+  .operations:first-child{
+     
+
+  width:100rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 26rpx;
+ 
+ 
+ 
+}
+.use{
+  width:120rpx;
+  height: 40rpx;
+  border-radius: 3px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 26rpx;
+  color: gray;
+   background-color: white;
+   margin-top: 10rpx;
+   margin-bottom:3rpx;
+}

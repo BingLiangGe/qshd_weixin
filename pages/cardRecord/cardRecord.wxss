@@ -1,0 +1,174 @@
+page {
+  width: 100%;
+  height: 100%;
+}
+
+.content {
+  width: 100%;
+  /* height: 100%;   */
+  padding-bottom: 3em;
+}
+
+.nullContent {
+  width: 100%;
+  height: 70%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 65rpx;
+}
+
+.list {
+  margin-top: 20rpx;
+  margin-bottom: 20rpx;
+  width: 100%;
+  height: 250rpx;
+  /* min-height: 250rpx; */
+  background-color: #bfc0c1;
+  border-radius: 15rpx;
+  color: white;
+  box-shadow: 3px 3px 5px #dcdcdc;
+}
+
+.list_activation {
+  margin-top: 20rpx;
+  margin-bottom: 20rpx;
+  width: 100%;
+  box-sizing: border-box;
+  height: 250rpx;
+  background: linear-gradient(to left, #71e200, #00bc00, #009e00);
+  border-radius: 15rpx;
+  color: white;
+  box-shadow: 3px 3px 5px #888;
+}
+
+.list_w {
+  margin-top: 20rpx;
+  margin-bottom: 20rpx;
+  width: 100%;
+  box-sizing: border-box;
+  height: 250rpx;
+  background: linear-gradient(to right, #ff5200, #ff9100, #ffc600);
+  border-radius: 15rpx;
+  color: white;
+  box-shadow: 3px 3px 5px #888;
+}
+
+.listBlue {
+  margin-top: 20rpx;
+  margin-bottom: 20rpx;
+  width: 675rpx;
+  margin-left: 5%;
+  height: 250rpx;
+  background: linear-gradient(to left, #00c6f0, #0090e0, #0060d0);
+  border-radius: 15rpx;
+  color: white;
+  box-shadow: 3px 3px 5px #888;
+}
+
+.buttonRefund {
+  position: absolute;
+  background-color: white;
+  color: darkgray;
+  right: 200rpx;
+  border: 1px solid darkgray;
+  border-radius: 15px;
+  bottom: 20rpx;
+  width: 100rpx;
+  height: 50rpx;
+  display: flex;
+  justify-content: center;
+  font-size: 20rpx;
+  align-items: center;
+}
+
+.buttonFreeze {
+  position: absolute;
+  right: 50rpx;
+  background-color: white;
+  color: darkgray;
+  border-radius: 15px;
+  bottom: 20rpx;
+  width: 100rpx;
+  height: 50rpx;
+  border: 1px solid darkgray;
+  display: flex;
+  justify-content: center;
+  font-size: 20rpx;
+  align-items: center;
+}
+
+.list_title {
+  line-height: 110rpx;
+  display: flex;
+  align-items: center;
+  font-size: 60rpx;
+  position: relative;
+}
+
+.list_date {
+  width: 100%;
+  line-height: 70rpx;
+  display: flex;
+}
+
+.list_date_time {
+  width: 500rpx;
+  margin-left: 30rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.usage {
+  position: absolute;
+  font-size: 40rpx;
+  right: 30rpx;
+  bottom: 40rpx;
+}
+
+.list_button {
+  position: relative;
+  display: flex;
+  height: 80rpx;
+  align-items: center;
+}
+
+.list_type {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.byCard {
+  background-color: #2770e1;
+  line-height: 90rpx;
+  position: fixed;
+  bottom: 0rpx;
+  width: 100%;
+  color: white;
+  font-size: 32rpx;
+  z-index: 1111;
+  text-align: center;
+}
+
+/*新样式*/
+
+.list_container {
+  padding: 30rpx;
+  box-sizing: border-box;
+  min-height: 100vh;
+}
+
+.card_items_container{
+  margin-bottom: 100rpx;
+}
+
+.title_describle_container {
+  font-size: 40rpx;
+  font-weight: 600;
+  border-bottom: 1px solid #eee;
+  line-height: 70rpx;
+  box-sizing: border-box;
+}

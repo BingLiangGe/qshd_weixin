@@ -1,87 +1,106 @@
 <view class="box">
-	<view class="card-view" style="background-image: url({{imgs.myWalletImgTopUpBalance}})" bindtap="navigate" data-url="../recharge/recharge">
-		<view class="des">余额</view>
-		<view class="card">
-			<view class="money">
-				<small>￥</small>
-				<span>{{balance}}</span>
-			</view>
-			<view class="iconArrowRight">
-				余额充值
-				<image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow"/>
-			</view>
-		</view>
-	</view>
+  <view class="package" wx:for="{{props.list}}" wx:key="{{item}}">
 
-	<view class="package" wx:for="{{props.list}}" wx:key="{{item}}">
-		<view class="city">{{item.city}}</view>
-		<view class="card-view" style="background-image: url({{imgs.myWalletImgDepositRefund}})">
-			<view class="des">押金</view>
-			<view class="card">
-				<view class="money">
-					<small>￥</small>
-					<span>{{item.deposit||0}}</span>
-				</view>
-				<view wx:if="{{item.deposit}}" class="iconArrowRight" bindtap="toRefund" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.deposit}}">
-					退还押金
-					<image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow"/>
-				</view>
-				<view 
-					wx:else 
-					class="iconArrowRight" 
-					bindtap="toDeposit" 
-					data-city="{{item.city}}" 
-					data-province="{{item.province}}" 
-				>
-					缴纳押金
-					<image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow"/>
-				</view>
-			</view>
-		</view>
-	
-		<view 
-			class="card-view" 
-			style="background-image: url({{imgs.myWalletImgTopUpBalance}})" 
-			bindtap="goToBuyCard" 
-			data-city="{{item.city}}" 
-			data-province="{{item.province}}"
-		>
-			<view class="des">{{item.validTime?item.validTime+' 前可无限次换电':'用电更优惠'}}</view>
-			<view class="card">
-				<view class="money" style="padding-left:0.3em;">
-					<span>{{item.validTime?'月卡使用中':'换电月卡'}}</span>
-				</view>
-				<view class="iconArrowRight">
-					{{item.validTime?'续费':'购买'}}
-					<image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow"/>
-				</view>
-			</view>
-		</view>
-	</view>
+    <view class="card-view" style="background-image: url({{item.companyId>0?imgs.myWalletImgOnTheCard:imgs.myWalletImgDepositRefund}})">
+      <text class="city">缴纳押金：{{item.city}}</text>
+      <text class="{{item.companyId>0?'dess':'des'}}">
+      {{item.companyId>0?item.companyName+'企业用户':'押金'}} 
+      </text>
+      <view class="card" hidden='{{item.companyId>0?true:false}}'>
+        <view class="money">
+          <small>￥</small>
+          <span>{{item.deposit||0}}</span>
+        </view>
+        <view wx:if="{{item.deposit}}" class="iconArrowRight" bindtap="toRefund" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.ownDeposit}}" hidden='{{item.companyId>0?true:false}}'>
+          退还押金
+          <!-- <image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.ownDeposit}}" /> -->
+        </view>
+        <view wx:else class="iconArrowRight" bindtap="toDeposit" data-city="{{item.city}}" data-province="{{item.province}}">
+          缴纳押金
+      
+        </view>
+      </view>
+    </view>
+
+    <!-- 企业用户个人自费退押金显示 -->
+    <view class="card-view" style="background-image: url({{imgs.myWalletImgDepositRefund}})" wx:if="{{item.ownDeposit&&item.companyId>0}}">
+      <view class="des">押金 </view>
+      <view class="card_price">
+        <view class="money">
+          <small>￥</small>
+          <span>{{item.ownDeposit||0}}</span>
+        </view>
+
+        <view wx:if="{{item.deposit}}" class="iconArrowRight" bindtap="toRefund" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.ownDeposit}}">
+          退还押金
+          <!-- <image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.ownDeposit}}" /> -->
+
+        </view>
+
+
+        <view wx:else class="iconArrowRight" bindtap="toDeposit" data-city="{{item.city}}" data-province="{{item.province}}">
+          缴纳押金
+          <image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.ownDeposit}}" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 企业用户个人自费退押金显示 -->
+    <!-- bindtap="{{item.validTime?'goTocardRecord':'goToBuyCard'}}" -->
+
+    <view class="card-view" style="background-image: url({{imgs.myWalletImgTopUpBalance}})" bindtap="goTocardRecord" data-validtime="{{item.packageValidTime}}" data-city="{{item.city}}" data-province="{{item.province}}" data-isblocked="{{item.isBlocked}}"
+      data-flag="{{item.flag}}" data-userlist="{{item.userTimePackageOrderList}}">
+
+      <!-- <view class="des">{{item.validTime?'':'用电更优惠'}}</view> -->
+      <view class="card">
+        <!-- <view class="money" style="padding-left:0.3em;" wx:if="{{}}">
+
+					<span>{{item.validTime?'月卡使用中':'骑士换电月卡'}}</span>
+				</view> -->
+        <view class="money" wx:if="{{item.validTime}}">
+
+          <span class="month_use">{{item.isBlocked==0?'月卡使用中':'月卡冻结中'}}</span>
+        </view>
+
+        <view class="money" style="padding-left:0.3em;" wx:else>
+          <span>{{item.validTime?'月卡使用中':'购买月卡'}}</span>
+        </view>
+      </view>
+
+      <view class='desss' wx:if="{{item.day&&item.day !==0&&item.isBlocked!==1}}">剩余使用天数{{item.day}}天</view>
+      <view class='desss' wx:if="{{item.day==0&&item.isBlocked!==1}}">剩余使用时间为{{item.hourAndMinute}}</view>
+      <view class='desss' wx:else></view>
+    </view>
+
+  </view>
+
 </view>
 
 <view class="item" bindtap="navigate" data-url="../wallet/record">
-	<image src="{{imgs.myWalletIconRecord}}" class="icon"/>
-	<span>充值记录</span>
-	<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
+
+  <span>充值记录</span>
+  <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
 </view>
+
+
 <view class="item" bindtap="returnBattery" wx:if="{{props.order}}" style="margin-top: 1em">
-	<span>归还电池</span>
-	<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
+  <span>归还电池</span>
+  <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
 </view>
 
 <modal visible="{{showAlert}}" bindcancel="hideAlert" bindsubmit="goToOrder" submit="查看订单">
-	<view class="modal-box">
-		<image src="{{imgs.popIconSorry}}" class="modal-image" />
-		<view class="text-view">
-			<view class="text warn">抱歉，当前有进行中的订单</view>
-			<view class="text">请归还电池后申请退还押金。</view>
-		</view>
-	</view>
+  <view class="modal-box">
+    <image src="{{imgs.popIconSorry}}" class="modal-image" />
+    <view class="text-view">
+      <view class="text warn">抱歉，当前有进行中的订单</view>
+      <view class="text">请归还电池后申请退还押金。</view>
+    </view>
+  </view>
 </modal>
+
 <modal title="当前进度" visible="{{props.message}}" cancel="" submit="">
-	<view style="padding:1.5em 1em;">
-		<image src="{{imgs[icon]}}" style="width:4em;height:4em;display:block;margin:auto;margin-bottom:1em;"/>
-		<p class="colorText depositText">{{props.message}}</p>
-	</view>
+  <view style="padding:1.5em 1em;">
+    <image src="{{imgs[icon]}}" style="width:4em;height:4em;display:block;margin:auto;margin-bottom:1em;" />
+    <p class="colorText depositText">{{props.message}}</p>
+  </view>
 </modal>

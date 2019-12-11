@@ -9,26 +9,33 @@ module.exports = extend({
 	namespace: 'package',
 	state: {
 		list: [],
-		refundMoneyObj: null
+    refundMoneyObj: null,
+		allCitys: null
 	},
 	effects: {
-		*query(action, { put }) { // 获取当前已经交过的押金s列表
-			// const list = yield call(appApi.getPackage);
-			const now = new Date() * 1;
-			// list.forEach(p => {
-			// 	if (p.packageValidTime > now) {
-			// 		const d = new Date(p.packageValidTime);
-			// 		p.validTime = `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
-			// 	} else {
-			// 		p.validTime = null;
-			// 	}
-			// });
-			// yield put({ type: 'set', list });
-		},
-		*refundMoney({ city, province }, { put }) {
-			const data = yield call(appApi.feeStandardByArea, { city, province });
-			yield put({ type: 'set', refundMoneyObj: data });
-		},
+    *query(action, { put }) { // 获取当前用户拥有的套餐
+      const list = yield call(appApi.getPackage);
+      const now = new Date() * 1;
+      list.forEach(p => {
+        if (p.packageValidTime > now) {
+          const d = new Date(p.packageValidTime);
+          p.validTime = `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+        } else {
+          p.validTime = null;
+        }
+      });
+      yield put({ type: 'set', list });
+    },
+    *refundMoney({ city, province, callBack }, { put }) {
+      const data = yield call(appApi.feeStandardByArea, { city, province });
+      console.log(data)
+      yield put({ type: 'set', refundMoneyObj: data });
+      callBack && callBack(data)
+    },
+    *getAllCitys({ }, { put }) {
+      const data = yield call(appApi.getAllCitys, {});
+      yield put({ type: 'set', allCitys: data });
+    },
 		*refreshPackage({ city, province }, { put }) { // 刷新月卡
 			wx.showLoading({ title: '正在刷新月卡', mask: true });
 			const { list } = yield select(s => s.package);

@@ -25,7 +25,10 @@
 
     "pages/about/about",
     "pages/pay/pay",
-    "pages/order/order"
+    "pages/order/order",
+
+    "pages/cardRecord/cardRecord",
+    "pages/buyCard/buyCard"
   ],
   "permission": {
     "scope.userLocation": {

@@ -1,0 +1,57 @@
+
+<view class='content' wx:if="{{couponList.length}}">
+  <block wx:for="{{couponList}}" wx:for-item="item">
+    <view class='{{item.used==1?"coupon blue":"coupon gray" }}'>
+      <view class='details' style="background-image:url({{imgs.photo_blank}})">
+        <!-- <view class='price'>{{item.type==1?'骑士使用劵':item.type==0?'美团返惠劵':(item.type==2?'现金抵扣券':'其他使用卷')}}</view> -->
+         <view  class='price' wx:if='{{item.type ==1}}'>优惠券</view>
+           <view   class='price' wx:if='{{item.type ==0}}'>现金抵扣劵</view>
+           <view  class='price'  wx:if='{{item.type ==2}}'>满减劵</view>
+               <!-- <view class='price' >{{item.name ==null?'骑士使用劵':item.name}}</view> -->
+        <view class='title' wx:if='{{item.permanentValidity!==-1}}'>有效期:{{item.validTime}}</view>
+        <view class='title' wx:if='{{item.permanentValidity==-1}}'>有效期：永久有效</view>
+        <!-- <view class='title'>¥{{item.name}}</view> -->
+      </view> 
+ <view> {{num}}天</view>
+      <view style="flex:2" class='operation' 
+      style="background-image:url({{imgs.photo_blue}})"   
+     
+ wx:if='{{item.used==1}}'>
+            
+        <!--  bindtap="{{selectFee>item.free||item.freeFlag>=selectFee&&item.type ==2?'useCashCoupon':''}}" -->
+<view    class='operationNum'  wx:if='{{item.type==2}}'>¥{{item.free}}</view>
+<view    class='operationNum'  wx:elif="{{item.type==0}}">¥{{item.free}}</view>
+<view class='operationNum' wx:else>{{item.num}}天</view>
+        <view    class='use'  data-name='{{item.name}}' data-free='{{item.free}}' data-couponkey='{{item.couponKey}}' wx:if='{{selectFee>item.free&&item.type !==2}}' bindtap="useCashCoupon" >使用</view>
+         <view    class='use'  data-name='{{item.name}}' data-free='{{item.free}}' data-couponkey='{{item.couponKey}}' wx:if='{{selectFee>=item.freeFlag&&item.type ==2&&selectFee>item.free}}' bindtap="useCashCoupon" >使用</view>
+      </view>
+
+     <view style="flex:2" class='operations'  
+     style="background-image:url({{imgs.photo_gray}})"   
+      data-name='{{item.name}}' data-free='{{item.free}}' data-couponkey='{{item.couponKey}}'  wx:else>
+      <view    class='operationNum'  wx:if='{{item.type==2}}'>¥{{item.free}}</view>
+<view    class='operationNum'  wx:elif="{{item.type==0}}">¥{{item.free}}</view>
+        <view  style='color:white;'>已失效</view>
+      </view>
+
+
+    </view>
+
+
+    
+
+  </block>
+
+
+</view>
+<view wx:else class='contentNull'>
+
+  当前暂无可用优惠劵
+
+</view>
+<modal title="当前使用该优惠券" visible="{{isRefund}}" bindcancel="hideRefundM" bindsubmit="{{!buttonClicked?'retreatTimePackage':''}}" cancel="取消" submit="确认">
+  <view style="padding:1.5em 1em;">
+    <view style="white-space:normal;color:gray;">当前使用的优惠券为{{name}}</view>
+    <view style="white-space:normal;color:gray;">可减免金额为{{free}}</view>
+  </view>
+</modal>
