@@ -67,12 +67,12 @@
       <view wx:if="{{item.statusCode===4 || item.statusCode===5}}" class="item item_left">使用时长：
         <span class="rights">{{item.duration}}分钟</span>
       </view>
-      <view class="item item_left">费用：
+      <!-- <view class="item item_left">费用：
         <span class="rights">{{item.payMoney}}元</span>
       </view>
       <view wx:if="{{item.statusCode===5}}" class="item item_left">支付时间：
         <span class="rights">{{item.reTurnTime}}</span>
-      </view>
+      </view> -->
       
      
       <button class='item_btn' wx:if="{{item.statusCode===4 }}"  >开柜</button>

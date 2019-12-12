@@ -1,15 +1,28 @@
 /** 租赁流程 */
 const regeneratorRuntime = require('../libs/regenerator-runtime');
-const {effects: { call,select,take }} = require('../libs/redux-saga');
-const {sdk} = require('../libs/platform-sdk/index');
-const {wait,getBalance,urlToSno} = require('../utils/util');
+const {
+  effects: {
+    call,
+    select,
+    take
+  }
+} = require('../libs/redux-saga');
+const {
+  sdk
+} = require('../libs/platform-sdk/index');
+const {
+  wait,
+  getBalance,
+  urlToSno
+} = require('../utils/util');
 const appApi = require('../services/app');
 const extend = require('./base');
 const app = getApp();
 const refreshOrderTime = 10000;
-let  count =1;
+let count = 1;
 let refreshOrderKey = 0;
 let showOrderLoadingKey = 0;
+
 function showModal(title, content) {
   return new Promise((res, ret) => {
     wx.showModal({
@@ -24,7 +37,7 @@ function showModal(title, content) {
       }
     });
   });
-  
+
 }
 
 module.exports = extend({
@@ -39,20 +52,84 @@ module.exports = extend({
     fetchOrder: false, // 是否已经请求了订单
     changeBatteryOrderNo: null, // 换电池时新加的订单
     message: '',
-    
+
     code: 0
   },
   effects: {
-    *payCard({paytype}, { put }){
-    console.log(paytype)
+    * payCard({
+      paytype
+    }, {
+      put
+    }) {
+      console.log(paytype)
 
     },
+    //订单逻辑
+    * payTest({
+      url
+    }, {
+      put
+    }) {
+
+      const {
+        lease: {
+          order,
+          fetchOrder
+        }
+      } = yield select(s => s);
+      const orderNo = wx.getStorageSync('orderNo')
+      const orders = order.orderNo
+      const sno = order.sno
+
+      const prePay = yield call(appApi.prePay, {
+        orderNo: orderNo,
+        payType: 1,
+        sno: sno
+      });
+
+      try {
+        //在这里运行代码
+
+        yield call(sdk.wxPay, prePay);
+        // wx.showModal({
+        //   title: '付款成功，请随手关闭舱门！',
+        //   content: '',
+        // })
+        yield put({
+          type: 'showOrderLoading',
+          order: orders
+        });
+        wx.navigateBack({
+          delta: 2
+        });
 
 
+      } catch (err) {
+
+        wx.navigateBack({
+          delta: 1
+        });
+
+      }
+
+
+    },
     //充电柜扫码逻辑
-    * scanCharge({  url  }, { put}) {
-      const {app,lease: {order, fetchOrder } } = yield select(s => s);
-      const { wallets  } = app;
+    * scanCharge({
+      url
+    }, {
+      put
+    }) {
+      const {
+        app,
+        lease: {
+          order,
+          fetchOrder
+        }
+      } = yield select(s => s);
+      const {
+        wallets
+      } = app;
       // if (!fetchOrder) {
       //   wx.showLoading({
       //     title: '同步订单...',
@@ -98,8 +175,12 @@ module.exports = extend({
         const detail = yield call(appApi.deviceDetail, sno);
         console.log(detail)
         const checks = yield call(appApi.check, sno);
-        const {  serviceMode } = detail;
-        const { priceAndNumDtoList } = serviceMode[0];
+        const {
+          serviceMode
+        } = detail;
+        const {
+          priceAndNumDtoList
+        } = serviceMode[0];
         wx.setStorage({
           key: "serviceMode",
           data: serviceMode
@@ -112,26 +193,25 @@ module.exports = extend({
           return;
         }
         if (order) {
-          if(order.sno==sno){
-          const orderNo = order.orderNo;
-          wx.showModal({
-            title: '确认支付',
-            content: '如要继续充电请再次扫码',
-            cancelText: '否',
-            confirmText: '是',
-            success: (res) =>{
-              if (res.confirm) {
-                wx.navigateTo({
-                  url: '../charge_schedule/charge_schedule'
-                });
-              } else if (res.cancel) {
+          if (order.sno == sno) {
+            const orderNo = order.orderNo;
+            wx.showModal({
+              title: '确认支付',
+              content: '如要继续充电请再次扫码',
+              cancelText: '否',
+              confirmText: '是',
+              success: (res) => {
+                if (res.confirm) {
+                  wx.navigateTo({
+                    url: '../charge_schedule/charge_schedule'
+                  });
+                } else if (res.cancel) {}
               }
-            }
-          
-          });
-          wx.hideLoading();
-          return;
-        }
+
+            });
+            wx.hideLoading();
+            return;
+          }
         }
         if (detail.onlineStatus !== 1) {
           wx.hideLoading();
@@ -228,8 +308,17 @@ module.exports = extend({
       }
     },
 
-    * pay({  order,payType,sno, checkOrder }, { put}) {
-      const { wallets } = yield select(s => s.app);
+    * pay({
+      order,
+      payType,
+      sno,
+      checkOrder
+    }, {
+      put
+    }) {
+      const {
+        wallets
+      } = yield select(s => s.app);
       const balance = getBalance(wallets);
       if (order.payMoney) { // 非包月
         if (!payType && order.payMoney > balance) payType = 1;
@@ -295,15 +384,19 @@ module.exports = extend({
       });
     },
 
-  
-    * showOrderLoading({order}, { put }) { // 刷新状态框
+
+    * showOrderLoading({
+      order
+    }, {
+      put
+    }) { // 刷新状态框
       wx.hideLoading();
       refreshOrderKey = -1; // 停止刷新订单
       count = ++count;
       console.log(count)
       showOrderLoadingKey = Math.random();
       const thisKey = showOrderLoadingKey;
-     
+
       let res = null;
       try {
         res = yield call(appApi.ctrlState, order);
@@ -311,14 +404,24 @@ module.exports = extend({
         console.error('刷新状态失败，1秒后重试');
       }
       if (res) {
-        yield put({ type: 'set', message: res.msg,  code: res.state });
-        
+        yield put({
+          type: 'set',
+          message: res.msg,
+          code: res.state
+        });
+
         if (!res.next) {
           // if (checkOrder) yield put({type: 'set',paySuccess: true, lowPowerShowed: false });
           count = 0;
-          yield put({ type: 'refreshOrder'});
-         yield call(wait, 5000);
-          yield put({type: 'set', message: null, code: null });
+          yield put({
+            type: 'refreshOrder'
+          });
+          yield call(wait, 5000);
+          yield put({
+            type: 'set',
+            message: null,
+            code: null
+          });
           return;
         }
       }
@@ -326,14 +429,27 @@ module.exports = extend({
       if (thisKey !== showOrderLoadingKey) return; // 防止重复触发
       if (count > 40) {
         count = 0;
-        yield put({ type: 'set', message: null, code: null });
+        yield put({
+          type: 'set',
+          message: null,
+          code: null
+        });
         return;
       }
-      
-      yield put({ type: 'showOrderLoading', order });
+
+      yield put({
+        type: 'showOrderLoading',
+        order
+      });
     },
-    * return (action, {put }) {
-      yield put({ type: 'set',  changeBatteryOrder: null});
+    *
+    return (action, {
+      put
+    }) {
+      yield put({
+        type: 'set',
+        changeBatteryOrder: null
+      });
       const {
         order,
         fetchOrder
@@ -400,7 +516,10 @@ module.exports = extend({
       });
       try {
         const order = yield call(appApi.changeBattery, sno);
-        yield put({type: 'set',changeBatteryOrder: order });
+        yield put({
+          type: 'set',
+          changeBatteryOrder: order
+        });
         yield put({
           type: 'showOrderLoading',
           orderNo: oldOrder.orderNo
@@ -418,7 +537,13 @@ module.exports = extend({
         lowPowerShowed: true
       };
     },
-    setFetchOrder(state, {  order }) {
-      return { ...state, fetchOrder: true, order };}
+    setFetchOrder(state, {
+      order
+    }) {
+      return { ...state,
+        fetchOrder: true,
+        order
+      };
+    }
   }
 });

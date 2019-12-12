@@ -1,86 +1,103 @@
 /* pages/order/detail.wxss */
-page{
-  background-color:#f2f2f2;
-}
-.detail-image,.detail{
 
-
-}
-.detail-image{
-  margin-top: 5rpx;
-	text-align: center;
+page {
   background-color: #f2f2f2;
-  line-height: 300rpx;
+}
 
+.detail-image, .detail {
+}
+
+.detail-image {
+  margin-top: 5rpx;
+  text-align: center;
+  background-color: #fff;
+  line-height: 300rpx;
+  box-shadow: 4rpx 4rpx 10rpx #eee;
   display: flex;
   justify-content: center;
   align-items: center;
-border-bottom: 3px solid white;
 }
-.status-image{
-	width: 10%;
+
+.status-image {
+  width: 10%;
   height: 80rpx;
-
 }
-.status{
-	font-size: 1.1em;
+
+.status {
+  font-size: 1.1em;
   margin-left: 20rpx;
 }
-.statuss{
-  	font-size: 1.5em;
+
+.statuss {
+  font-size: 1.5em;
   margin-left: 20rpx;
 }
-.status-des{
-	font-size: 0.8em;
+
+.status-des {
+  font-size: 0.8em;
 }
 
-.detail{
-	line-height: 2;
-	padding: 0 1.5em;
+.detail {
+  line-height: 2;
+  padding: 0 1.5em;
+  background-color: #fff;
+  margin-top: 20rpx;
 }
 
-.right{
-	float: right;
-	color: #000;
+.right {
+  float: right;
+  color: #000;
 }
-.rights{
-margin-left: 30rpx;
-	color: #000;
+
+.rights {
+  margin-left: 30rpx;
+  color: #000;
 }
-.right.color{
-	color: #2770e1
+
+.right.color {
+  color: #2770e1;
 }
-.btr{
-	padding: 1em 0;	
- border-top:white;
+
+.btr {
+  padding: 1em 0;
+  border-top: white;
 }
-.navigator{
-	position: fixed;
-	bottom: 6vh;
-	text-align: center;
-	width: 100%;
+
+.navigator {
+  position: fixed;
+  bottom: 6vh;
+  text-align: center;
+  width: 100%;
 }
-.items{
+
+.items {
   line-height: 50rpx;
 }
-.itemss{
+
+.itemss {
   line-height: 60rpx;
 }
-.status.status4{
-	color: #f5a623;
+
+.status.status4 {
+  color: #f5a623;
 }
-.status.status5{
-	color: #2770e1;
+
+.status.status5 {
+  color: #2770e1;
 }
-.status.status6{
-	color: #00cc00;
+
+.status.status6 {
+  color: #0c0;
 }
-.statuss.status4{
-	color: #f5a623;
+
+.statuss.status4 {
+  color: #f5a623;
 }
-.statuss.status5{
-	color: #2770e1;
+
+.statuss.status5 {
+  color: #2770e1;
 }
-.statuss.status6{
-	color: #00cc00;
+
+.statuss.status6 {
+  color: #0c0;
 }

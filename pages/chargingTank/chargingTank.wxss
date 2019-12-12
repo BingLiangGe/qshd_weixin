@@ -31,17 +31,15 @@ page {
 }
 
 .weui-grids {
-  margin-top:30rpx;
-   /* columns: 4;
+  margin-top: 30rpx;
+  /* columns: 4;
   display: block;
    letter-spacing: 5px;
    line-height: 40px; */
- 
-display: flex;
-width: 100%;
-flex-direction: row ;
-
-flex-wrap: wrap;
+  display: flex;
+  width: 100%;
+  flex-direction: row;
+  flex-wrap: wrap;
 }
 
 .weui-grid:active {
@@ -64,30 +62,23 @@ flex-wrap: wrap;
 }
 
 label {
-display: flex;
-justify-content: center;
-align-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .grid_news {
-    width: 160rpx;
+  width: 160rpx;
   height: 80rpx;
   margin-left: 20rpx;
   border-radius: 15rpx;
-    margin-top: 20rpx;
+  margin-top: 20rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   background-color: #00ff62;
   color: white;
-}
-
-.btn-area {
-  margin-top: 60rpx;
-  margin-bottom: 30rpx;
-  margin-left: 90rpx;
-  width: 600rpx;
 }
 
 .radio-group {
@@ -112,7 +103,7 @@ align-items: center;
 
 .content_two {
   width: 100%;
-  height: 30vh;
+  margin-bottom: 120rpx;
   border-top: 1px solid #eaeaea;
 }
 
@@ -129,4 +120,40 @@ align-items: center;
 }
 
 .modal-box {
+}
+
+/*新样式*/
+
+.cabinet_msg_container {
+  padding: 30rpx;
+  box-sizing: border-box;
+}
+
+.cabinet_door_container {
+  overflow-x: auto;
+  width: 100%;
+  height: 100%;
+}
+
+.cabinet_door_left_container {
+  margin-right: 90rpx;
+}
+
+.commit_container {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  height: 100rpx;
+  text-align: center;
+}
+
+.commit_btn {
+  height: 100%;
+  background-color: #5791d3;
+  color: #fff;
+  border-radius: 0;
+}
+
+.no_margin {
+  margin: 0 !important;
 }

@@ -71,9 +71,9 @@
       </view>
       <view class='list_button'>
 
-        <view wx:if="{{firstUsedCardMsg.activeStatus>0&&firstUsedCardMsg.activeStatus!==3&&firstUsedCardMsg.activeStatus!==7&&firstUsedCardMsg.validTime&&firstUsedCardMsg.formType !==1&&firstUsedCardMsg.formType!==5||flag=='true'&&firstUsedCardMsg.activeStatus>0&&firstUsedCardMsg.activeStatus!==3&&firstUsedCardMsg.activeStatus!==7&&firstUsedCardMsg.validTime&&firstUsedCardMsg.formType !==1&&firstUsedCardMsg.formType!==5}}"
+        <!-- <view wx:if="{{firstUsedCardMsg.activeStatus>0&&firstUsedCardMsg.activeStatus!==3&&firstUsedCardMsg.activeStatus!==7&&firstUsedCardMsg.validTime&&firstUsedCardMsg.formType !==1&&firstUsedCardMsg.formType!==5||flag=='true'&&firstUsedCardMsg.activeStatus>0&&firstUsedCardMsg.activeStatus!==3&&firstUsedCardMsg.activeStatus!==7&&firstUsedCardMsg.validTime&&firstUsedCardMsg.formType !==1&&firstUsedCardMsg.formType!==5}}"
           class='buttonRefund' bindtap='showModals'> {{firstUsedCardMsg.activeStatus ==2?'解冻':'冻结'}}</view>
-        <view wx:else> </view>
+        <view wx:else> </view> -->
       </view>
     </view>
   </view>

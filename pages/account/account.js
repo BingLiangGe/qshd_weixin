@@ -2,6 +2,9 @@
 const {
   getStoreToPage
 } = require('../../utils/pageUtil');
+const {
+  newIsEqual
+} = require("../../utils/util.js")
 
 getStoreToPage({
     data: {
@@ -33,11 +36,25 @@ getStoreToPage({
     didUpdate({
       list
     }) {
-      const firstUsedCardMsg = list instanceof Array && list[0] && list[0].userTimePackageOrderList && list[0].userTimePackageOrderList[0]
+      let firstUsedCardMsg = list instanceof Array && !!list[0] && list[0].userTimePackageOrderList && list[0].userTimePackageOrderList[0]
+      console.log(firstUsedCardMsg)
+      if (list instanceof Array && list.length) {
+        list.forEach(RItem => {
+          const RItemList = RItem.userTimePackageOrderList
+          if (RItemList instanceof Array && RItemList.length) {
+            RItemList.forEach(IItem => {
+              const activeStatus = IItem.activeStatus
+              if (activeStatus === 1) {
+                firstUsedCardMsg = IItem
+              }
+            })
+          }
+        })
+      }
       console.log(firstUsedCardMsg)
       this.setData({
         city: list.map(p => p.city).join('，'),
-        firstUsedCardMsg: false
+        firstUsedCardMsg
       });
     },
     /**
