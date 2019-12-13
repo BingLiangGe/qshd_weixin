@@ -64,33 +64,46 @@ module.exports = extend({
       console.log(paytype)
 
     },
-    //订单逻辑
-    * payTest({
-      url
+    * endOrder({
+      orderNo
     }, {
       put
     }) {
-
+      console.log(orderNo)
+      if (orderNo) {
+        const res = yield call(appApi.endOrder, orderNo)
+      } else {
+        wx.showModal({
+          title: '订单错误: 无法找到订单号, 请联系客服',
+          showCancel: false
+        })
+      }
+    },
+    //订单取电池开柜
+    * orderToOpenDoor({}, {
+      put
+    }) {
       const {
         lease: {
           order,
           fetchOrder
         }
       } = yield select(s => s);
-      const orderNo = wx.getStorageSync('orderNo')
-      const orders = order.orderNo
-      const sno = order.sno
-
-      const prePay = yield call(appApi.prePay, {
-        orderNo: orderNo,
-        payType: 1,
-        sno: sno
-      });
-
+      const orderNo = order.orderNo
+      // const prePay = yield call(appApi.prePay, {
+      //   orderNo: orderNo,
+      //   payType: 1,
+      //   sno: sno
+      // });
+      
       try {
         //在这里运行代码
 
-        yield call(sdk.wxPay, prePay);
+        // yield call(sdk.wxPay, prePay);
+        yield put({
+          type: "endOrder",
+          orderNo
+        })
         // wx.showModal({
         //   title: '付款成功，请随手关闭舱门！',
         //   content: '',
@@ -99,17 +112,15 @@ module.exports = extend({
           type: 'showOrderLoading',
           order: orders
         });
-        wx.navigateBack({
-          delta: 2
-        });
-
-
+        yield put({
+          type: "order/query"
+        })
+        wx.hideLoading()
       } catch (err) {
-
-        wx.navigateBack({
-          delta: 1
-        });
-
+        yield put({
+          type: "order/query"
+        })
+        wx.hideLoading()
       }
 
 
@@ -361,7 +372,131 @@ module.exports = extend({
         }); // 直接刷一次订单
       }
     },
+    * refreshOrder({
+      init
+    }, {
+      put
+    }) {
+      refreshOrderKey = Math.random();
+      const thisKey = refreshOrderKey;
+      const {
+        user
+      } = yield select(s => s.app);
+      if (user) {
+        let newData = null;
+        try {
+          newData = yield call(appApi.getUsingOrder);
+          yield put({
+            type: 'setFetchOrder',
+            order: newData
+          });
+        } catch (error) {
+          return console.error('刷新订单错误', error);
+        }
+        console.log('刷到订单', newData);
+        const {
+          changeBatteryOrder
+        } = yield select(s => s.lease);
+        if (!newData) {
+          if (!init) wx.hideLoading();
+          if (changeBatteryOrder) { // 换电池
+            yield put({
+              type: 'set',
+              changeBatteryOrder: null
+            });
+            yield put({
+              type: 'pay',
+              order: changeBatteryOrder,
+              sno: changeBatteryOrder.sno
+            });
+          }
+          return;
+        } else {
+          if (changeBatteryOrder && changeBatteryOrder.orderNo === newData.orderNo) { // 已经切换了换电池的订单
+            wx.hideLoading();
+            yield put({
+              type: 'set',
+              changeBatteryOrder: null
+            });
+            // wx.showModal({ title: '更换电池', content: '新电池柜门已打开，请取走电池。' });
+            // refreshOrderTime = 10000;
+          }
+          yield put({
+            type: 'set',
+            order: newData
+          });
+          if (!newData.batterySno) return; // 没有电池不刷订单
+          const data = yield call(appApi.getDeviceData, newData.batterySno); // 刷新设备电量信息
+          yield put({
+            type: 'set',
+            power: data.battery_soc
+          });
+        }
+      }
+      yield call(wait, refreshOrderTime);
+      if (thisKey !== refreshOrderKey) return;
+      yield put({
+        type: 'refreshOrder'
+      });
+    },
 
+    * showOrderLoading({
+      order
+    }, {
+      put
+    }) { // 刷新状态框
+      wx.hideLoading();
+      refreshOrderKey = -1; // 停止刷新订单
+      count = ++count;
+      console.log(count)
+      showOrderLoadingKey = Math.random();
+      const thisKey = showOrderLoadingKey;
+
+      let res = null;
+      try {
+        res = yield call(appApi.ctrlState, order);
+      } catch (error) {
+        console.error('刷新状态失败，1秒后重试');
+      }
+      if (res) {
+        yield put({
+          type: 'set',
+          message: res.msg,
+          code: res.state
+        });
+
+        if (!res.next) {
+          // if (checkOrder) yield put({type: 'set',paySuccess: true, lowPowerShowed: false });
+          count = 0;
+          yield put({
+            type: 'refreshOrder'
+          });
+          yield call(wait, 5000);
+          yield put({
+            type: 'set',
+            message: null,
+            code: null
+          });
+          return;
+        }
+      }
+      yield call(wait, 3000);
+      if (thisKey !== showOrderLoadingKey) return; // 防止重复触发
+      if (count > 40) {
+        count = 0;
+        yield put({
+          type: 'set',
+          message: null,
+          code: null
+        });
+        return;
+      }
+
+      yield put({
+        type: 'showOrderLoading',
+        order
+      });
+    },
 
 
 
@@ -393,7 +528,6 @@ module.exports = extend({
       wx.hideLoading();
       refreshOrderKey = -1; // 停止刷新订单
       count = ++count;
-      console.log(count)
       showOrderLoadingKey = Math.random();
       const thisKey = showOrderLoadingKey;
 

@@ -168,7 +168,7 @@
   background: linear-gradient(to left, #71e200, #00bc00, #009e00);
   border-radius: 15rpx;
   color: white;
-  box-shadow: 3px 3px 5px #888;
+  box-shadow: 8rpx 8rpx 20rpx #ccc;
 }
 
 .list_w {

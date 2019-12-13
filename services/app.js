@@ -53,7 +53,8 @@ const api = {
   getFee: '/app/order/getFee', //时长
   check: '/app/order/check',
   orderAgainOpenDo: '/app/order/orderAgainOpenDoor',
-  getAllCitys: "/app/feeStandard/provinceAndCity" //获取所有开通过的城市
+  getAllCitys: "/app/feeStandard/provinceAndCity", //获取所有开通过的城市
+  endOrder: "/app/order/consume/endOrder", // 扫码取电接口
 };
 
 const services = makeApi(api);

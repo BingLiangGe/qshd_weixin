@@ -101,3 +101,11 @@ page {
 .statuss.status6 {
   color: #0c0;
 }
+
+/*新样式*/
+
+.open_door_btn {
+  width: 300rpx;
+  border-radius: 0;
+  margin-top: 40rpx;
+}

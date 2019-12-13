@@ -53,6 +53,8 @@ const imgs = {
 	recordIconRefund: 'record_icon_refund.png',
 	recordIconTopUp: 'record_icon_top_up.png',
 	scanImg: 'scan_img.png',
+  mylocation: 'mylocation.png',
+  myOrderIconFailureOfTheOrder: 'my_order_icon_failure_of_the_order.png',
 
 	verifyBtnCaptcha: 'verify_btn_captcha.png',
 	verifyBtnCaptchaDis: 'verify_btn_captcha_dis.png',

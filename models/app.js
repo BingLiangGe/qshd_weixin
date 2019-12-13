@@ -84,7 +84,7 @@ module.exports = extend({
 				avatar: info.avatarUrl,
 				city: info.city,
 				gender: info.gender,
-				nickname: "马云",//info.nickName,
+				nickname: info.nickName,
 				province: info.province,
 			};
 			Object.keys(userInfo).forEach(k => {

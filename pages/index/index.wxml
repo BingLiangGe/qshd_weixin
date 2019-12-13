@@ -38,7 +38,8 @@
     show-location show-compass>
     <view class="togrant" hidden="{{props.user.nickname}} ">您暂时还没有去授权登陆，请授权登陆后再充电</view>
     <cover-image src="{{imgs.homeBtnScan}}" class="scanButScan" bindtap="scan" />
-    <cover-view class="point" bindtap="clickcontrol">地图控制</cover-view>
+    <!-- <cover-view class="point" bindtap="clickcontrol">定位</cover-view> -->
+    <cover-image src="{{imgs.mylocation}}" class='point' bindtap="{{!buttonClicked?'clickcontrol':''}}" />
     <!-- wx:if="{{showMap}}" -->
     <!-- content-view {{selectDevice.launchAreaId?'active':''}} -->
 
@@ -48,30 +49,30 @@
         <view class="select-empty">可用
           <text decode="true">&nbsp;:&nbsp;&nbsp;</text> {{selectDevice.empty}}个仓</view>
       </view>
-     
 
-      <view class="distance"> 
-      <view>{{m1.getDistance(selectDevice,markers)}}Km</view>
-       <button type="warn" class="btn-navgation" bindtap="navigation">导航</button>
-       
-       </view>
-     
+
+      <view class="distance">
+        <view>{{m1.getDistance(selectDevice,markers)}}Km</view>
+        <button type="warn" class="btn-navgation" bindtap="navigation">导航</button>
+
+      </view>
+
     </view>
 
 
     <cover-view class="content-view active " wx:if="{{show}}">
       <cover-view class="main-view">
 
-        <cover-view class="iconBut" bindtap="navigate" data-url="../order/order">
+        <!-- <cover-view class="iconBut" bindtap="navigate" data-url="../order/order">
           <cover-image src="{{imgs.homeIconModel}}" class="iconImage" />
+          <cover-view>
+            记录
+          </cover-view>
+        </cover-view> -->
+        <cover-view class="iconBut" bindtap="navigate" data-url="../order/order">
+          <cover-image src="{{imgs.myOrderIconFailureOfTheOrder}}" class="iconImage" />
           <cover-view>
             订单
-          </cover-view>
-        </cover-view>
-        <cover-view class="iconBut" bindtap="navigate" data-url="../order/order">
-          <cover-image src="{{imgs.homeIconModel}}" class="iconImage" />
-          <cover-view>
-            关于
           </cover-view>
         </cover-view>
         <cover-view class="iconBut" bindtap="navigate" data-url="../account/account">
@@ -87,7 +88,7 @@
 
     <cover-view class="order-view">
 
-      <cover-view class="order" bindtap="toOrder" wx:if="{{props.order&&show}}">
+      <cover-view class="order" style="position: relative;" bindtap="toOrder" wx:if="{{props.order&&show}}">
         <cover-image src="{{props.power>20?imgs.homeIconInTheLease:imgs.homeIconInTheLeaseLowBattery}}" class="order-image icon" />
         <cover-view class="order-text">
           <cover-view>
@@ -97,7 +98,7 @@
           </cover-view>
           <cover-view class="colorText text" style="display: block">点击打开充电柜</cover-view>
         </cover-view>
-        <cover-image src="{{imgs.iconArrowRight}}" class="order-image" />
+        <cover-image src="{{imgs.iconArrowRight}}" class="order-image icon_right_arrow" />
       </cover-view>
 
     </cover-view>

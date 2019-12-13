@@ -1,7 +1,7 @@
 // index.js
 const config = require('../../config');
 const {getStoreToPage} = require('../../utils/pageUtil');
-const {isEqual,getDistance,getDeviceStateIconName} = require('../../utils/util');
+const {isEqual,getDistance,getDeviceStateIconName, buttonClicked} = require('../../utils/util');
 const api = require('../../services/app');
 const { callWxApi} = require('../../services/wx');
 const navigation = require('./navigation');
@@ -62,7 +62,8 @@ getStoreToPage({
     showMap: true,
     polyline: [], // 导航路径
     showCancelNav: false,
-    icon: ''
+    icon: '',
+    buttonClicked: false,
   },
   refreshTime: 20 * 1000,
   didUpdate(nextProps) {
@@ -303,11 +304,8 @@ getStoreToPage({
     return markers;
   },
   clickcontrol(){
-    console.log('11')
-    // this.getInformation();
     wx.getLocation({
       success:(res)=> {
-        console.log('2321')
         const map = wx.createMapContext('map', this);
         map.moveToLocation();
       },
@@ -315,6 +313,7 @@ getStoreToPage({
    
   },
   getInformation() {
+    buttonClicked(this);
     wx.getSetting({
       success: (res) => {
         // console.log(res.authSetting)

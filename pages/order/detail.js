@@ -26,23 +26,13 @@ getStoreToPage({
     wx.showLoading({
       title: '正在打开舱门',
     })
-    
-    
-    api.orderAgainOpenDo(orderno).then(res => {
-      wx.hideLoading();
-    
-      setTimeout(() => 
-      wx.navigateBack({delta:2 }), 3000)
-
-    }
-
-    ).catch(err => {
-      wx.hideLoading();
+    this.props.dispatch({
+      type: 'lease/orderToOpenDoor'
     });
   },
   didUpdate(props) {
     const { currentOrder, power, user } = props;
-
+    console.log(currentOrder)
 
   },
 
@@ -52,12 +42,12 @@ getStoreToPage({
     console.log(orderNo)
     if (statusCode == 4) {
 
-      api.getCtrlstatChargeOrder(orderNo).then(res => {
-        console.log(res)
+      // api.getCtrlstatChargeOrder(orderNo).then(res => {
+      //   console.log(res)
 
-      }
+      // }
 
-      );
+      // );
     }
   }
 },

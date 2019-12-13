@@ -46,7 +46,7 @@
 </wxs>
 <import src="../../template/nodata.wxml" />
 <view wx:if="{{props.list.length}}" class="list">
-  <view wx:for="{{props.list}}" class="order" bindtap="{{item.statusCode===4?'toPayment':'toOrder'}}" data-id="{{item.orderNo}}">
+  <view wx:for="{{props.list}}" class="order" bindtap="toOrder" data-id="{{item.orderNo}}">
     <view class="title item_left">
       <view>
         <!-- <image src="{{m.getIcon1(item,imgs)}}" class="icon" mode="aspectFit"/> -->
@@ -75,7 +75,7 @@
       </view> -->
       
      
-      <button class='item_btn' wx:if="{{item.statusCode===4 }}"  >开柜</button>
+      <button class='item_btn' catchtap="endOrder" wx:if="{{item.statusCode===4 }}"  >开柜</button>
     </view>
   </view>
 </view>

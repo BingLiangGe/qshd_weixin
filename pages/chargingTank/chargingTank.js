@@ -47,7 +47,8 @@ getStoreToPage({
       if (value) {
         const idx = Number(value.split("-")[0])
         const cabinetId = Number(value.split("-")[1])
-        this.setData({
+        const canUse = Number(value.split("-")[2])
+        canUse && this.setData({
           idx,
           cabinetId
         })
@@ -106,7 +107,7 @@ getStoreToPage({
       if (!idx || !cabinetId) {
         wx.showModal({
           title: '请选择舱门',
-          content: '',
+          showCancel: false,
         })
         return;
       }
@@ -124,7 +125,7 @@ getStoreToPage({
         // api.getCtrlstatChargeOrder(sno).then(res =>
 
 
-        //    console.log(res)
+        console.log(res)
 
         //   )
         this.props.dispatch({

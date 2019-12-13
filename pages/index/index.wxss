@@ -24,35 +24,34 @@
   display: flex;
   align-items: center;
 }
-.selectDevice{
 
+.selectDevice {
   margin-left: 20rpx;
   flex: 3;
-
 }
-.select-name{
+
+.select-name {
   font-weight: bold;
-margin-top: 5rpx;
-margin-bottom: 10rpx;
+  margin-top: 5rpx;
+  margin-bottom: 10rpx;
 }
-.select-empty{
- 
 
+.select-empty {
 }
-.distance{
+
+.distance {
   flex: 1.5;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.btn-navgation{
+
+.btn-navgation {
   width: 137rpx;
   line-height: 60rpx;
-
-
-
 }
-.select-empty{
+
+.select-empty {
   color: gray;
 }
 
@@ -62,10 +61,11 @@ margin-bottom: 10rpx;
 .point {
   position: fixed;
   bottom: 25vh;
-  right: 14vw;
-  width: 99rpx;
-  height: 99rpx;
-  background-color: #2770e1;
+  right: 40rpx;
+  width: 96rpx;
+  height: 96rpx;
+  background-color: rgba(255, 255, 225, 0.7);
+  border-radius: 50%;
 }
 
 .togrant {
@@ -302,4 +302,15 @@ margin-bottom: 10rpx;
   margin: auto;
   margin-top: 1em;
   line-height: 1.5;
+}
+
+.icon_right_arrow {
+  position: absolute;
+  right: 30rpx;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.order-text {
+  margin-left: 10rpx;
 }

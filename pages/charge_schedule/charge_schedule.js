@@ -50,13 +50,11 @@ getStoreToPage({
       order,
       user
     }) {
-      console.log(order)
       if (order) {
         let {
           orderNo,
           sno
         } = order
-        console.log(orderNo)
         this.setData({
           orderNo,
           sno
@@ -112,7 +110,6 @@ getStoreToPage({
 
     },
     onUnload() {
-      console.log(1);
       clearTimeout(this.data.longtimes);
     }
   },

@@ -11,7 +11,8 @@ const config = {
   // version: 'v1.1.6',
   appid:'wx6cd6579fe9b54a7b',
   // apiRoot: 'https://qscdapp.qishilidian.com',
-  imgUrl: 'https://app-qscd.qishihuandian.com/static/',
+  imgUrl: 'https://qscdapp.qishilidian.com/static/',
+  // imgUrl: 'https://app-qscd.qishihuandian.com/static/', // 正式环境
   apiRoot: 'http://192.168.1.47:8080',
   // imgUrl: 'http://192.168.1.199:8080',
     apiVersion: 'baobao',
