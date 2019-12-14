@@ -115,6 +115,7 @@ module.exports = extend({
         yield put({
           type: "order/query"
         })
+     
         wx.hideLoading()
       } catch (err) {
         yield put({
@@ -520,17 +521,12 @@ module.exports = extend({
     },
 
 
-    * showOrderLoading({
-      order
-    }, {
-      put
-    }) { // 刷新状态框
+    * showOrderLoading({order}, { put}) { // 刷新状态框
       wx.hideLoading();
       refreshOrderKey = -1; // 停止刷新订单
       count = ++count;
       showOrderLoadingKey = Math.random();
       const thisKey = showOrderLoadingKey;
-
       let res = null;
       try {
         res = yield call(appApi.ctrlState, order);

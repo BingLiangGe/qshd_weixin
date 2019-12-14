@@ -29,6 +29,9 @@ getStoreToPage({
     this.props.dispatch({
       type: 'lease/orderToOpenDoor'
     });
+    wx.navigateBack({
+      detail:1
+    })
   },
   didUpdate(props) {
     const { currentOrder, power, user } = props;
