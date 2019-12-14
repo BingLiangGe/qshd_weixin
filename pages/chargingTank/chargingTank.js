@@ -48,7 +48,7 @@ getStoreToPage({
         const idx = Number(value.split("-")[0])
         const cabinetId = Number(value.split("-")[1])
         const canUse = Number(value.split("-")[2])
-        canUse && this.setData({
+        !canUse && this.setData({
           idx,
           cabinetId
         })
