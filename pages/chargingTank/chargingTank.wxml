@@ -9,7 +9,7 @@
 
       <view class="cabinet_door_left_container {{routers.length && routers.length < 3 && index === (routers.length - 1) ? 'no_margin' : ''}}" wx:for="{{routers}}" wx:for-item="RItem" wx:for-index="index">
         <label wx:for="{{RItem.doots}}" wx:for-item="item">
-          <view class="{{idx == item.idx && cabinetId == RItem.cabinetId?'grid_news':'grid_new'}}" style="background-color:{{item.canUse?'': '#ccc' }}">
+          <view class="{{idx == item.idx && cabinetId == RItem.cabinetId?'grid_news':'grid_new'}}" style="background-color:{{item.canUse==0?'': '#ccc' }}">
             <radio hidden="true" value="{{item.idx + '-' + RItem.cabinetId + '-' + item.canUse}}" checked="{{item.checked}}"></radio>
             <view class="" value="{{item.idx}}">{{RItem.cabinetId}} - {{item.idx}}</view>
           </view>
