@@ -8,7 +8,6 @@
     <view class="cabinet_door_container flex {{routers.length < 3 ? 'flex_justify_center' : ''}}">
 
       <view class="cabinet_door_left_container {{routers.length && routers.length < 3 && index === (routers.length - 1) ? 'no_margin' : ''}}" wx:for="{{routers}}" wx:for-item="RItem" wx:for-index="index">
-      <view>你点击了{{cabinetId}}——{{idx}} </view>
         <label wx:for="{{RItem.doots}}" wx:for-item="item">
           <view  style="background-color:{{item.canUse?'#ccc': '' }}" class="{{idx == item.idx && cabinetId == RItem.cabinetId?'grid_news':'grid_new'}}" >
             <radio hidden="true" value="{{item.idx + '-' + RItem.cabinetId + '-' + item.canUse}}" checked="{{item.checked}}"></radio>
