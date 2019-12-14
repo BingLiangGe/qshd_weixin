@@ -71,7 +71,13 @@ module.exports = extend({
     }) {
       console.log(orderNo)
       if (orderNo) {
-        const res = yield call(appApi.endOrder, orderNo)
+        const res = yield call(appApi.endOrder, orderNo);
+        yield call(wait, 5000);
+        newData = yield call(appApi.getUsingOrder);
+        yield put({
+          type: 'setFetchOrder',
+          order: newData
+        });
       } else {
         wx.showModal({
           title: '订单错误: 无法找到订单号, 请联系客服',
@@ -115,7 +121,7 @@ module.exports = extend({
         yield put({
           type: "order/query"
         })
-     
+      
         wx.hideLoading()
       } catch (err) {
         yield put({
@@ -498,6 +504,7 @@ module.exports = extend({
         order
       });
     },
+
 
 
 
