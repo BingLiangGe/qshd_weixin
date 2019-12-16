@@ -20,6 +20,7 @@ module.exports = extend({
 			yield put({ type: 'getNext' });
 		},
 		*toCurrentOrder({ order }, { put }) {
+			console.log(order)
 			yield put({ type: 'set', currentOrder: order });
 			wx.navigateTo({ url: '../order/detail' });
 		},

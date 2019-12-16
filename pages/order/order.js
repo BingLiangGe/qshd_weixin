@@ -11,8 +11,16 @@ getStoreToPage({
       models
     },
     endOrder() {
+      wx.showLoading({
+        title: '正在打开舱门',
+      })
       this.props.dispatch({
-        type: 'lease/orderToOpenDoor'
+        type: 'lease/orderToOpenDoor',
+        callBack: () => {
+          this.props.dispatch({
+            type: 'order/query'
+          });
+        }
       });
     },
     toOrder({

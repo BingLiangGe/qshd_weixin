@@ -27,11 +27,14 @@ getStoreToPage({
       title: '正在打开舱门',
     })
     this.props.dispatch({
-      type: 'lease/orderToOpenDoor'
+      type: 'lease/orderToOpenDoor',
+      callBack: () => {
+        wx.navigateBack({
+          detail: 1
+        })
+      }
     });
-    wx.navigateBack({
-      detail:1
-    })
+
   },
   didUpdate(props) {
     const { currentOrder, power, user } = props;

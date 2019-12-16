@@ -1,9 +1,9 @@
 // index.js
 const config = require('../../config');
-const {getStoreToPage} = require('../../utils/pageUtil');
-const {isEqual,getDistance,getDeviceStateIconName, buttonClicked} = require('../../utils/util');
+const { getStoreToPage } = require('../../utils/pageUtil');
+const { isEqual, getDistance, getDeviceStateIconName, buttonClicked } = require('../../utils/util');
 const api = require('../../services/app');
-const { callWxApi} = require('../../services/wx');
+const { callWxApi } = require('../../services/wx');
 const navigation = require('./navigation');
 const app = getApp();
 const selfIcon = '../../assets/icon_self.png';
@@ -25,13 +25,14 @@ const models = [{
 }];
 // 创建自身标点
 function makeSelfMarker(loc) {
-  const { latitude, longitude} = loc;
+  const { latitude, longitude } = loc;
   return {
-    ...marker, iconPath: selfIcon, latitude,longitude,id: SELF_ID,
-    anchor: { x: 0.5,  y: 0.5 }};
+    ...marker, iconPath: selfIcon, latitude, longitude, id: SELF_ID,
+    anchor: { x: 0.5, y: 0.5 }
+  };
 }
 function getMarker(obj, selectId) {
-  const {  latitude, longitude, launchAreaId, onlineStatus, name} = obj;
+  const { latitude, longitude, launchAreaId, onlineStatus, name } = obj;
   return {
     ...marker,
     id: launchAreaId,
@@ -53,9 +54,9 @@ getStoreToPage({
     latitude: 22.555160,
     devices: [],
     scale: 16,
-    selectDevice:"",
-    showDetail:false,
-    showPrivacy:false,
+    selectDevice: "",
+    showDetail: false,
+    showPrivacy: false,
     show: true,
     lowPowerShow: false,
     nearReturnName: '未知',
@@ -74,7 +75,7 @@ getStoreToPage({
       code
     } = nextProps;
     const data = {};
-   
+
 
 
     data.icon = getDeviceStateIconName(code);
@@ -84,19 +85,18 @@ getStoreToPage({
     // }
   },
   markertap(e) { // 点击标点
-    const {   devices  } = this.data;
+    const { devices } = this.data;
     const id = e.markerId;
-   
+
     if (id === SELF_ID) return;
     const target = devices.find(d => d.launchAreaId === id);
-    
+
     this.setData({
       markers: this.getMarkers(devices, id),
-  
+
     });
 
     api.getDeviceDetail(target.sno).then(data => {
-      console.log(data)
       this.setData({
         selectDevice: { ...target, ...data },
         latitude: data.latitude,
@@ -126,6 +126,7 @@ getStoreToPage({
     });
   },
   scan() { // 扫码逻辑
+    wx.showLoading({ title: "请求中...", mask: true })
     const {
       user,
       dispatch
@@ -142,7 +143,10 @@ getStoreToPage({
     //   type: 'lease/refreshOrder'
     // });
     this.props.dispatch({
-      type: 'lease/scanCharge'
+      type: 'lease/scanCharge',
+      usedCallBack: ()=> {
+        this.toOrder()
+      }
     });
 
 
@@ -226,14 +230,14 @@ getStoreToPage({
     const map = wx.createMapContext('map', this);
     map.getScale({
       success: (res) => {
-       
+
         this.setData({
           // currentScale: res.scale,
           selectDevice: {},
         })
       }
     })
-  
+
     map.getCenterLocation({
       success: ({
         latitude,
@@ -244,12 +248,12 @@ getStoreToPage({
           devices,
           selectDevice
         } = this.data;
-       
+
         if (location.latitude === latitude && location.longitude === longitude) { // 点击了地图
           this.setData({
             markers: this.getMarkers(devices),
             selectDevice: selectDevice
-           
+
           });
           return;
         }
@@ -287,7 +291,7 @@ getStoreToPage({
       this.setData({
         markers: this.getMarkers(devices),
         devices,
-       
+
         selectDevice: this.data.selectDevice
       });
     });
@@ -300,17 +304,17 @@ getStoreToPage({
     const markers = devices.map(d => getMarker(d, id));
     const self = this.findSelf();
     if (self) markers.unshift(self);
-   
+
     return markers;
   },
-  clickcontrol(){
+  clickcontrol() {
     wx.getLocation({
-      success:(res)=> {
+      success: (res) => {
         const map = wx.createMapContext('map', this);
         map.moveToLocation();
       },
     })
-   
+
   },
   getInformation() {
     buttonClicked(this);
@@ -407,25 +411,25 @@ getStoreToPage({
         address: city,
       })
     )
-      // .then(res => navigation.getRidingRoute(res.longitude, res.latitude, longitude, latitude))
-      // .then(({
-      //   points,
-      //   data
-      // }) => {
+    // .then(res => navigation.getRidingRoute(res.longitude, res.latitude, longitude, latitude))
+    // .then(({
+    //   points,
+    //   data
+    // }) => {
 
-      //   this.setData({
-      //     // polyline: [{
-      //     //    points,
-      //     //    color: '#0091ff',
-      //     //    width: 4
-      //     // }]
-      //     showCancelNav: true,
-      //     show: true,
-      //     // selectDevice: {},
-      //     markers: this.getMarkers(devices),
-      //     polyline: [],
-      //   });
-      // });
+    //   this.setData({
+    //     // polyline: [{
+    //     //    points,
+    //     //    color: '#0091ff',
+    //     //    width: 4
+    //     // }]
+    //     showCancelNav: true,
+    //     show: true,
+    //     // selectDevice: {},
+    //     markers: this.getMarkers(devices),
+    //     polyline: [],
+    //   });
+    // });
 
   },
   hideOther() { // 隐藏按钮与其他柜子，展示取消导航按钮
@@ -457,9 +461,9 @@ getStoreToPage({
 
   },
   onLoad() {
-  this.regionchangeCount = 0;
-   this.getLocation();
-  
+    this.regionchangeCount = 0;
+    this.getLocation();
+
 
   },
   onShow() {

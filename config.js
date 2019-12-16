@@ -10,10 +10,10 @@ const config = {
 
   // version: 'v1.1.6',
   appid:'wx6cd6579fe9b54a7b',
-  // apiRoot: 'https://qscdapp.qishilidian.com',
-  imgUrl: 'https://qscdapp.qishilidian.com/static/',
+  apiRoot: 'https://qscdapp.qishilidian.com', // 开发环境
+  imgUrl: 'https://qscdapp.qishilidian.com/static/', // 开发环境
   // imgUrl: 'https://app-qscd.qishihuandian.com/static/', // 正式环境
-  apiRoot: 'http://192.168.1.47:8080',
+  // apiRoot: 'http://192.168.1.47:8080',
   // imgUrl: 'http://192.168.1.199:8080',
     apiVersion: 'baobao',
     appKey: '123456',

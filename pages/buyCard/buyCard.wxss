@@ -164,6 +164,7 @@ page {
   display: flex;
   background-color: white;
   bottom: 0;
+  box-shadow: -4rpx 0 14rpx #ccc;
 }
 
 .payMentV {
