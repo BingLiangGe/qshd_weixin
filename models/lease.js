@@ -190,16 +190,16 @@ module.exports = extend({
         const detail = yield call(appApi.deviceDetail, sno);
         console.log(detail)
         const checks = yield call(appApi.check, sno);
-        const {
-          serviceMode
-        } = detail;
-        const {
-          priceAndNumDtoList
-        } = serviceMode[0];
-        wx.setStorage({
-          key: "serviceMode",
-          data: serviceMode
-        })
+        // const {
+        //   serviceMode
+        // } = detail;
+        // const {
+        //   priceAndNumDtoList
+        // } = serviceMode[0];
+        // wx.setStorage({
+        //   key: "serviceMode",
+        //   data: serviceMode
+        // })
         if (!checks) {
           wx.showModal({
             title: '温馨提示',
@@ -259,7 +259,7 @@ module.exports = extend({
         deviceDetail,
         sno
       } = yield select(s => s.lease);
-      const serviceMode = deviceDetail.serviceMode[0];
+      // const serviceMode = deviceDetail.serviceMode[0];
       wx.showLoading({
         title: '正在下单...',
         mask: true
@@ -269,7 +269,7 @@ module.exports = extend({
           openid: getData('openid'),
           sno,
           productServiceDetailId: productServiceDetailId, //serviceMode.priceAndNumDtoList[0].id,
-          serviceModeId: serviceMode.serviceId,
+          // serviceModeId: serviceMode.serviceId,
           idx: 10,
           btype: 0,
           num: 730

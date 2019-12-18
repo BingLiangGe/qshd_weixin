@@ -104,7 +104,7 @@ getStoreToPage({
     } = this.data;
     let num = this.data.num;
     let priceAndNumDtoList = this.data
-    const serviceModeId = this.data.serviceId;
+    // const serviceModeId = this.data.serviceId;
     const btype = 0;
 
     if (!idx || !cabinetId) {
@@ -123,7 +123,7 @@ getStoreToPage({
       productServiceDetailId,
       doorId: idx,
       cabinetId,
-      serviceModeId,
+      // serviceModeId,
       btype,
     }).then(res => {
       // api.getCtrlstatChargeOrder(sno).then(res =>
@@ -200,43 +200,43 @@ getStoreToPage({
     let that = this;
     let priceAndNumDtoListNew = {};
     const sno = options.detail;
-    wx.getStorage({
-      key: 'serviceMode',
-      success: function (res) {
-        let priceAndNumDtoList = res.data[0].priceAndNumDtoList;
-        let {
-          serviceId
-        } = res.data[0];
-        let {
-          num
-        } = priceAndNumDtoList[0];
-        priceAndNumDtoList.forEach((item, index) => {
-          priceAndNumDtoListNew[index] = item;
-          if (priceAndNumDtoList[index]['num'] == 0) {
-            priceAndNumDtoListNew[index]['showNum'] = '储物';
-          } else if (priceAndNumDtoList[index]['num'] > 720) {
-            priceAndNumDtoListNew[index]['showNum'] = '充满';
-            that.setData({
-              productServiceDetailId: priceAndNumDtoList[index]['id'],
-              num: priceAndNumDtoList[index]['num']
-            })
+    // wx.getStorage({
+    //   key: 'serviceMode',
+    //   success: function (res) {
+    //     let priceAndNumDtoList = res.data[0].priceAndNumDtoList;
+    //     let {
+    //       serviceId
+    //     } = res.data[0];
+    //     let {
+    //       num
+    //     } = priceAndNumDtoList[0];
+    //     priceAndNumDtoList.forEach((item, index) => {
+    //       priceAndNumDtoListNew[index] = item;
+    //       if (priceAndNumDtoList[index]['num'] == 0) {
+    //         priceAndNumDtoListNew[index]['showNum'] = '储物';
+    //       } else if (priceAndNumDtoList[index]['num'] > 720) {
+    //         priceAndNumDtoListNew[index]['showNum'] = '充满';
+    //         that.setData({
+    //           productServiceDetailId: priceAndNumDtoList[index]['id'],
+    //           num: priceAndNumDtoList[index]['num']
+    //         })
 
 
-          } else {
-            priceAndNumDtoListNew[index]['showNum'] = priceAndNumDtoList[index]['num'] / 60 + "小时";
-          }
-        });
-        console.log(priceAndNumDtoListNew);
-        that.setData({
-          priceAndNumDtoList: priceAndNumDtoListNew,
-        })
+    //       } else {
+    //         priceAndNumDtoListNew[index]['showNum'] = priceAndNumDtoList[index]['num'] / 60 + "小时";
+    //       }
+    //     });
+    //     console.log(priceAndNumDtoListNew);
+    //     that.setData({
+    //       priceAndNumDtoList: priceAndNumDtoListNew,
+    //     })
 
-        that.setData({
-          priceAndNumDtoList,
-          serviceId
-        });
-      },
-    })
+    //     that.setData({
+    //       priceAndNumDtoList,
+    //       serviceId
+    //     });
+    //   },
+    // })
     that.setData({
       sno
     });

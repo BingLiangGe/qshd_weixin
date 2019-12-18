@@ -1,43 +1,43 @@
 <view class='siteName'> {{deviceName}}:</view>
 
 
-<scroll-view scroll-y="true" style="height:60vh">
+<scroll-view scroll-y="true" style="margin-bottom:100rpx;">
 
-  <radio-group bindchange="chargingdoor" class="cabinet_msg_container">
+	<radio-group bindchange="chargingdoor" class="cabinet_msg_container">
 
-    <view class="cabinet_door_container flex {{routers.length < 3 ? 'flex_justify_center' : ''}}">
+		<view class="cabinet_door_container flex {{routers.length < 3 ? 'flex_justify_center' : ''}}">
 
-      <view class="cabinet_door_left_container {{routers.length && routers.length < 3 && index === (routers.length - 1) ? 'no_margin' : ''}}" wx:for="{{routers}}" wx:for-item="RItem" wx:for-index="index">
-        <label wx:for="{{RItem.doots}}" wx:for-item="item">
-          <view  style="background-color:{{item.canUse?'#ccc': '' }}" class="{{idx == item.idx && cabinetId == RItem.cabinetId?'grid_news':'grid_new'}}" >
-            <radio hidden="true" value="{{item.idx + '-' + RItem.cabinetId + '-' + item.canUse}}" checked="{{item.checked}}"></radio>
-            <view class="" value="{{item.idx}}">{{RItem.cabinetId}} - {{item.idx}}</view>
-          </view>
-        </label>
-      </view>
-    </view>
+			<view class="cabinet_door_left_container {{routers.length && routers.length < 3 && index === (routers.length - 1) ? 'no_margin' : ''}}" wx:for="{{routers}}" wx:for-item="RItem" wx:for-index="index">
+				<label wx:for="{{RItem.doots}}" wx:for-item="item">
+					<view style="background-color:{{item.canUse?'#ccc': '' }}" class="{{idx == item.idx && cabinetId == RItem.cabinetId?'grid_news':'grid_new'}}">
+						<radio hidden="true" value="{{item.idx + '-' + RItem.cabinetId + '-' + item.canUse}}" checked="{{item.checked}}"></radio>
+						<view class="" value="{{item.idx}}">{{RItem.cabinetId}} - {{item.idx}}</view>
+					</view>
+				</label>
+			</view>
+		</view>
 
-  </radio-group>
+	</radio-group>
 
 </scroll-view>
 
 
 
 
-<view class='content_two'>
-  <view class="section">
-    <picker class="picker" bindchange="bindPickerChange" value="{{priceAndNumDtoListIndex}}" range="{{priceAndNumDtoList}}" range-key="showNum">
-      <view>
-        当前选择：
-        <text style='display:inline-block;margin-left:400rpx;' value="{{item.num}}">{{priceAndNumDtoList[index].showNum}}</text>
+<!-- <view class='content_two'>
+	<view class="section">
+		<picker class="picker" bindchange="bindPickerChange" value="{{priceAndNumDtoListIndex}}" range="{{priceAndNumDtoList}}" range-key="showNum">
+			<view>
+				当前选择：
+				<text style='display:inline-block;margin-left:400rpx;' value="{{item.num}}">{{priceAndNumDtoList[index].showNum}}</text>
 
-      </view>
-      <image src="{{imgs.jiant}}" class="mIcon" />
-    </picker>
+			</view>
+			<image src="{{imgs.jiant}}" class="mIcon" />
+		</picker>
 
-  </view>
+	</view> -->
 
-  <!-- <view class="rates">
+	<!-- <view class="rates">
     <view style='flex-grow:1; width:300rpx;'>收费标准：</view>
     <view class='bzhun' style='flex-grow: 4;'>
       <text>充电时{{totalPrice}}元/每小时</text>
@@ -47,11 +47,13 @@
     </view>
   </view> -->
 
-  <!-- <view class="section">
+	<!-- <view class="section">
       <picker class="picker" bindchange="bindPickerChange" value="{{index}}" range="{{items}}" range-key="value">
       </picker>
     </view> -->
-  <view class="commit_container">
-    <button class="commit_btn" formType="submit" bindcancel="hideAlert" bindtap='valueChange' hidden='{{false}}'>提交</button>
-  </view>
+
+<!-- </view> -->
+
+<view class="commit_container">
+	<button class="commit_btn" formType="submit" bindcancel="hideAlert" bindtap='valueChange' hidden='{{false}}'>提交</button>
 </view>
