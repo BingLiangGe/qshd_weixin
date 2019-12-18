@@ -131,11 +131,12 @@ getStoreToPage({
       user,
       dispatch
     } = this.props;
+    console.log(user)
     if (!user || !user.mobile) {
       wx.showToast({
-        title: '获取用户信息',
+        title: '获取用户信息中',
         icon: 'loading',
-        duration: 5000
+        duration: 1000
       });
       return;
     }

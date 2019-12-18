@@ -110,6 +110,8 @@
     <!-- <view wx:if="{{props.currentOrder.statusCode===5}}" class="items">归还地点:<span class="rights">{{props.currentOrder.returnPlace}}</span></view> -->
   </view>
 </view>
-<button wx:if="{{props.currentOrder.statusCode==2 || props.currentOrder.statusCode===4}}"  disabled="{{time?true:''}}"
-class="open_door_btn" bindtap="openDoor"  data-orderno="{{props.currentOrder.orderNo}}"  >{{time?time+'s':'打开柜子'}}</button>
+<button wx:if="{{props.currentOrder.statusCode==2 || props.currentOrder.statusCode===4}}" 
+class="open_door_btn" bindtap="openDoor"  data-orderno="{{props.currentOrder.orderNo}}"  >{{
+  '打开柜子'
+  }}</button>
 <!-- <view class="navigator color" wx:if="{{props.currentOrder.statusCode===4}}"><navigator url="../feedback/feedback">遇到问题？</navigator></view> -->

@@ -79,16 +79,27 @@ module.exports = extend({
             type: 'setFetchOrder',
             order: newData
           });
+        } else {
+          wx.hideLoading()
+          // wx.showModal({
+          //   title: '温习提示',
+          //   content: "舱门开启失败, 请重试!",
+          //   showCancel: false,
+          //   mask: true,
+          // })
         }
       } else {
         wx.showModal({
           title: '订单错误: 无法找到订单号, 请联系客服',
-          showCancel: false
+          showCancel: false,
+          mask: true,
         })
       }
     },
     //订单取电池开柜
-    * orderToOpenDoor({ callBack }, {
+    * orderToOpenDoor({
+      callBack
+    }, {
       put
     }) {
       const {
@@ -218,7 +229,7 @@ module.exports = extend({
               success: (res) => {
                 if (res.confirm) {
                   usedCallBack && usedCallBack(order)
-                } else if (res.cancel) { }
+                } else if (res.cancel) {}
               }
 
             });
@@ -530,9 +541,9 @@ module.exports = extend({
       });
     },
     *
-      return(action, {
-        put
-      }) {
+    return (action, {
+      put
+    }) {
       yield put({
         type: 'set',
         changeBatteryOrder: null
