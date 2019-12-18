@@ -11,7 +11,7 @@ page {
 
 .order {
   margin-top: 1em;
-   background-color: #fff;
+  background-color: #fff;
   position: relative;
   width: 90%;
   margin-left: 5%;
@@ -23,13 +23,15 @@ page {
 }
 
 .bbrs {
-  /* padding: 1em 0;	 *//* border-top: 1rpx solid #ccc; */
+  /* padding: 1em 0;	 */
+  /* border-top: 1rpx solid #ccc; */
 }
 
 .title {
   display: flex;
   justify-content: space-between;
-  /* color: #888; *//* align-items: center;
+  /* color: #888; */
+  /* align-items: center;
 	padding-bottom: 0.3em; */
 }
 
@@ -77,4 +79,8 @@ page {
   border-radius: 5px;
   color: #fff;
 
+}
+
+.list {
+  padding: 10rpx 0 30rpx;
 }

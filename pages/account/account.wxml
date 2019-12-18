@@ -125,7 +125,7 @@
   </view>
 
 </view>
-<modal visible="{{showTel}}" bindcancel="callTel" bindsubmit="call" submit="拨打">
+<modal visible="{{showTel}}" bindcancel="callTel" bindsubmit="call" submit="拨打" class="service_modal_container">
   <view style="padding: 1.5em;">
     <image src="{{imgs.popIconTel}}" class="modalIcon" mode="widthFix" />
     <span>400-8321832</span>

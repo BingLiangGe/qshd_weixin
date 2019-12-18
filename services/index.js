@@ -62,23 +62,27 @@ function makeApi(paths) {
             type: 'app/login'
           });
         }
-        if (!needError) wx.showModal({
-          title: '骑士充电',
-          content: res.message,
-          success(clickRes) {
-            if (clickRes.confirm) {
-              let url = ""
-              if (res.code === "1300009") {
-                url = "/pages/buyCard/buyCard"
-              }
-              url && wx.navigateTo({
-                url
-              })
-            } else if (clickRes.cancel) {
+        if (!needError) {
+          wx.hideLoading()
+          wx.showModal({
+            title: '骑士充电',
+            content: res.message,
+            mask: true,
+            success(clickRes) {
+              if (clickRes.confirm) {
+                let url = ""
+                if (res.code === "1300009") {
+                  url = "/pages/buyCard/buyCard"
+                }
+                url && wx.navigateTo({
+                  url
+                })
+              } else if (clickRes.cancel) {
 
+              }
             }
-          }
-        });
+          });
+        }
         throw new Error(`${res.message}`);
       });
     });

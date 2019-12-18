@@ -32,6 +32,7 @@ getStoreToPage({
       wx.makePhoneCall({
         phoneNumber: '4008321832'
       });
+      this.callTel()
     },
     didUpdate({
       list

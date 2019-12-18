@@ -25,6 +25,7 @@ getStoreToPage({
     this.countTime();
     wx.showLoading({
       title: '正在打开舱门',
+      mask: true
     })
     this.props.dispatch({
       type: 'lease/orderToOpenDoor',
