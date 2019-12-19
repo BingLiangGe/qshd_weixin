@@ -136,14 +136,12 @@ getStoreToPage({
         type: 'lease/showOrderLoading',
         order: res.orderNo
       })
-
-      //   app.alert('舱门已开启，充电请关闭舱门'),
-
-
-      setTimeout(function () {
-        wx.hideLoading()
-        wx.navigateBack()
-      }, 1000)
+      wx.hideLoading()
+      app.alert('舱门已开启，充电请关闭舱门', {
+        success: () => {
+          wx.navigateBack()
+        }
+      })
     }).catch(err => { wx.hideLoading() });
 
   },

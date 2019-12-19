@@ -2,6 +2,7 @@
 const { getStoreToPage } = require('../../utils/pageUtil');
 const { models } = require('../index/index');
 const api = require('../../services/app');
+const app = getApp();
 getStoreToPage({
   data: {
     models,
@@ -30,8 +31,13 @@ getStoreToPage({
     this.props.dispatch({
       type: 'lease/orderToOpenDoor',
       callBack: () => {
-        wx.navigateBack({
-          detail: 1
+        console.log("进来结束了")
+        app.alert("请取出电池, 然后关闭舱门", {
+          success: () => {
+            wx.navigateBack({
+              detail: 1
+            })
+          }
         })
       }
     });

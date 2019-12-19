@@ -71,7 +71,6 @@ module.exports = extend({
     }) {
       if (orderNo) {
         const res = yield call(appApi.endOrder, orderNo);
-        console.log(res)
         if (res && res.code === "200") {
           yield call(wait, 5000);
           const newData = yield call(appApi.getUsingOrder);
@@ -127,10 +126,8 @@ module.exports = extend({
           order: orderNo,
           callBack
         });
-        yield put({
-          type: "order/query"
-        })
       } catch (err) {
+        console.log(err)
         yield put({
           type: "order/query"
         })
@@ -199,7 +196,6 @@ module.exports = extend({
       }
       try {
         const detail = yield call(appApi.deviceDetail, sno);
-        console.log(detail)
         const checks = yield call(appApi.check, sno);
         // const {
         //   serviceMode
@@ -229,7 +225,7 @@ module.exports = extend({
               success: (res) => {
                 if (res.confirm) {
                   usedCallBack && usedCallBack(order)
-                } else if (res.cancel) {}
+                } else if (res.cancel) { }
               }
 
             });
@@ -406,7 +402,6 @@ module.exports = extend({
         } catch (error) {
           return console.error('刷新订单错误', error);
         }
-        console.log('刷到订单', newData);
         const {
           changeBatteryOrder
         } = yield select(s => s.lease);
@@ -470,6 +465,7 @@ module.exports = extend({
       } catch (error) {
         console.error('刷新状态失败，1秒后重试');
       }
+
       if (res) {
         yield put({
           type: 'set',
@@ -483,7 +479,7 @@ module.exports = extend({
           yield put({
             type: 'refreshOrder'
           });
-          yield call(wait, 5000);
+          // yield call(wait, 5000);
           yield put({
             type: 'set',
             message: null,
@@ -501,7 +497,7 @@ module.exports = extend({
           return;
         }
       }
-      yield call(wait, 3000);
+      yield call(wait, 1000);
       if (thisKey !== showOrderLoadingKey) return; // 防止重复触发
       if (count > 40) {
         count = 0;
@@ -515,7 +511,8 @@ module.exports = extend({
 
       yield put({
         type: 'showOrderLoading',
-        order
+        order,
+        callBack
       });
     },
 
@@ -541,9 +538,9 @@ module.exports = extend({
       });
     },
     *
-    return (action, {
-      put
-    }) {
+      return(action, {
+        put
+      }) {
       yield put({
         type: 'set',
         changeBatteryOrder: null

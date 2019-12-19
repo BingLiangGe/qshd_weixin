@@ -1,9 +1,18 @@
 // index.js
 const config = require('../../config');
-const { getStoreToPage } = require('../../utils/pageUtil');
-const { isEqual, getDistance, getDeviceStateIconName, buttonClicked } = require('../../utils/util');
+const {
+  getStoreToPage
+} = require('../../utils/pageUtil');
+const {
+  isEqual,
+  getDistance,
+  getDeviceStateIconName,
+  buttonClicked
+} = require('../../utils/util');
 const api = require('../../services/app');
-const { callWxApi } = require('../../services/wx');
+const {
+  callWxApi
+} = require('../../services/wx');
 const navigation = require('./navigation');
 const app = getApp();
 const selfIcon = '../../assets/icon_self.png';
@@ -25,14 +34,31 @@ const models = [{
 }];
 // 创建自身标点
 function makeSelfMarker(loc) {
-  const { latitude, longitude } = loc;
+  const {
+    latitude,
+    longitude
+  } = loc;
   return {
-    ...marker, iconPath: selfIcon, latitude, longitude, id: SELF_ID,
-    anchor: { x: 0.5, y: 0.5 }
+    ...marker,
+    iconPath: selfIcon,
+    latitude,
+    longitude,
+    id: SELF_ID,
+    anchor: {
+      x: 0.5,
+      y: 0.5
+    }
   };
 }
+
 function getMarker(obj, selectId) {
-  const { latitude, longitude, launchAreaId, onlineStatus, name } = obj;
+  const {
+    latitude,
+    longitude,
+    launchAreaId,
+    onlineStatus,
+    name
+  } = obj;
   return {
     ...marker,
     id: launchAreaId,
@@ -85,7 +111,9 @@ getStoreToPage({
     // }
   },
   markertap(e) { // 点击标点
-    const { devices } = this.data;
+    const {
+      devices
+    } = this.data;
     const id = e.markerId;
 
     if (id === SELF_ID) return;
@@ -98,7 +126,10 @@ getStoreToPage({
 
     api.getDeviceDetail(target.sno).then(data => {
       this.setData({
-        selectDevice: { ...target, ...data },
+        selectDevice: {
+          ...target,
+          ...data
+        },
         latitude: data.latitude,
         longitude: data.longitude,
       });
@@ -126,7 +157,10 @@ getStoreToPage({
     });
   },
   scan() { // 扫码逻辑
-    wx.showLoading({ title: "请求中...", mask: true })
+    wx.showLoading({
+      title: "请求中...",
+      mask: true
+    })
     const {
       user,
       dispatch
@@ -145,7 +179,7 @@ getStoreToPage({
     // });
     this.props.dispatch({
       type: 'lease/scanCharge',
-      usedCallBack: ()=> {
+      usedCallBack: () => {
         this.toOrder()
       }
     });
@@ -250,7 +284,7 @@ getStoreToPage({
           selectDevice
         } = this.data;
 
-        if (location.latitude === latitude && location.longitude === longitude) { // 点击了地图
+        if (location && latitude && longitude && location.latitude === latitude && location.longitude === longitude) { // 点击了地图
           this.setData({
             markers: this.getMarkers(devices),
             selectDevice: selectDevice
