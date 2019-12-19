@@ -113,11 +113,11 @@
 
 
 
-    <modal title="当前进度" visible="{{props.message}}" cancel="" submit="">
+    <!-- <modal title="当前进度" visible="{{props.message}}" cancel="" submit="">
       <cover-view style="padding:1.5em 1em;">
         <cover-image src="{{imgs[icon]}}" style="width:4em;height:4em;display:block;margin:auto;margin-bottom:1em;" />
         <cover-view style="white-space:normal;color:gray;">{{props.message}}</cover-view>
       </cover-view>
-    </modal>
+    </modal> -->
   </map>
 </view>
