@@ -1,7 +1,7 @@
 <wxs module="m1">
-  module.exports.getToFixed = function(free) {
-    return free.toFixed(2);
-  }
+	module.exports.getToFixed = function(free) {
+		return free.toFixed(2);
+	}
 </wxs>
 
 <!-- <view class="content" wx:if="{{!packageOrder||!packageOrder.validTime}}">
@@ -27,80 +27,79 @@
 </view> -->
 
 <view class="content" style="margin-top: 100rpx;" wx:if="{{!packageOrder||!packageOrder.validTime}}">
-  <view class="header_container list_box flex flex_align_items_center">
-    <text>当前选择: {{currentProvince || "请选择城市"}} {{currentCity || ""}}</text>
-    <text style="font-size: 24rpx;margin-left: 40rpx; color: #DAA520;" wx:if="{{currentProvince && currentCity && cardSelector && cardSelector.selectFee && cardSelector.selectNum}}"> ￥{{cardSelector.selectFee}}/{{cardSelector.selectNum}}天</text>
-  </view>
-  <view class="city_selector_container list_box">
-    <view class="context_describle">
-      <text>月卡地区</text>
-    </view>
-    <view class="province_container">
-      <block wx:for="{{props.allCitys}}" wx:for-item="items" wx:key="province">
-        <view class="province_box {{items.province === currentProvince ? 'active' : ''}}" bindtap="onChangeProvinceSelector" data-citys="{{items.citys}}" data-text="{{items.province}}">{{items.province}}</view>
-      </block>
-    </view>
-    <view class="city_container">
-      <block wx:for="{{cityItems}}" wx:for-item="items" wx:key="items">
-        <view class="province_box {{items === currentCity ? 'active' : ''}}" bindtap="onChangeCitySelector" data-text="{{items}}">{{items}}</view>
-      </block>
-    </view>
+	<view class="header_container list_box flex flex_align_items_center">
+		<text>当前选择: {{currentProvince || "请选择城市"}} {{currentCity || ""}}</text>
+		<text style="font-size: 24rpx;margin-left: 40rpx; color: #DAA520;" wx:if="{{currentProvince && currentCity && cardSelector && cardSelector.selectFee && cardSelector.selectNum}}"> ￥{{cardSelector.selectFee}}/{{cardSelector.selectNum}}天</text>
+	</view>
+	<view class="city_selector_container list_box">
+		<view class="context_describle">
+			<text>月卡地区</text>
+		</view>
+		<view class="province_container">
+			<block wx:for="{{props.allCitys}}" wx:for-item="items" wx:key="province">
+				<view class="province_box {{items.province === currentProvince ? 'active' : ''}}" bindtap="onChangeProvinceSelector" data-citys="{{items.citys}}" data-text="{{items.province}}">{{items.province}}</view>
+			</block>
+		</view>
+		<view class="city_container">
+			<block wx:for="{{cityItems}}" wx:for-item="items" wx:key="items">
+				<view class="province_box {{items === currentCity ? 'active' : ''}}" bindtap="onChangeCitySelector" data-text="{{items}}">{{items}}</view>
+			</block>
+		</view>
 
-    <view class="card_container" wx:if="{{cardItems}}">
-      <view class="second_describle_context">
-        <text>月卡套餐</text>
-      </view>
-      <view wx:for="{{cardItems}}" wx:key="{{item.id}}" class="flex flex_align_items_center  justify_space_between card_items_container {{cardSelector && cardSelector.selectId==item.id?'active':''}}" data-id="{{item.id}}" data-fee="{{item.fee}}" data-num="{{item.num}}"
-        bindtap="onSelectCard">
-        <view class="price">￥{{item.fee}}/{{item.num}}天</view>
-        <view class="des">
-          {{item.name}}
-        </view>
-      </view>
-    </view>
-  </view>
-  <!-- 规则 -->
-  <view class="rules_container">
-    <view class="context_describle">
-      <text>月卡规则</text>
-    </view>
-    <view class="li">
-      1.无使用中的月卡，购买后将立刻激活使用,有使用中的月卡，当前月卡使用完毕后再自动激活新购买的月卡.
-    </view>
-    <view class="li">
-      2.被冻结过的月卡不能退款.
-    </view>
-    <view class="li" wx:if='{{currentCity=="广州" || currentCity=="广州市"}}'>
+		<view class="card_container" wx:if="{{cardItems}}">
+			<view class="second_describle_context">
+				<text>月卡套餐</text>
+			</view>
+			<view wx:for="{{cardItems}}" wx:key="{{item.id}}" class="flex flex_align_items_center  justify_space_between card_items_container {{cardSelector && cardSelector.selectId==item.id?'active':''}}" data-id="{{item.id}}" data-fee="{{item.fee}}" data-num="{{item.num}}" bindtap="onSelectCard">
+				<view class="price">￥{{item.fee}}/{{item.num}}天</view>
+				<view class="des">
+					{{item.name}}
+				</view>
+			</view>
+		</view>
+	</view>
+	<!-- 规则 -->
+	<view class="rules_container">
+		<view class="context_describle">
+			<text>月卡规则</text>
+		</view>
+		<view class="li">
+			当前账号无月卡时，购买月卡后自动激活可用。
+		</view>
+		<view class="li">
+			月卡一经购买不能退费。
+		</view>
+		<!-- <view class="li" wx:if='{{currentCity=="广州" || currentCity=="广州市"}}'>
       3.月卡已经购买不能退费.
     </view>
     <view class="li" wx:else>
       3. 购买月卡后，使用时间3天内退款按10元/天 计算；大于3天小于10天的，按12元/天退款，大于10天不能进行退款.被冻结过的月卡不能退款.
-    </view>
-  </view>
+    </view> -->
+	</view>
 </view>
 
 <view class="content" wx:else>
-  <view>请选择购买金额</view>
-  <view wx:for="{{data}}" wx:key="{{item.id}}" class="cardItem {{selectId===item.id?'active':''}}" data-id="{{item.id}}" bindtap="select">
-    <view class="des">
-      {{item.name}}
-      <view wx:if="{{item.remark}}">{{item.remark}}</view>
-    </view>
-    <view class="price">{{item.fee}}
-      <small>元</small>
-    </view>
-  </view>
+	<view>请选择购买金额</view>
+	<view wx:for="{{data}}" wx:key="{{item.id}}" class="cardItem {{selectId===item.id?'active':''}}" data-id="{{item.id}}" bindtap="select">
+		<view class="des">
+			{{item.name}}
+			<view wx:if="{{item.remark}}">{{item.remark}}</view>
+		</view>
+		<view class="price">{{item.fee}}
+			<small>元</small>
+		</view>
+	</view>
 </view>
 <!-- <button bindtap="pay" class="bottomButton">购买</button> -->
 <view class='payMent'>
-  <view class='payMentV'>
-    <view>
-      <text class='price'>¥{{m1.getToFixed(cardSelector ? (cardSelector.selectFee-free) : 0)}}</text>
-      <!-- <text  class='discount'  wx:if='{{free}}'>优惠{{free}}元</text>  -->
-      <text class='discount' wx:if='{{free}}'>优惠{{free}}元</text>
-      <text class='discount' wx:else></text>
-    </view>
-    <button bindtap="{{!buttonClicked?'pay':''}}" class="bomButton" disabled="{{time==0?false:true}}">{{time?time+'s':'支付'}}</button>
-  </view>
+	<view class='payMentV'>
+		<view>
+			<text class='price'>¥{{m1.getToFixed(cardSelector ? (cardSelector.selectFee-free) : 0)}}</text>
+			<!-- <text  class='discount'  wx:if='{{free}}'>优惠{{free}}元</text>  -->
+			<text class='discount' wx:if='{{free}}'>优惠{{free}}元</text>
+			<text class='discount' wx:else></text>
+		</view>
+		<button bindtap="{{!buttonClicked?'pay':''}}" class="bomButton" disabled="{{time==0?false:true}}">{{time?time+'s':'支付'}}</button>
+	</view>
 
 </view>
