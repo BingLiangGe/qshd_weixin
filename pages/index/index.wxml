@@ -1,123 +1,124 @@
 <!--index.wxml-->
 <wxs module="m1">
-  function rad(d) {
-    return d * Math.PI / 180.0;
-  }
+	function rad(d) {
+		return d * Math.PI / 180.0;
+	}
 
-  function getDistance(selectDevice, markers) {
-    var self = null;
-    for (var i = 0; i < markers.length; i++) {
-      if (markers[i].id == -1) self = markers[i];
-    }
-    if (!self || !selectDevice) return 0;
-    var lat1 = selectDevice.latitude;
-    var lng1 = selectDevice.longitude;
-    var lat2 = self.latitude;
-    var lng2 = self.longitude;
+	function getDistance(selectDevice, markers) {
+		var self = null;
+		for (var i = 0; i < markers.length; i++) {
+			if (markers[i].id == -1) self = markers[i];
+		}
+		if (!self || !selectDevice) return 0;
+		var lat1 = selectDevice.latitude;
+		var lng1 = selectDevice.longitude;
+		var lat2 = self.latitude;
+		var lng2 = self.longitude;
 
-    if ((Math.abs(lat1) > 90) || (Math.abs(lat2) > 90)) {
-      return 0;
-    }
-    if ((Math.abs(lng1) > 180) || (Math.abs(lng2) > 180)) {
-      return 0;
-    }
-    var radLat1 = rad(lat1);
-    var radLat2 = rad(lat2);
-    var a = radLat1 - radLat2;
-    var b = rad(lng1) - rad(lng2);
-    var s = 2 * Math.asin(Math.sqrt(Math.pow(Math.sin(a / 2), 2) +
-      Math.cos(radLat1) * Math.cos(radLat2) * Math.pow(Math.sin(b / 2), 2)));
-    s = s * 6378.137;
-    return s.toFixed(1);
-  }
+		if ((Math.abs(lat1) > 90) || (Math.abs(lat2) > 90)) {
+			return 0;
+		}
+		if ((Math.abs(lng1) > 180) || (Math.abs(lng2) > 180)) {
+			return 0;
+		}
+		var radLat1 = rad(lat1);
+		var radLat2 = rad(lat2);
+		var a = radLat1 - radLat2;
+		var b = rad(lng1) - rad(lng2);
+		var s = 2 * Math.asin(Math.sqrt(Math.pow(Math.sin(a / 2), 2) +
+			Math.cos(radLat1) * Math.cos(radLat2) * Math.pow(Math.sin(b / 2), 2)));
+		s = s * 6378.137;
+		return s.toFixed(1);
+	}
 
-  module.exports.getDistance = getDistance;
+	module.exports.getDistance = getDistance;
 </wxs>
 <view class="body">
-  <map id="map" scale="{{scale}}" longitude="{{location.longitude||113.324520}}" latitude="{{location.latitude||23.099994}}" markers="{{markers}}" polyline="{{polyline}}" bindcontroltap="controltap" bindmarkertap="markertap" bindregionchange="regionchange"
-    show-location show-compass>
-    <view class="togrant" hidden="{{props.user.nickname}} ">您暂时还没有去授权登陆，请授权登陆后再充电</view>
-    <cover-image src="{{imgs.homeBtnScan}}" class="scanButScan" bindtap="scan" />
-    <!-- <cover-view class="point" bindtap="clickcontrol">定位</cover-view> -->
-    <cover-image src="{{imgs.mylocation}}" class='point' bindtap="{{!buttonClicked?'clickcontrol':''}}" />
-    <!-- wx:if="{{showMap}}" -->
-    <!-- content-view {{selectDevice.launchAreaId?'active':''}} -->
+	<map id="map" scale="{{scale}}" longitude="{{location.longitude||113.324520}}" latitude="{{location.latitude||23.099994}}" markers="{{markers}}" polyline="{{polyline}}" bindcontroltap="controltap" bindmarkertap="markertap" bindregionchange="regionchange" show-location show-compass>
+		<view class="togrant" hidden="{{props.user.nickname}} ">您暂时还没有去授权登陆，请授权登陆后再充电</view>
+		<cover-image src="{{imgs.homeBtnScan}}" class="scanButScan" bindtap="scan" />
+		<!-- <cover-view class="point" bindtap="clickcontrol">定位</cover-view> -->
+		<cover-view class='point'>
+			<cover-image class="point_img" src="{{imgs.mylocation}}" bindtap="{{!buttonClicked?'clickcontrol':''}}" />
+		</cover-view>
+		<!-- wx:if="{{showMap}}" -->
+		<!-- content-view {{selectDevice.launchAreaId?'active':''}} -->
 
-    <view class="content-views{{selectDevice.launchAreaId?'':'active'}}" hidden="{{selectDevice.name?false:true}}">
-      <view class="selectDevice">
-        <view class="select-name">{{selectDevice.name}}</view>
-        <view class="select-empty">可用
-          <text decode="true">&nbsp;:&nbsp;&nbsp;</text> {{selectDevice.empty}}个仓</view>
-      </view>
-
-
-      <view class="distance">
-        <view>{{m1.getDistance(selectDevice,markers)}}Km</view>
-        <button type="warn" class="btn-navgation" bindtap="navigation">导航</button>
-
-      </view>
-
-    </view>
+		<view class="content-views{{selectDevice.launchAreaId?'':'active'}}" hidden="{{selectDevice.name?false:true}}">
+			<view class="selectDevice">
+				<view class="select-name">{{selectDevice.name}}</view>
+				<view class="select-empty">可用
+					<text decode="true">&nbsp;:&nbsp;&nbsp;</text> {{selectDevice.empty}}个仓</view>
+			</view>
 
 
-    <cover-view class="content-view active " wx:if="{{show}}">
-      <cover-view class="main-view">
+			<view class="distance">
+				<view>{{m1.getDistance(selectDevice,markers)}}Km</view>
+				<button type="warn" class="btn-navgation" bindtap="navigation">导航</button>
 
-        <!-- <cover-view class="iconBut" bindtap="navigate" data-url="../order/order">
+			</view>
+
+		</view>
+
+
+		<cover-view class="content-view active " wx:if="{{show}}">
+			<cover-view class="main-view">
+
+				<!-- <cover-view class="iconBut" bindtap="navigate" data-url="../order/order">
           <cover-image src="{{imgs.homeIconModel}}" class="iconImage" />
           <cover-view>
             记录
           </cover-view>
         </cover-view> -->
-        <cover-view class="iconBut" bindtap="navigate" data-url="../order/order">
-          <cover-image src="{{imgs.myOrderIconFailureOfTheOrder}}" class="iconImage" />
-          <cover-view>
-            订单
-          </cover-view>
-        </cover-view>
-        <cover-view class="iconBut" bindtap="navigate" data-url="../account/account">
-          <cover-image src="{{imgs.homeIconMy}}" class="iconImage" />
-          <cover-view>
-            我的
-          </cover-view>
-        </cover-view>
-      </cover-view>
-      <cover-view class="hr" />
-    </cover-view>
+				<cover-view class="iconBut" bindtap="navigate" data-url="../order/order">
+					<cover-image src="{{imgs.myOrderIconFailureOfTheOrder}}" class="iconImage" />
+					<cover-view>
+						订单
+					</cover-view>
+				</cover-view>
+				<cover-view class="iconBut" bindtap="navigate" data-url="../account/account">
+					<cover-image src="{{imgs.homeIconMy}}" class="iconImage" />
+					<cover-view>
+						我的
+					</cover-view>
+				</cover-view>
+			</cover-view>
+			<cover-view class="hr" />
+		</cover-view>
 
 
-    <cover-view class="order-view">
+		<cover-view class="order-view">
 
-      <cover-view class="order" style="position: relative;" bindtap="toOrder" wx:if="{{props.order&&show}}">
-        <cover-image src="{{props.power>20?imgs.homeIconInTheLease:imgs.homeIconInTheLeaseLowBattery}}" class="order-image icon" />
-        <cover-view class="order-text">
-          <cover-view>
-            <cover-view class="text">使用中</cover-view>
-            <cover-view class="small text">
-            </cover-view>
-          </cover-view>
-          <cover-view class="colorText text" style="display: block">点击打开充电柜</cover-view>
-        </cover-view>
-        <cover-image src="{{imgs.iconArrowRight}}" class="order-image icon_right_arrow" />
-      </cover-view>
+			<cover-view class="order" style="position: relative;" bindtap="toOrder" wx:if="{{props.order&&show}}">
+				<cover-image src="{{props.power>20?imgs.homeIconInTheLease:imgs.homeIconInTheLeaseLowBattery}}" class="order-image icon" />
+				<cover-view class="order-text">
+					<cover-view>
+						<cover-view class="text">使用中</cover-view>
+						<cover-view class="small text">
+						</cover-view>
+					</cover-view>
+					<cover-view class="colorText text" style="display: block">点击打开充电柜</cover-view>
+				</cover-view>
+				<cover-image src="{{imgs.iconArrowRight}}" class="order-image icon_right_arrow" />
+			</cover-view>
 
-    </cover-view>
-
-
-    <modal title="用户许可与隐私政策" visible="{{showPrivacy}}" bindcancel="#" bindsubmit="submitPrivacy" cancel="查看" submit="同意并继续">
-      <cover-view class="text color tilte">欢迎进入“骑士充电”！</cover-view>
-      <cover-view class="p">
-        <cover-view class="text">在您开始使用前，请您仔细阅读《用户许可协议》和《隐私政策》。如果您同意，请点击“同意并继续”，开始使用“骑士充电”。</cover-view>
-      </cover-view>
-    </modal>
+		</cover-view>
 
 
+		<modal title="用户许可与隐私政策" visible="{{showPrivacy}}" bindcancel="#" bindsubmit="submitPrivacy" cancel="查看" submit="同意并继续">
+			<cover-view class="text color tilte">欢迎进入“骑士充电”！</cover-view>
+			<cover-view class="p">
+				<cover-view class="text">在您开始使用前，请您仔细阅读《用户许可协议》和《隐私政策》。如果您同意，请点击“同意并继续”，开始使用“骑士充电”。</cover-view>
+			</cover-view>
+		</modal>
 
-    <!-- <modal title="当前进度" visible="{{props.message}}" cancel="" submit="">
+
+
+		<!-- <modal title="当前进度" visible="{{props.message}}" cancel="" submit="">
       <cover-view style="padding:1.5em 1em;">
         <cover-image src="{{imgs[icon]}}" style="width:4em;height:4em;display:block;margin:auto;margin-bottom:1em;" />
         <cover-view style="white-space:normal;color:gray;">{{props.message}}</cover-view>
       </cover-view>
     </modal> -->
-  </map>
+	</map>
 </view>

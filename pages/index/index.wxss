@@ -36,8 +36,7 @@
   margin-bottom: 10rpx;
 }
 
-.select-empty {
-}
+.select-empty {}
 
 .distance {
   flex: 1.5;
@@ -55,8 +54,7 @@
   color: gray;
 }
 
-.clickcontrol {
-}
+.clickcontrol {}
 
 .point {
   position: fixed;
@@ -64,8 +62,17 @@
   right: 40rpx;
   width: 80rpx;
   height: 80rpx;
-  background-color: rgba(255, 255, 225, 0.7);
-  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 5px;
+}
+
+.point_img {
+  width: 70%;
+  height: 70%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 
 .togrant {
@@ -97,7 +104,8 @@
   align-items: center;
 }
 
-.iconBut, .scan-view {
+.iconBut,
+.scan-view {
   flex: 1;
 }
 
@@ -152,7 +160,8 @@
 
 .detail-view {
   text-align: left;
-  height: 10em; /*1.5em + 1.65em + 1.2em + 0.5em + 1.2em 额外0.8em*/
+  height: 10em;
+  /*1.5em + 1.65em + 1.2em + 0.5em + 1.2em 额外0.8em*/
   background: #fff;
 }
 
@@ -201,7 +210,8 @@
   margin-left: 3em;
 }
 
-.leftText, .rightText {
+.leftText,
+.rightText {
   flex-grow: 0;
 }
 
@@ -270,7 +280,7 @@
 .order-view {
   position: fixed;
   width: 72vw;
-  top: 5vw;
+  top: 110rpx;
   left: 14vw;
 }
 
