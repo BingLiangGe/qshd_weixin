@@ -76,6 +76,6 @@
 		</view>
 	</view>
 </view>
-<view wx:else>
+<view wx:if="{{queryLoaded && !props.list.length}}">
 	<template is="nodata" />
 </view>

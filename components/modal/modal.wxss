@@ -39,7 +39,7 @@
 	line-height: 3;
 }
 .modal-button.active{
-	color: chartreuse;
+	color: rgb(0, 60, 255);
 }
 
 .modal-content{
