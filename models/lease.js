@@ -44,9 +44,11 @@ module.exports = extend({
   namespace: 'lease',
   state: {
     sno: '',
+    detailSno:'',
     paySuccess: false,
     order: void 0,
     deviceDetail: null,
+    isHaveCard:'',
     power: 100, // 租赁中的电池电量
     lowPowerShowed: false,
     fetchOrder: false, // 是否已经请求了订单
@@ -96,17 +98,8 @@ module.exports = extend({
       }
     },
     //订单取电池开柜
-    * orderToOpenDoor({
-      callBack
-    }, {
-      put
-    }) {
-      const {
-        lease: {
-          order,
-          fetchOrder
-        }
-      } = yield select(s => s);
+    * orderToOpenDoor({ callBack}, { put}) {
+      const {lease: { order,    fetchOrder } } = yield select(s => s);
       const orderNo = order.orderNo
       // const prePay = yield call(appApi.prePay, {
       //   orderNo: orderNo,
@@ -136,39 +129,34 @@ module.exports = extend({
 
 
     },
+    *payTest({ callback},{put}){
+      const { app, lease: { order, fetchOrder } } = yield select(s => s);
+      console.log(order.orderNo)
+         const prePay = yield call(appApi.prePay, {
+        orderNo: order.orderNo,
+        payType: 1,
+           sno: order.sno
+      });
+       yield call(sdk.wxPay, prePay);
+      callback(111);
+
+      // yield put({
+      //   type: 'showOrderLoading',
+      //   order: order.orderNo,
+      //   callBack
+      // });
+  
+    
+
+    },
     //充电柜扫码逻辑
-    * scanCharge({
-      url,
-      usedCallBack
-    }, {
-      put
-    }) {
-      const {
-        app,
-        lease: {
-          order,
-          fetchOrder
-        }
-      } = yield select(s => s);
-      const {
-        wallets
-      } = app;
-      // if (!fetchOrder) {
-      //   wx.showLoading({
-      //     title: '同步订单...',
-      //     mask: true
-      //   });
-      //   yield take('lease/setFetchOrder');
-      // }
+    * scanCharge({ url, usedCallBack}, {put}) {
+      const {  app, lease: { order, fetchOrder } } = yield select(s => s);
+      const {   wallets } = app;
       let user = app.user;
       if (!user) {
-        wx.showLoading({
-          title: '正在登录...',
-          mask: true
-        });
-        yield put({
-          type: 'app/login'
-        });
+        wx.showLoading({title: '正在登录...',  mask: true  });
+        yield put({  type: 'app/login'});
         const ac = yield take('app/loginSuccess');
         user = ac.user;
       }
@@ -186,17 +174,59 @@ module.exports = extend({
         }
       }
       const sno = urlToSno(url);
-      if (!sno) {
-        wx.showModal({
-          title: '扫码错误',
-          content: '二维码不正确'
-        });
-        wx.hideLoading();
-        return;
-      }
+      if (!sno) { wx.showModal({  title: '扫码错误', content: '二维码不正确'}); wx.hideLoading(); return; }
       try {
-        const detail = yield call(appApi.deviceDetail, sno);
+        //检查是否检修
         const checks = yield call(appApi.check, sno);
+        //获取柜子详情
+        const detail = yield call(appApi.deviceDetail, sno);
+        console.log(detail)
+        if (!checks) { wx.showModal({ title: '温馨提示', content: '系统检修，暂停使用！' }); return;}
+        if (detail.onlineStatus !== 1) {  wx.hideLoading();
+        wx.showModal({title: '温馨提示', content: '当前电池柜已离线，暂不能租用。'  });  return; }
+        //获取月卡
+        const list = yield call(appApi.getPackage);
+        //存柜子sno
+        yield put({ type: 'set', detailSno: detail.sno, });
+        //查询是否有订单
+        if (order) {
+          if (order.sno == sno) {
+            const orderNo = order.orderNo;
+            wx.showModal({title: '当前已有使用中的订单',    content: '如要继续充电请先结束上次订单',
+              cancelText: '关闭', confirmText: '查看',
+              success: (res) => { if (res.confirm) {usedCallBack && usedCallBack(order) } else if (res.cancel) { } }
+            });  wx.hideLoading(); return; }}
+       //遍历是否有月卡
+        const isHaveCard = yield call(appApi.findCityPackage, detail.sno); 
+        console.log(isHaveCard)
+        if (isHaveCard){
+          yield put({ type: 'set', isHaveCard: true, });
+          const inSequence =false;
+          wx.hideLoading();
+          wx.navigateTo({
+            url: '../chargingTank/chargingTank?detail=' + sno + "&inSequence=" + inSequence,
+          });
+          yield put({
+            type: 'set',
+            sno,
+            paySuccess: false,
+            deviceDetail: detail
+          });
+          return;
+        }else{
+               wx.navigateTo({
+          url: '../selectServiceType/selectServiceType',
+        })
+        return
+        }
+       
+      //  if(isHaveCard)
+      //   wx.navigateTo({
+      //     url: '../selectServiceType/selectServiceType',
+      //   })
+      //   return
+ 
+       
         // const {
         //   serviceMode
         // } = detail;
@@ -207,50 +237,11 @@ module.exports = extend({
         //   key: "serviceMode",
         //   data: serviceMode
         // })
-        if (!checks) {
-          wx.showModal({
-            title: '温馨提示',
-            content: '系统检修，暂停使用！'
-          });
-          return;
-        }
-        if (order) {
-          if (order.sno == sno) {
-            const orderNo = order.orderNo;
-            wx.showModal({
-              title: '当前已有使用中的订单',
-              content: '如要继续充电请先结束上次订单',
-              cancelText: '关闭',
-              confirmText: '查看',
-              success: (res) => {
-                if (res.confirm) {
-                  usedCallBack && usedCallBack(order)
-                } else if (res.cancel) { }
-              }
+     
 
-            });
-            wx.hideLoading();
-            return;
-          }
-        }
-        if (detail.onlineStatus !== 1) {
-          wx.hideLoading();
-          wx.showModal({
-            title: '温馨提示',
-            content: '当前电池柜已离线，暂不能租用。'
-          });
-          return;
-        }
-        yield put({
-          type: 'set',
-          sno,
-          paySuccess: false,
-          deviceDetail: detail
-        });
-        wx.hideLoading();
-        wx.navigateTo({
-          url: '../chargingTank/chargingTank?detail=' + sno
-        });
+      
+     
+    
 
       } catch (error) {
         console.log(error)
@@ -347,6 +338,7 @@ module.exports = extend({
             orderNo: order.orderNo,
             payType: 1,
             sno
+
           });
           yield call(sdk.wxPay, prePay);
         } else {
@@ -395,6 +387,7 @@ module.exports = extend({
         let newData = null;
         try {
           newData = yield call(appApi.getUsingOrder);
+
           yield put({
             type: 'setFetchOrder',
             order: newData

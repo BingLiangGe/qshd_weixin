@@ -5,6 +5,7 @@ const {
 } = require('../utils/util');
 
 const api = {
+  calFee:'app/order/calFee',//订单支付详情
   getOpenid: '/app/wx/getOpenid', // 使用code获取openid
   recharge: '/app/order/charge/order', // 充值下单
   order: '/app/order/consume/order', // 下单
@@ -50,11 +51,12 @@ const api = {
   ctrlState: '/app/order/ctrlStateCharge',
   feeStandardByArea: '/app/feeStandard/byArea', // 获取需要支付的押金金额
   keeponFlag: '/app/order/keeponFlag', //是否继续租赁
-  getFee: '/app/order/getFee', //时长
+  getFee:'/app/order/getFee', //时长
   check: '/app/order/check',
-  orderAgainOpenDo: '/app/order/orderAgainOpenDoor',
+  orderAgainOpenDo:'/app/order/orderAgainOpenDoor',
   getAllCitys: "/app/feeStandard/provinceAndCity", //获取所有开通过的城市
   endOrder: "/app/order/consume/endOrder", // 扫码取电接口
+  findCityPackage:'/app/packages/findCityPackage',
 };
 
 const services = makeApi(api);

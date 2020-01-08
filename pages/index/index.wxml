@@ -60,10 +60,13 @@
 
 		</view>
 
+    
+
+
+
 
 		<cover-view class="content-view active " wx:if="{{show}}">
 			<cover-view class="main-view">
-
 				<!-- <cover-view class="iconBut" bindtap="navigate" data-url="../order/order">
           <cover-image src="{{imgs.homeIconModel}}" class="iconImage" />
           <cover-view>

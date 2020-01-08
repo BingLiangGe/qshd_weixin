@@ -1,6 +1,7 @@
 {
   "pages": [
     "pages/index/index",
+    "pages/selectServiceType/selectServiceType",
     "pages/payCard/payCard",
     "pages/chargeDeposit/chargeDeposit",
     "pages/phoneNumber/phoneNumber",

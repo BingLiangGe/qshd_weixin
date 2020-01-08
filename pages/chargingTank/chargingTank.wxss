@@ -7,6 +7,10 @@ page {
   border: '';
   overflow-x: hidden;
 }
+.modeName_num{
+  display:inline-block;
+  margin-left:350rpx;
+}
 
 .section {
   position: relative;
@@ -22,12 +26,12 @@ page {
 }
 
 .mIcon {
-  position: absolute;
+ 
   display: inline-block;
   width: 30rpx;
   height: 30rpx;
-  right: 30rpx;
-  top: 23rpx;
+  margin-left: 50rpx;
+
 }
 
 .weui-grids {
@@ -94,11 +98,17 @@ label {
 
 .picker {
   width: 97%;
-  line-height: 70rpx;
+  line-height: 100rpx;
+
   margin-left: 3%;
   display: flex;
+  flex-direction: column;
   margin-top: 10rpx;
   border-bottom: 1px solid #eaeaea;
+}
+.selectNum{
+  display:flex;
+  align-items: center;
 }
 
 .content_two {

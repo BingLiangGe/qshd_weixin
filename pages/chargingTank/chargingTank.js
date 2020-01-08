@@ -15,6 +15,7 @@ getStoreToPage({
   data: {
     priceAndNumDtoListIndex: 0,
     showModal: false,
+    inSequence:false,
     num: '', //
     showNum: '',
     deviceName: '',
@@ -32,8 +33,8 @@ getStoreToPage({
     index: 0, //当前选择的值
     routers: '',
     productServiceDetailId: '', //收费模式详情id
-    priceAndNumDtoList: {},
-    serviceId: 81 //收费模式
+    priceAndNumDtoList:'',
+    serviceId: 88 //收费模式
   },
   radioChange: function (e) {
 
@@ -66,18 +67,14 @@ getStoreToPage({
   },
   bindPickerChange: function (e) {
 
-    const {
-      priceAndNumDtoList
-    } = this.data;
+    const {  priceAndNumDtoList} = this.data;
     console.log(priceAndNumDtoList)
     let val = e.detail.value || 0;
-
     let ss = priceAndNumDtoList[val].id;
-    console.log(ss);
     let sss = priceAndNumDtoList[val].num;
     console.log("val====" + val + "===sss====" + sss + "==ss==" + ss);
     this.setData({
-      index: e.detail.value,
+      priceAndNumDtoListIndex: e.detail.value,
       productServiceDetailId: ss,
       num: sss
     })
@@ -92,19 +89,16 @@ getStoreToPage({
       dispatch,
       user
     } = this.props;
+  
     const openId = user.wxOpenId;
-    const {
-      sno,
-      idx,
-      cabinetId,
-      productServiceDetailId
-    } = this.data;
-    let {
-      index
-    } = this.data;
+    const { sno, idx, cabinetId, } = this.data;
+    const productServiceDetailId = this.data.productServiceDetailId?this.data.productServiceDetailId:"122";
+    let {  index} = this.data;
+    const isHaveCard = this.props.isHaveCard;
+    console.log(isHaveCard)
     let num = this.data.num;
     let priceAndNumDtoList = this.data
-    // const serviceModeId = this.data.serviceId;
+    const serviceModeId = isHaveCard?'':this.data.serviceId;
     const btype = 0;
 
     if (!idx || !cabinetId) {
@@ -120,6 +114,7 @@ getStoreToPage({
       openId,
       sno,
       num,
+      serviceModeId,
       productServiceDetailId,
       doorId: idx,
       cabinetId,
@@ -139,7 +134,9 @@ getStoreToPage({
       wx.hideLoading()
       app.alert('舱门已开启，充电请关闭舱门', {
         success: () => {
-          wx.navigateBack()
+         wx.reLaunch({
+           url: '../index/index',
+         })
         }
       })
     }).catch(err => { wx.hideLoading() });
@@ -181,23 +178,36 @@ getStoreToPage({
 
     });
 
-    api.getFee(sno).then(res =>
-
+    api.getFee(sno).then(ss =>{
+      let serviceMode = ss.serviceMode;
+      let priceAndNumDtoList = serviceMode[0].priceAndNumDtoList
+    
+      console.log(priceAndNumDtoList)
+      for (let key in priceAndNumDtoList) {
+        console.log(key + '---' + priceAndNumDtoList[key].modeName)
+      }
 
       this.setData({
-        feeStorage: res.feeStorage,
-        feeCharge: res.feeCharge,
-        totalPrice: res.feeCharge
+        feeStorage: ss.feeStorage,
+        feeCharge: ss.feeCharge,
+        totalPrice: ss.feeCharge,
+        priceAndNumDtoList: priceAndNumDtoList,
+        num: priceAndNumDtoList[0].num
+       
       })
-
-    );
+    } );
 
   },
   onLoad(options) {
     //得到SNO码
+    console.log(this.props)
     let that = this;
     let priceAndNumDtoListNew = {};
     const sno = options.detail;
+    const inSequence = options.inSequence;
+    console.log(options)
+    console.log(inSequence)
+
     // wx.getStorage({
     //   key: 'serviceMode',
     //   success: function (res) {
@@ -236,7 +246,8 @@ getStoreToPage({
     //   },
     // })
     that.setData({
-      sno
+      sno,
+      inSequence
     });
 
     // app.alert('充电柜关闭舱门才能充电，严禁拉线充电.')
@@ -248,6 +259,7 @@ getStoreToPage({
   'app.batteryMode',
   'app.refundMoney',
   'lease.paySuccess',
+  'lease.isHaveCard',
   'lease.deviceDetail',
   'app.wallets',
   'lease.message',

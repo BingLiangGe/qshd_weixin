@@ -1,0 +1,12 @@
+<view class="content">
+  <view class="listType" bindtap="navgateBycard">
+    <view class="listType_title">包月服务</view>
+    <view class="color_gray">您可购买月卡套餐，享受包月服务</view>
+  </view>
+  <view class="listType" bindtap="navgateTank">
+    <view class="listType_title">按次服务</view>
+    <view class="color_gray">按次付费,使用一次交费一次</view>
+  </view>
+
+
+</view>

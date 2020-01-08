@@ -58,7 +58,11 @@ module.exports = extend({
 				wx.showToast({ title: '刷新月卡出错', duration: 2000 });
 			}
 			wx.hideLoading();
-			wx.navigateBack();
+			// wx.navigateBack();
+      wx.reLaunch({
+        url: '../index/index',
+      })
+       
 		},
 		*depositSuccess({ city, province }, { put }) { // 支付押金成功后，刷新套餐押金列表
 			wx.showLoading({ title: '正在刷新押金', mask: true });

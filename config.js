@@ -14,7 +14,7 @@ const config = {
   imgUrl: 'https://qscdapp.qishilidian.com/static/', // 开发环境
   // apiRoot: 'https://qscdapp.qishiyidian.com', // 正式环境
   // imgUrl: 'https://qscdapp.qishiyidian.com/static/', // 正式环境
-  // apiRoot: 'http://192.168.1.47:8080',
+  // apiRoot: 'http://192.168.1.47:8080',//双英
   // imgUrl: 'http://192.168.1.199:8080',
   apiVersion: 'baobao',
   appKey: '123456',

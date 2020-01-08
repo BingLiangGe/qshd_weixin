@@ -22,8 +22,22 @@ getStoreToPage({
     },
     payTest() {
       this.props.dispatch({
-        type: 'lease/payTest'
-      });
+        type: 'lease/payTest',
+        callback: (response) => {
+          console.log(response)
+          if (response) {
+            wx.reLaunch({
+              url: '../index/index',
+            })
+          } else {
+            console.log('支付失败')
+          }
+        }
+
+
+      }
+      
+      );
 
     },
     countTime() {
@@ -102,9 +116,32 @@ getStoreToPage({
 
 
     },
+  calFee(){
+    console.log(this.props)
+      api.calFee()
+        .then(res => {
+          wx.hideLoading();
+          console.log(res)
+          const tmCharge = Math.ceil(res.tmCharge);//充电时常
+          const tmStorage = Math.ceil(res.tmStorage);//储物时长
+          const amountCharge = res.amountCharge;
+          const amountStorage= res.amountStorage.toFixed(2);
+          const amountTotal = res.amountTotal.toFixed(2);//总费用
+          // const orderNo = res.orderNo
+
+          // wx.setStorageSync('orderNo', orderNo)
+          this.setData({
+            tmCharge: tmCharge,
+            amountTotal: amountTotal,
+            tmStorage: tmStorage, //Math.ceil(res.tmStorage),
+            amountStorage: amountStorage, //储物时长
+            amountCharge: res.amountCharge.toFixed(2),
+          });
+        })
+  },
     onLoad(option) {
 
-      console.log('option')
+     this.calFee();
 
       console.log(option.flag)
 

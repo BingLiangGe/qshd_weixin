@@ -1,0 +1,30 @@
+/* pages/selectServiceType/selectServiceType.wxss */
+page{
+  background-color: #E5E5E5;
+  display: flex;
+
+ justify-content: center;
+}
+.listType{
+  margin-top: 20rpx;
+  width: 93vw;
+  height: 250rpx;
+  background-color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+ 
+  
+
+}
+.listType_title{
+  font-weight: bold;
+  font-size: 45rpx;
+  color: gray;
+  margin-top: 40rpx;
+  margin-bottom: 30rpx;
+}
+
+.color_gray{
+  color:gray; 
+}

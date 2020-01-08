@@ -20,27 +20,41 @@ getStoreToPage({
    * 生命周期函数--监听页面加载
    */
   openDoor(e) {
+    //cardType  次1  2 月卡
     console.log(e.currentTarget.dataset.orderno);
-    const { orderno } = e.currentTarget.dataset;
+    console.log(e.currentTarget.dataset.cardtype);
+    const { orderno, cardtype} = e.currentTarget.dataset;
+    
     this.setData({ time: 60 });
     this.countTime();
-    wx.showLoading({
-      title: '正在打开舱门',
-      mask: true
-    })
-    this.props.dispatch({
-      type: 'lease/orderToOpenDoor',
-      callBack: () => {
-        console.log("进来结束了")
-        app.alert("请取出电池, 然后关闭舱门", {
-          success: () => {
-            wx.navigateBack({
-              detail: 1
-            })
-          }
-        })
-      }
-    });
+    // wx.showLoading({
+    //   title: '正在打开舱门',
+    //   mask: true
+    // });
+
+
+    if (cardtype==1){
+      wx.navigateTo({
+        url: '../charge_schedule/charge_schedule',
+      })
+
+    }else{
+      this.props.dispatch({
+        type: 'lease/orderToOpenDoor',
+        callBack: () => {
+          console.log("进来结束了")
+          app.alert("请取出电池, 然后关闭舱门", {
+            success: () => {
+              wx.navigateBack({
+                detail: 1
+              })
+            }
+          })
+        }
+      });
+    }
+
+
 
   },
   didUpdate(props) {
