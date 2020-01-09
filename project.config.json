@@ -9,7 +9,7 @@
 		"checkSiteMap": false
 	},
 	"compileType": "miniprogram",
-	"libVersion": "2.9.1",
+	"libVersion": "2.8.3",
 	"appid": "wx6cd6579fe9b54a7b",
 	"projectname": "%E9%AA%91%E5%A3%AB%E5%85%85%E7%94%B5",
 	"isGameTourist": false,

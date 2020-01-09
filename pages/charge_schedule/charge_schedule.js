@@ -23,6 +23,7 @@ getStoreToPage({
     payTest() {
       this.props.dispatch({
         type: 'lease/payTest',
+        orderNo:this.data.orderNo,
         callback: (response) => {
           console.log(response)
           if (response) {
@@ -66,11 +67,11 @@ getStoreToPage({
     }) {
       if (order) {
         let {
-          orderNo,
+         
           sno
         } = order
         this.setData({
-          orderNo,
+       
           sno
         })
       }
@@ -86,7 +87,7 @@ getStoreToPage({
 
       this.countTime();
       const {
-        orderNo,
+       
         sno
       } = this.data
       // wx.showLoading({
@@ -127,10 +128,11 @@ getStoreToPage({
           const amountCharge = res.amountCharge;
           const amountStorage= res.amountStorage.toFixed(2);
           const amountTotal = res.amountTotal.toFixed(2);//总费用
-          // const orderNo = res.orderNo
+         const orderNo = res.orderNo
 
           // wx.setStorageSync('orderNo', orderNo)
           this.setData({
+            orderNo:orderNo,
             tmCharge: tmCharge,
             amountTotal: amountTotal,
             tmStorage: tmStorage, //Math.ceil(res.tmStorage),

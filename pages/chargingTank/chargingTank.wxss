@@ -9,7 +9,7 @@ page {
 }
 .modeName_num{
   display:inline-block;
-  margin-left:350rpx;
+  margin-left:300rpx;
 }
 
 .section {

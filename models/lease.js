@@ -129,11 +129,11 @@ module.exports = extend({
 
 
     },
-    *payTest({ callback},{put}){
+    *payTest({ orderNo,callback},{put}){
       const { app, lease: { order, fetchOrder } } = yield select(s => s);
-      console.log(order.orderNo)
+  
          const prePay = yield call(appApi.prePay, {
-        orderNo: order.orderNo,
+           orderNo: orderNo,
         payType: 1,
            sno: order.sno
       });

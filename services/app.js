@@ -57,6 +57,8 @@ const api = {
   getAllCitys: "/app/feeStandard/provinceAndCity", //获取所有开通过的城市
   endOrder: "/app/order/consume/endOrder", // 扫码取电接口
   findCityPackage:'/app/packages/findCityPackage',
+  getCabinetLoginPassword:'/dms/device/cabinet/getCabinetLoginPassword',
+  getCabinetLoginPasswordFinish:'/dms/device/cabinet/getCabinetLoginPasswordFinish'
 };
 
 const services = makeApi(api);

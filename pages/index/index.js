@@ -492,6 +492,7 @@ getStoreToPage({
       showCancelNav: false
     });
   },
+
   onReady() {
 
   },
@@ -502,6 +503,7 @@ getStoreToPage({
 
   },
   onShow() {
+    console.log('进来了onShow')
     this.props.dispatch({
       type: 'lease/refreshOrder'
     });

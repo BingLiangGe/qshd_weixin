@@ -34,7 +34,7 @@ getStoreToPage({
 
 
     if (cardtype==1){
-      wx.navigateTo({
+      wx.reLaunch({
         url: '../charge_schedule/charge_schedule',
       })
 
@@ -63,19 +63,24 @@ getStoreToPage({
 
   },
 
+onShow(e){
+  const { statusCode, orderNo } = this.props.currentOrder;
+  console.log(orderNo)
+  if (statusCode == 4) {
+    this.props.dispatch({
+      type: 'lease/refreshOrder'
+    });
+    // api.getCtrlstatChargeOrder(orderNo).then(res => {
+    //   console.log(res)
 
+    // }
+
+    // );
+  }
+},
   onLoad(e) {
-    const { statusCode, orderNo } = this.props.currentOrder;
-    console.log(orderNo)
-    if (statusCode == 4) {
 
-      // api.getCtrlstatChargeOrder(orderNo).then(res => {
-      //   console.log(res)
 
-      // }
-
-      // );
-    }
   }
 },
   'app.user',
