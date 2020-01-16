@@ -21,10 +21,15 @@ getStoreToPage({
    */
   openDoor(e) {
     //cardType  次1  2 月卡
+    
     console.log(e.currentTarget.dataset.orderno);
     console.log(e.currentTarget.dataset.cardtype);
-    const { orderno, cardtype} = e.currentTarget.dataset;
-    
+    const { orderno} = e.currentTarget.dataset;
+  
+
+    const cardtype = this.props.order.cardType;
+    console.log(cardtype)
+  
     this.setData({ time: 60 });
     this.countTime();
     // wx.showLoading({
@@ -58,8 +63,8 @@ getStoreToPage({
 
   },
   didUpdate(props) {
-    const { currentOrder, power, user } = props;
-    console.log(currentOrder)
+    const { currentOrder, power, user,order } = props;
+    console.log(order)
 
   },
 
@@ -84,6 +89,7 @@ onShow(e){
   }
 },
   'app.user',
+  'lease.order',
   'order.currentOrder',
   'lease.power'
 );

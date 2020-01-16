@@ -110,29 +110,40 @@ getStoreToPage({
     // 	app.alert('归还成功');
     // }
   },
+  // markertap(e) { // 点击标点
+  //   buttonClicked(this);
+  //   const { devices} = this.data;
+  //   const id = e.markerId;
+
+  //   if (id === SELF_ID) return;
+  //   const target = devices.find(d => d.launchAreaId === id);
+
+  //   this.setData({
+  //     markers: this.getMarkers(devices, id),
+     
+  //    });
+
+  //   api.getDeviceDetail(target.sno).then(data => {
+  //     this.setData({
+  //       selectDevice: {
+  //         ...target,
+  //         ...data
+  //       },
+  //       latitude: data.latitude,
+  //       longitude: data.longitude,
+  //     });
+  //   });
+  // },
   markertap(e) { // 点击标点
     const {
       devices
     } = this.data;
     const id = e.markerId;
-
     if (id === SELF_ID) return;
     const target = devices.find(d => d.launchAreaId === id);
-
     this.setData({
       markers: this.getMarkers(devices, id),
-
-    });
-
-    api.getDeviceDetail(target.sno).then(data => {
-      this.setData({
-        selectDevice: {
-          ...target,
-          ...data
-        },
-        latitude: data.latitude,
-        longitude: data.longitude,
-      });
+      selectDevice: target
     });
   },
   showBattery() {
@@ -268,7 +279,7 @@ getStoreToPage({
 
         this.setData({
           // currentScale: res.scale,
-          selectDevice: {},
+        
         })
       }
     })
@@ -287,7 +298,7 @@ getStoreToPage({
         if (location && latitude && longitude && location.latitude === latitude && location.longitude === longitude) { // 点击了地图
           this.setData({
             markers: this.getMarkers(devices),
-            selectDevice: selectDevice
+          
 
           });
           return;
@@ -326,10 +337,15 @@ getStoreToPage({
       this.setData({
         markers: this.getMarkers(devices),
         devices,
-
+       
         selectDevice: this.data.selectDevice
       });
     });
+  }, 
+  hideselectDevice(){
+this.setData({
+  selectDevice:'',
+})
   },
 
   findSelf() {
@@ -487,7 +503,7 @@ getStoreToPage({
     this.setData({
       polyline: [],
       markers: this.getMarkers(devices),
-      selectDevice: {},
+   
       show: true,
       showCancelNav: false
     });

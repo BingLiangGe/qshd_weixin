@@ -43,9 +43,9 @@
 		</cover-view>
 		<!-- wx:if="{{showMap}}" -->
 		<!-- content-view {{selectDevice.launchAreaId?'active':''}} -->
-
-		<view class="content-views{{selectDevice.launchAreaId?'':'active'}}" hidden="{{selectDevice.name?false:true}}">
-			<view class="selectDevice">
+<!--hidden="{{selectDevice.name?false:true}} -->
+		<view class="content-views{{selectDevice.launchAreaId?'':'active'}}" hidden="{{selectDevice.name?false:true}}" >
+			<view class="selectDevice" bindtap="hideselectDevice">
 				<view class="select-name">{{selectDevice.name}}</view>
 				<view class="select-empty">可用
 					<text decode="true">&nbsp;:&nbsp;&nbsp;</text> {{selectDevice.empty}}个仓</view>

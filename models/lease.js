@@ -130,15 +130,27 @@ module.exports = extend({
 
     },
     *payTest({ orderNo,callback},{put}){
+      wx.showLoading({
+        title: '正在支付',
+      })
       const { app, lease: { order, fetchOrder } } = yield select(s => s);
+ 
+      
+
+      try {
+        wx.hideLoading();
+        const prePay = yield call(appApi.prePay, { orderNo: orderNo, payType: 1, sno: order.sno });
+        yield call(sdk.wxPay, prePay);
+        callback(111);
+      } catch (error) {
+        console.log('11')
+        wx.reLaunch({
+          url: '../index/index',
+        })
+        wx.hideLoading();
+        return;
+      }
   
-         const prePay = yield call(appApi.prePay, {
-           orderNo: orderNo,
-        payType: 1,
-           sno: order.sno
-      });
-       yield call(sdk.wxPay, prePay);
-      callback(111);
 
       // yield put({
       //   type: 'showOrderLoading',

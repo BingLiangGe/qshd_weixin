@@ -64,6 +64,7 @@ App({
 
 	},
 	data: {
+    times:60
 
 	},
 	alert(text, opt) {

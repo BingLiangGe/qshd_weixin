@@ -45,6 +45,13 @@ getStoreToPage({
       const {
         time
       } = this.data;
+      if (time <= 0) {
+      
+        wx.reLaunch({
+          url: '../index/index',
+        })
+        return;
+      }
       this.setData({
         longtimes: setTimeout(() => {
           this.setData({
@@ -54,12 +61,7 @@ getStoreToPage({
         }, 1000)
       })
 
-      if (time <= 0) {
-        wx.navigateBack({
-          delta: 2
-        })
-        return;
-      }
+   
     },
     didUpdate({
       order,
@@ -147,6 +149,13 @@ getStoreToPage({
 
       console.log(option.flag)
 
+    },
+    onHide(){
+      console.log('sss');wx.reLaunch({
+        url: '../index/index',
+      })
+     
+      
     },
     onUnload() {
       clearTimeout(this.data.longtimes);
